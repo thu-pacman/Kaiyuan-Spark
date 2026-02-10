@@ -36,6 +36,56 @@ This basic pipeline demonstrates reading from Parquet files and writing back to 
 
 _Note: We do not provide any dataset in this repository. You need to acquire the datasets according to their names._
 
+## Docker (Local Mode Only)
+
+This Docker setup is intended for **Spark local mode** only and pins Spark to **3.5.8**. For YARN/cluster usage, continue to use `script/run_yarn.sh` outside Docker.
+
+### Build
+```bash
+make build
+```
+
+### Prepare Small Local Sample (from Hugging Face)
+```bash
+make prepare-sample
+```
+`make prepare-sample` is offline-safe and uses synthetic local data only.
+
+### Prepare Assets For All `example/*.yaml`
+```bash
+make prepare-examples
+```
+
+### Run (Default Example)
+```bash
+make run
+```
+
+### Run All Example Configs
+```bash
+make run-examples
+```
+
+### Run (Custom Config)
+```bash
+PIPELINE_CONFIG=/workspace/<path>.yaml make run
+```
+
+Optional sample size override:
+```bash
+SAMPLE_ROWS=500 make prepare-sample
+```
+
+Optional offline prep (skip Hugging Face download):
+```bash
+SOURCE_MODE=synthetic make prepare-examples
+```
+
+Use Hugging Face source explicitly (may download large files):
+```bash
+make prepare-sample-hf
+```
+
 ## Framework Architecture
 
 ### Core Components (`datafiner/`)

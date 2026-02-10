@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Local runtime artifacts
+/data/sample/
+/data/output/
+/data/models/
+/datafiner/__pycache__/
+/datafiner/deduplication/__pycache__/
+/script/__pycache__/
