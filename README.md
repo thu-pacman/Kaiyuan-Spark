@@ -1,6 +1,6 @@
-# Puro-2B data reproduction (`puro2B-v1`)
+# Puro-2B data reproduction (`Puro-2B-v1`)
 
-For Puro-2B, use branch **`puro2B-v1`** and start with the
+For Puro-2B, use branch **`Puro-2B-v1`** and start with the
 [step-by-step quickstart](docs/reconstruction/QUICKSTART_zh.md).
 It separates running the raw Nemotron recipe, restoring the full phase mixtures,
 and reading the existing text release. The [source composition](docs/reconstruction/SOURCES.md),

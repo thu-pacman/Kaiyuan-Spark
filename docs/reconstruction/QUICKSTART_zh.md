@@ -1,8 +1,8 @@
 # Puro-2B 数据复现：先选你要做的事
 
-代码分支是 **[`puro2B-v1`](https://github.com/thu-pacman/Kaiyuan-Spark/tree/puro2B-v1)**。
-[phase1 配置](https://github.com/thu-pacman/Kaiyuan-Spark/blob/puro2B-v1/configs/Puro_2B/reconstruction/phase1.yaml) 和
-[phase2 配置](https://github.com/thu-pacman/Kaiyuan-Spark/blob/puro2B-v1/configs/Puro_2B/reconstruction/phase2.yaml)
+代码分支是 **[`Puro-2B-v1`](https://github.com/thu-pacman/Kaiyuan-Spark/tree/Puro-2B-v1)**。
+[phase1 配置](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1/configs/Puro_2B/reconstruction/phase1.yaml) 和
+[phase2 配置](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1/configs/Puro_2B/reconstruction/phase2.yaml)
 是运行入口。[完整 source 组成表](https://huggingface.co/datasets/thu-pacman/Puro-2B/blob/main/SOURCES.md) 列出了每个来源的文档数、token 数、分数可用性和输入位置。
 
 | 你的目标 | 看哪一节 | 是否需要 114 GB 辅助元数据 |
@@ -18,7 +18,7 @@
 使用 Python 3.9、Java 11、Spark 3.4.1。YARN 的 driver 和 worker 需要相同的 Python 依赖。
 
 ```bash
-git clone --branch puro2B-v1 --single-branch https://github.com/thu-pacman/Kaiyuan-Spark.git
+git clone --branch Puro-2B-v1 --single-branch https://github.com/thu-pacman/Kaiyuan-Spark.git
 cd Kaiyuan-Spark
 # 请换成所有 worker 都能以相同路径读取的共享目录，例如 NFS。
 mkdir -p /shared/puro-repro
@@ -231,4 +231,4 @@ print(row["text"][:500])
 | `reconstruction/v1/audit/` | 历史阈值、真实样本验证、完整元数据检查、补丁核验报告 | 可选阅读；不需要手工使用 |
 | `_COMPLETE.json`、`_METADATA_MANIFEST.json` | 组件成功标记、整套文件的大小及 SHA-256 | 程序校验；不是训练样本 |
 
-完整英文实现说明和验证记录见 [GitHub reconstruction guide](https://github.com/thu-pacman/Kaiyuan-Spark/blob/puro2B-v1/docs/reconstruction/README.md)。已完成真实样本和完整辅助元数据审计；未执行全量原始 Nemotron 重建。观察到的上游 revision 与未知的历史 raw revision 在配置中分开记录。
+完整英文实现说明和验证记录见 [GitHub reconstruction guide](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1/docs/reconstruction/README.md)。已完成真实样本和完整辅助元数据审计；未执行全量原始 Nemotron 重建。观察到的上游 revision 与未知的历史 raw revision 在配置中分开记录。

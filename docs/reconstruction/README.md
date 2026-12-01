@@ -1,7 +1,7 @@
 # Reconstructing Puro phase1 and phase2
 
 Start with the [step-by-step quickstart](QUICKSTART_zh.md) and
-[source composition tables](SOURCES.md). Clone branch `puro2B-v1`.
+[source composition tables](SOURCES.md). Clone branch `Puro-2B-v1`.
 Running the raw Nemotron scoring/selection recipe alone does not require the
 full metadata bundle; restoring the historical complete mixtures does.
 
