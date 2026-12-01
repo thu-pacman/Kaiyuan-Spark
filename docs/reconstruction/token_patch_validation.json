@@ -1,0 +1,35 @@
+{
+  "scope": "one-source smoke test; full-pool totals not tested",
+  "source": "alpaca-zh",
+  "components": [
+    {
+      "phase": "phase1",
+      "source_id": "alpaca-zh",
+      "rows": 48818,
+      "tokens": 6950232,
+      "score_validation": null
+    },
+    {
+      "phase": "phase2",
+      "source_id": "alpaca-zh",
+      "rows": 48818,
+      "tokens": 6950232,
+      "score_validation": null
+    }
+  ],
+  "replay": {
+    "rows": 2407,
+    "tokens": 330418
+  },
+  "output": {
+    "rows": 51225,
+    "tokens": 7280650
+  },
+  "paired_document_multiset_equal": true,
+  "date": "2026-12-01",
+  "codec": "zstd-dict-u32le-v1",
+  "all_249_patches_per_phase_verified": true,
+  "full_raw_reconstruction_run": false,
+  "alpaca_patch_payload_bytes": 7813,
+  "alpaca_original_arrays_zstd_bytes": 122365
+}

@@ -239,6 +239,10 @@ examples and recomputed all 407 scores with zero error. It checks unique
 historical occurrences because a bounded raw sample cannot be expected to
 contain every duplicate copy from the entire upstream corpus.
 
+The dictionary-patch smoke test restored all 48,818 Alpaca documents in each
+phase. With replay, both orderings contained the same 51,225 document IDs and
+7,280,650 tokens; see [`token_patch_validation.json`](token_patch_validation.json).
+
 To audit a raw Nemotron recipe, including scoring and selection, run:
 
 ```bash

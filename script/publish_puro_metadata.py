@@ -118,10 +118,9 @@ def main():
     if args.stage_only:
         print(json.dumps(dict(status="staged, unsealed", revision=api.repo_info(repo, repo_type="dataset").sha)), flush=True)
         return
-    commit = api.upload_file(repo_id=repo, repo_type="dataset", path_or_fileobj=str(bundle / "_METADATA_MANIFEST.json"),
-                             path_in_repo=prefix + "/_METADATA_MANIFEST.json",
-                             commit_message="Seal Puro reconstruction v1 metadata manifest")
-    revision = commit.oid
+    # Verify the unsealed remote tree first. The final commit changes only the
+    # manifest, and parent_commit prevents sealing a concurrently modified tree.
+    revision = api.repo_info(repo, repo_type="dataset").sha
     frozen = {s.path: s for s in api.list_repo_tree(repo, repo_type="dataset", revision=BASE_REVISION, recursive=True) if hasattr(s, "size")}
     current = {s.path: s for s in api.list_repo_tree(repo, repo_type="dataset", revision=revision, recursive=True) if hasattr(s, "size")}
     def identity_of(entry):
@@ -142,6 +141,10 @@ def main():
             blob = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
             if remote.blob_id != blob:
                 raise ValueError(f"Remote Git blob differs: {entry['path']}")
+    commit = api.upload_file(repo_id=repo, repo_type="dataset", path_or_fileobj=str(bundle / "_METADATA_MANIFEST.json"),
+                             path_in_repo=prefix + "/_METADATA_MANIFEST.json", parent_commit=revision,
+                             commit_message="Seal Puro reconstruction v1 metadata manifest")
+    revision = commit.oid
     result = dict(revision=revision, manifest_sha256=file_sha256(bundle / "_METADATA_MANIFEST.json"), original_files_preserved=len(frozen))
     write_json(str(state_path) + ".complete.json", result)
     print(json.dumps(result), flush=True)
