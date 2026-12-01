@@ -20,11 +20,17 @@ TOKENIZER_SHA256 = {
 
 
 def token_hash(tokens):
-    if any(isinstance(x, bool) or not isinstance(x, numbers.Integral) for x in tokens):
-        raise ValueError("Token IDs must be integers")
-    values = [int(x) for x in tokens]
-    if any(x < 0 or x >= 2**31 for x in values):
-        raise ValueError("Token IDs must be nonnegative int32 values")
+    values = []
+    for x in tokens:
+        # Spark arrays and tokenizers return ordinary Python ints. Avoid an ABC
+        # registry lookup for every token, retaining support for NumPy integers.
+        if type(x) is not int:
+            if isinstance(x, bool) or not isinstance(x, numbers.Integral):
+                raise ValueError("Token IDs must be integers")
+            x = int(x)
+        if x < 0 or x >= 2**31:
+            raise ValueError("Token IDs must be nonnegative int32 values")
+        values.append(x)
     return hashlib.sha256((TOKEN_HASH_PREFIX + json.dumps(values, separators=(",", ":"))).encode()).digest()
 
 

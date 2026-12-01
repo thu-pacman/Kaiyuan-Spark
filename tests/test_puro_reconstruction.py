@@ -37,9 +37,11 @@ class ContractTests(unittest.TestCase):
 
     def test_hash_contract_and_invalid_ids(self):
         import hashlib
+        import numpy as np
         self.assertEqual(token_hash([1, 23]), hashlib.sha256(b"puro-token-json-v1:[1,23]").digest())
         self.assertNotEqual(token_hash([1, 23]), token_hash([12, 3]))
-        for value in ([1.5], [-1], [2**31], [True]):
+        self.assertEqual(token_hash([np.int32(1), np.int64(23)]), token_hash([1, 23]))
+        for value in ([1.5], [-1], [2**31], [True], [np.bool_(True)], [np.uint64(2**31)]):
             with self.assertRaises(ValueError):
                 token_hash(value)
 
