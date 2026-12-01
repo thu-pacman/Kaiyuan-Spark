@@ -243,6 +243,15 @@ The dictionary-patch smoke test restored all 48,818 Alpaca documents in each
 phase. With replay, both orderings contained the same 51,225 document IDs and
 7,280,650 tokens; see [`token_patch_validation.json`](token_patch_validation.json).
 
+All 125 exported metadata components match their historical row/token totals.
+Every score and progress metadata row was checked for missing or non-finite
+values and valid progress/bucket ranges; see
+[`metadata_value_validation.json`](metadata_value_validation.json).
+All 102 public HF patch components passed row-by-row roundtrip checks against
+their original token arrays and fingerprints; see
+[`token_patch_export_validation.json`](token_patch_export_validation.json).
+These checks do not imply that a full raw Nemotron reconstruction was run.
+
 To audit a raw Nemotron recipe, including scoring and selection, run:
 
 ```bash
@@ -272,3 +281,6 @@ included in the public bundle. `puro_metadata_bundle.py create|verify ROOT`
 hashes the release and rejects incomplete sets of components. No historical
 full raw reconstruction is claimed solely from a small smoke test; the release
 validation report records the actual checks performed.
+The publisher keeps added LFS rules in `reconstruction/v1/.gitattributes` and
+restores the original root attributes. It rejects root changes beyond appended
+LFS rules belonging to this release prefix.

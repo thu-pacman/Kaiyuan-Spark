@@ -12,6 +12,25 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+def scope_lfs_attributes(original, current, prefix):
+    """Accept only SDK-appended LFS rules belonging to this release prefix."""
+    if not current.startswith(original):
+        raise ValueError("Original Git attributes were modified beyond appended release rules")
+    suffix = " filter=lfs diff=lfs merge=lfs -text"
+    scoped = []
+    for line in current[len(original):].decode("utf-8").splitlines():
+        if not line.strip():
+            continue
+        if not line.startswith(prefix + "/") or not line.endswith(suffix):
+            raise ValueError("Appended Git attributes extend outside the owned release prefix")
+        relative = line[len(prefix) + 1:-len(suffix)]
+        if (not relative or relative.startswith("/") or ".." in Path(relative).parts
+                or any(c.isspace() for c in relative)):
+            raise ValueError("Unsafe path in appended Git attributes")
+        scoped.append(relative + suffix)
+    return (("\n".join(scoped) + "\n") if scoped else "").encode("utf-8")
+
+
 def upload_patterns(root, paths):
     """Collapse complete directories to globs to avoid quadratic Hub filtering."""
     groups = {}
@@ -43,7 +62,7 @@ def main():
     args = parser.parse_args()
     if args.stage_max_mib < 0 or (args.stage_max_mib and not args.stage_only):
         parser.error("--stage-max-mib must be nonnegative and is only allowed with --stage-only")
-    from huggingface_hub import HfApi
+    from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     from huggingface_hub.utils import disable_progress_bars
     from puro_repro.release import verify_bundle
     from puro_repro.common import BASE_REVISION, file_sha256, write_json
@@ -121,6 +140,30 @@ def main():
     # Verify the unsealed remote tree first. The final commit changes only the
     # manifest, and parent_commit prevents sealing a concurrently modified tree.
     revision = api.repo_info(repo, repo_type="dataset").sha
+    # The Hub appends per-file LFS rules to the root even for prefix uploads.
+    # Keep those rules within our directory and restore the original root bytes.
+    original_attributes = Path(hf_hub_download(repo, ".gitattributes", repo_type="dataset",
+                                              revision=BASE_REVISION, token=api.token)).read_bytes()
+    current_attributes = Path(hf_hub_download(repo, ".gitattributes", repo_type="dataset",
+                                             revision=revision, token=api.token)).read_bytes()
+    additions = scope_lfs_attributes(original_attributes, current_attributes, prefix)
+    if additions:
+        scoped_path = prefix + "/.gitattributes"
+        existing = b""
+        if api.file_exists(repo, scoped_path, repo_type="dataset", revision=revision):
+            existing = Path(hf_hub_download(repo, scoped_path, repo_type="dataset",
+                                           revision=revision, token=api.token)).read_bytes()
+        known = set(existing.splitlines())
+        new_lines = [line for line in additions.splitlines() if line not in known]
+        scoped = existing + (b"\n" if existing and not existing.endswith(b"\n") else b"")
+        if new_lines:
+            scoped += b"\n".join(new_lines) + b"\n"
+        attributes_commit = api.create_commit(
+            repo_id=repo, repo_type="dataset", parent_commit=revision,
+            commit_message="Scope reconstruction LFS rules and preserve original attributes",
+            operations=[CommitOperationAdd(path_in_repo=".gitattributes", path_or_fileobj=original_attributes),
+                        CommitOperationAdd(path_in_repo=scoped_path, path_or_fileobj=scoped)])
+        revision = attributes_commit.oid
     frozen = {s.path: s for s in api.list_repo_tree(repo, repo_type="dataset", revision=BASE_REVISION, recursive=True) if hasattr(s, "size")}
     current = {s.path: s for s in api.list_repo_tree(repo, repo_type="dataset", revision=revision, recursive=True) if hasattr(s, "size")}
     def identity_of(entry):

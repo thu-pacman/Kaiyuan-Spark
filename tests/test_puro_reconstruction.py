@@ -9,6 +9,19 @@ from puro_repro.recipe import preselect_probability
 
 
 class ContractTests(unittest.TestCase):
+    def test_publication_scopes_only_owned_lfs_rules(self):
+        from script.publish_puro_metadata import scope_lfs_attributes
+        original = b"original.parquet filter=lfs diff=lfs merge=lfs -text\n"
+        rule = b"reconstruction/v1/patches/a.parquet filter=lfs diff=lfs merge=lfs -text\n"
+        self.assertEqual(scope_lfs_attributes(original, original, "reconstruction/v1"), b"")
+        self.assertEqual(scope_lfs_attributes(original, original + rule, "reconstruction/v1"),
+                         b"patches/a.parquet filter=lfs diff=lfs merge=lfs -text\n")
+        for changed in (b"modified\n" + rule,
+                        original + rule.replace(b"reconstruction/v1/", b"other/"),
+                        original + rule.replace(b"patches/a.parquet", b"../a.parquet")):
+            with self.assertRaises(ValueError):
+                scope_lfs_attributes(original, changed, "reconstruction/v1")
+
     def test_lossless_token_patch_and_rejected_corruption(self):
         from puro_repro.token_patch import encode_patch, decode_patch
         import zstandard
