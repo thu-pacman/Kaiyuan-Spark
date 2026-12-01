@@ -15,6 +15,8 @@ class ContractTests(unittest.TestCase):
         for original, canonical in [([], []), ([1, 2, 3], []), ([0, 2**31 - 1], [17]),
                                     ([1, 2, 3, 4], [1, 3, 4])]:
             patch = encode_patch(original, canonical)
+            self.assertEqual(encode_patch(original, canonical, validated=True), patch)
+            self.assertEqual(decode_patch(canonical, patch, len(original), validated_dictionary=True), original)
             self.assertEqual(decode_patch(canonical, patch, len(original), token_hash(original)), original)
             with self.assertRaises(ValueError):
                 decode_patch(canonical, patch, len(original) + 1)

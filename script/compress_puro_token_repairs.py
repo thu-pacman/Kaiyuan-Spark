@@ -28,8 +28,10 @@ def compress_rows(rows, tokenizer_path):
             original = row.text_tokenized
             if token_hash(original) != bytes(row.token_sha256) or token_hash(canonical) != bytes(row.hf_token_sha256):
                 raise ValueError("Original or public-text token fingerprint differs")
-            patch = encode_patch(original, canonical)
-            if decode_patch(canonical, patch, len(original), row.token_sha256) != original:
+            patch = encode_patch(original, canonical, validated=True)
+            # Both fingerprints were checked above. Exact array equality also
+            # proves that the recovered array has that same original SHA-256.
+            if decode_patch(canonical, patch, len(original), validated_dictionary=True) != original:
                 raise ValueError("Lossless token-patch verification failed")
             yield row.source_id, bytes(row.token_sha256), bytes(row.hf_token_sha256), patch, len(original)
     pending, tokens = [], 0

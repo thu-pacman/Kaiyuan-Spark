@@ -16,10 +16,13 @@ def _bytes(tokens):
     return values.tobytes()
 
 
-def encode_patch(original, canonical):
+def encode_patch(original, canonical, *, validated=False):
     import zstandard as zstd
-    token_hash(original)
-    token_hash(canonical)
+    # The exporter has already checked both fingerprints; avoid hashing every
+    # token repeatedly while retaining validation for ordinary callers.
+    if not validated:
+        token_hash(original)
+        token_hash(canonical)
     raw, dictionary = _bytes(original), _bytes(canonical)
     # Large documents must be able to reference the full public-token dictionary.
     window = min(27, max(10, (max(1, len(raw) + len(dictionary)) - 1).bit_length()))
@@ -28,11 +31,12 @@ def encode_patch(original, canonical):
     return zstd.ZstdCompressor(compression_params=parameters, dict_data=data).compress(raw)
 
 
-def decode_patch(canonical, patch, original_length, expected_hash=None):
+def decode_patch(canonical, patch, original_length, expected_hash=None, *, validated_dictionary=False):
     import zstandard as zstd
     if canonical is None or patch is None or original_length is None or original_length < 0:
         raise ValueError("Missing or invalid token-patch input")
-    token_hash(canonical)
+    if not validated_dictionary:
+        token_hash(canonical)
     dictionary = _bytes(canonical)
     data = zstd.ZstdCompressionDict(dictionary, dict_type=zstd.DICT_TYPE_RAWCONTENT) if dictionary else None
     raw = zstd.ZstdDecompressor(dict_data=data).decompress(bytes(patch), max_output_size=max(1, original_length * 4))
@@ -43,7 +47,9 @@ def decode_patch(canonical, patch, original_length, expected_hash=None):
     if sys.byteorder != "little":
         values.byteswap()
     tokens = values.tolist()
-    actual = token_hash(tokens)
-    if expected_hash is not None and actual != bytes(expected_hash):
-        raise ValueError("Recovered token fingerprint differs from original SHA-256")
+    if expected_hash is not None:
+        if token_hash(tokens) != bytes(expected_hash):
+            raise ValueError("Recovered token fingerprint differs from original SHA-256")
+    elif any(x >= 2**31 for x in tokens):
+        raise ValueError("Recovered token IDs exceed nonnegative int32")
     return tokens
