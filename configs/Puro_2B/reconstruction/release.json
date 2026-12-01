@@ -32,5 +32,10 @@
       "revision": "397a2502f2028c659ba411a6c4935b464a7f03aa",
       "subset": "4plus"
     }
-  }
+  },
+  "raw_provenance": {
+    "file": "raw_provenance.json",
+    "sha256": "b5e083534a35d392a9b8d56c8875aa7208048c39ba5f39d8fd596ed5643476e9"
+  },
+  "historical_input_assumption": "The observed Nemotron upstream IDs, subset paths and file sets are assumed unchanged during the historical runs; historical Spark/YARN paths and phase-level seeds are recorded in raw_provenance.json. The original HF commit and original packed training bytes are not claimed to be recovered."
 }

@@ -3,6 +3,7 @@ phase: phase2
 catalog: catalog.json
 hf_inventory: hf_inventory.json
 release: release.json
+raw_provenance: raw_provenance.json
 metadata:
   status: published
   repo: thu-pacman/Puro-2B
@@ -15,7 +16,7 @@ nemotron:
     upstream_repo: nvidia/Nemotron-CC-v2
     subset: High-Quality
     observed_revision: 2669787c66d18601c0e91167fd520be6c1245865
-    historical_revision: unknown
+    historical_revision: assumed_same_as_observed
     score: preselect
     dedup: minhash
     quality_quantile:
@@ -25,7 +26,7 @@ nemotron:
     upstream_repo: nvidia/Nemotron-CC-v2
     subset: High-Quality-Synthetic
     observed_revision: 2669787c66d18601c0e91167fd520be6c1245865
-    historical_revision: unknown
+    historical_revision: assumed_same_as_observed
     score: preselect
     dedup: minhash
     quality_quantile:
@@ -35,7 +36,7 @@ nemotron:
     upstream_repo: nvidia/Nemotron-Pretraining-Code-v1
     subset: Synthetic-Code
     observed_revision: 01393d3bd890ddc5c15da8a2c9afb57391277659
-    historical_revision: unknown
+    historical_revision: assumed_same_as_observed
     score: null
     dedup: null
     sample_fraction: 0.15
@@ -44,7 +45,7 @@ nemotron:
     upstream_repo: nvidia/Nemotron-CC-Math-v1
     subset: 4plus
     observed_revision: 397a2502f2028c659ba411a6c4935b464a7f03aa
-    historical_revision: unknown
+    historical_revision: assumed_same_as_observed
     score: metadata.nemocurator_scores
     dedup: null
     quality_quantile:

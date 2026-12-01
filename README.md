@@ -5,13 +5,18 @@ Start with the [Chinese quickstart](docs/reconstruction/QUICKSTART_zh.md) and
 Release and branch: `Puro-2B-v1`. Pin the full code commit recorded in HF `RELEASE.json`.
 
 The release restores document tokens, source IDs, available historical scores and
-curriculum buckets, then creates a new deterministic document order. It does not
-restore the original training packing or per-step order. Full raw reconstruction
-has not been run; the quickstart lists required access and snapshot coverage conditions.
+curriculum buckets, then creates a new deterministic document order. Historical
+Spark/YARN logs preserve the Nemotron input paths and phase-level seeds. The
+release assumes that the observed upstream IDs, subset paths and file sets did not
+change during the historical runs; this is an explicit input assumption, not a
+claim that the original HF commit was recorded. It does not restore the original
+training packing or per-step order. Full raw reconstruction has not been run; the
+quickstart lists the access and fingerprint-coverage checks.
 
 The quickstart covers a small real-data smoke test, pinned raw downloads, phase1 →
 phase2 construction, output verification and optional independent recipe execution.
-The fixed asset identities are in [the release lock](configs/Puro_2B/reconstruction/release.json).
+The fixed asset identities are in [the release lock](configs/Puro_2B/reconstruction/release.json),
+and the historical evidence is in [HISTORICAL_LOGS_zh.md](docs/reconstruction/HISTORICAL_LOGS_zh.md).
 HF's `RELEASE.json` binds the final code commit to the metadata release and validation results.
 
 ## Upstream Kaiyuan-Spark framework

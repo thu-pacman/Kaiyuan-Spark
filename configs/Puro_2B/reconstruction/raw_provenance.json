@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "release": "Puro-2B-v1",
+  "historical_input_assumption": {
+    "kind": "stable-upstream-id-and-file-set",
+    "statement": "For this release, the four Nemotron runs are reconstructed from the observed upstream dataset IDs, subset paths and fixed revisions. We assume those IDs and file sets did not change between the historical runs and the observed snapshots.",
+    "evidence": "Historical Spark event logs preserve the upstream dataset paths and successful preprocessing jobs. Surviving OBS copies preserve the four raw prefixes and their current object inventories.",
+    "status": "explicit-assumption",
+    "does_not_claim": [
+      "the original HF commit was recorded",
+      "the observed HF revision is cryptographically proven to be the historical revision",
+      "the original global document order or packed training bytes are recoverable"
+    ]
+  },
+  "sources": {
+    "nemotron-high-quality": {
+      "upstream_repo": "nvidia/Nemotron-CC-v2",
+      "subset": "High-Quality",
+      "observed_revision": "2669787c66d18601c0e91167fd520be6c1245865",
+      "observed_obs_prefix": "obs://research-my/sunzhb/raw_dataset/nemotron-cc-v2/High-Quality/",
+      "observed_obs_files": 842,
+      "observed_obs_bytes": 1109093755119,
+      "historical_jobs": [
+        "application_1757846991348_0655"
+      ]
+    },
+    "nemotron-high-quality-synthetic": {
+      "upstream_repo": "nvidia/Nemotron-CC-v2",
+      "subset": "High-Quality-Synthetic",
+      "observed_revision": "2669787c66d18601c0e91167fd520be6c1245865",
+      "observed_obs_prefix": "obs://research-my/sunzhb/raw_dataset/nemotron-cc-v2/High-Quality-Synthetic/",
+      "observed_obs_files": 3004,
+      "observed_obs_bytes": 2166577949167,
+      "historical_jobs": [
+        "application_1757846991348_0624"
+      ]
+    },
+    "nemotron-synthetic-code": {
+      "upstream_repo": "nvidia/Nemotron-Pretraining-Code-v1",
+      "subset": "Synthetic-Code",
+      "observed_revision": "01393d3bd890ddc5c15da8a2c9afb57391277659",
+      "observed_obs_prefix": "obs://research-my/sunzhb/raw_dataset/Nemotron-Pretraining-Code-v1/Synthetic-Code/",
+      "observed_obs_files": 316,
+      "observed_obs_bytes": 221904198793,
+      "historical_jobs": [
+        "application_1757846991348_0965",
+        "application_1757846991348_1128"
+      ],
+      "historical_sampling": {
+        "phase1_fraction": 0.1,
+        "phase1_seed": 42,
+        "phase2_fraction": 0.15,
+        "phase2_seed": 20260601
+      }
+    },
+    "nemotron-cc-math-v1-4plus": {
+      "upstream_repo": "nvidia/Nemotron-CC-Math-v1",
+      "subset": "4plus",
+      "observed_revision": "397a2502f2028c659ba411a6c4935b464a7f03aa",
+      "observed_obs_prefix": "obs://research-my/sunzhb/raw_dataset/nemotron-cc-math-v1/4plus/",
+      "observed_obs_files": 46,
+      "observed_obs_bytes": 62189080483,
+      "historical_jobs": []
+    }
+  },
+  "historical_order_evidence": {
+    "phase1_final_mixture": {
+      "application_id": "application_1757846991348_0987",
+      "shuffle_seed": 1969376778147899793,
+      "input_components": 18,
+      "shuffle_partitions": 640,
+      "output": "obs://research-my/luokr/dataset/prom/phase1_v1/"
+    },
+    "phase2_curriculum_merge": {
+      "application_id": "application_1757846991348_1157",
+      "transition_seed": 20260601,
+      "rest_seed": 20260602,
+      "schedule_salt_seed": 20260698,
+      "shuffle_partitions": 8192,
+      "output": "obs://research-my/luokr/dataset/prom/phase2_v2_bytoken/"
+    },
+    "phase2_uniform_shuffle": {
+      "application_id": "application_1757846991348_1161",
+      "shuffle_seed": 20260609,
+      "output_partitions": 386,
+      "input": "obs://research-my/luokr/dataset/prom/phase2_v2_bytoken",
+      "output": "obs://research-my/luokr/dataset/prom/phase2_v3_uniform/"
+    }
+  },
+  "packing": {
+    "status": "not-recovered",
+    "known": [
+      "The published document-level outputs retain tokens, source IDs, scores and curriculum records.",
+      "The historical phase1 and phase2 Spark order evidence is preserved above."
+    ],
+    "missing": [
+      "the original Parquet-to-NPY command and code revision",
+      "the complete input file and partition consumption order",
+      "the exact worker-level packing and tail-discard record"
+    ]
+  }
+}

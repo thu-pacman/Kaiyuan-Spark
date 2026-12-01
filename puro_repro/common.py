@@ -79,7 +79,7 @@ def checked_config(path):
     config = yaml.safe_load(path.read_text())
     if config.get("version") != 1 or config.get("phase") not in ("phase1", "phase2"):
         raise ValueError("Expected a version 1 phase1/phase2 reconstruction config")
-    allowed = {"version", "phase", "catalog", "hf_inventory", "release", "metadata", "selection_mode",
+    allowed = {"version", "phase", "catalog", "hf_inventory", "release", "raw_provenance", "metadata", "selection_mode",
                "nemotron", "scoring", "minhash", "quantile", "curriculum", "scope"}
     if set(config) != allowed:
         raise ValueError(f"Missing or unsupported config keys: {set(config) ^ allowed}")
@@ -97,6 +97,12 @@ def checked_config(path):
     for filename, digest in [(config["catalog"], release["catalog_sha256"]),
                              (config["hf_inventory"], release["hf_inventory_sha256"])]:
         verify_file(path.parent / filename, digest)
+    provenance = release.get("raw_provenance")
+    if not isinstance(provenance, dict) or set(provenance) != {"file", "sha256"}:
+        raise ValueError("Release is missing the raw provenance lock")
+    if config["raw_provenance"] != provenance["file"]:
+        raise ValueError("Raw provenance identity differs from release lock")
+    verify_file(path.parent / config["raw_provenance"], provenance["sha256"])
     if set(config["nemotron"]) != set(release["raw"]):
         raise ValueError("Nemotron component identities differ")
     for key, spec in config["nemotron"].items():

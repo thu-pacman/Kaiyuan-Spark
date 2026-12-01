@@ -79,7 +79,7 @@ class ReleaseTests(unittest.TestCase):
         source=Path(__file__).resolve().parents[1]/'configs/Puro_2B/reconstruction'
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            for name in ['catalog.json','hf_inventory.json','release.json','phase2.yaml']:
+            for name in ['catalog.json','hf_inventory.json','release.json','raw_provenance.json','phase2.yaml']:
                 shutil.copyfile(source/name,root/name)
             p=root/'phase2.yaml'; original=yaml.safe_load(p.read_text())
             checked_config(p)

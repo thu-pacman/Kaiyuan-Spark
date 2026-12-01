@@ -1,6 +1,6 @@
 # Puro-2B 文档级数据复现
 
-本指南恢复历史文档及原 token、source、可用原始 score 和课程桶，并生成新的确定性文档顺序。输出是文档级 Parquet；不承诺原训练的全局 shuffle、packed 字节布局或逐 step 顺序。全量 raw 两阶段重建尚未执行，发布验收范围见 `RELEASE.json`。
+本指南恢复历史文档及原 token、source、可用原始 score 和课程桶，并生成新的确定性文档顺序。现存 Spark/YARN 运行记录还保留了 Nemotron 输入路径、phase1 自动 shuffle seed、Synthetic-Code 抽样 seed 和 phase2 shuffle 参数。对四类 Nemotron，发布采用一个明确假设：历史运行期间 upstream repo ID、subset 路径和数据文件集合没有变化。输出是文档级 Parquet；不承诺原训练的 packed 字节布局或逐 step 顺序。全量 raw 两阶段重建尚未执行，发布验收范围见 `RELEASE.json`。
 
 | 目标 | 入口 |
 | --- | --- |
@@ -9,7 +9,7 @@
 | 恢复完整 phase1 / phase2 | [下载和构建](#full-reconstruction) |
 | 独立重跑 Nemotron 打分筛选 | [配方](#nemotron-recipe)，不需要全量 metadata |
 
-[SOURCES.md](SOURCES.md) 列出全部来源、文档数、token 数和分数可用性。HF 的 `phase1/`、`phase2/` 只含其中公开文本组件；完整配方还需另行获取四类 NVIDIA raw 数据。
+[SOURCES.md](SOURCES.md) 列出全部来源、文档数、token 数和分数可用性。[HISTORICAL_LOGS_zh.md](HISTORICAL_LOGS_zh.md) 记录实际作业、路径和 seed。HF 的 `phase1/`、`phase2/` 只含其中公开文本组件；完整配方还需另行获取四类 NVIDIA raw 数据。
 
 ## 环境与固定版本
 
@@ -25,7 +25,7 @@ export PYSPARK_PYTHON=/shared/puro-env/bin/python
 python -m zipfile -c /shared/puro-repro.zip puro_repro datafiner
 ```
 
-发布名和分支均为 `Puro-2B-v1`。配置旁的 `release.json` 固定基础 HF、metadata revision/manifest SHA-256、catalog、文件 inventory 和 raw revisions。HF 根目录 `RELEASE.json` 给出代码完整 commit；需要冻结代码时，执行 `git checkout --detach <code.commit>`，使用该字段的实际值。
+发布名和分支均为 `Puro-2B-v1`。配置旁的 `release.json` 固定基础 HF、metadata revision/manifest SHA-256、catalog、文件 inventory 和 raw revisions。`raw_provenance.json` 说明 raw revision 的历史身份假设及找到的运行证据。HF 根目录 `RELEASE.json` 给出代码完整 commit；需要冻结代码时，执行 `git checkout --detach <code.commit>`，使用该字段的实际值。
 
 <a id="smoke"></a>
 
@@ -72,7 +72,7 @@ python script/download_puro.py \
 
 两个 phase 复用同一 raw 下载。脚本保持上述目录，并生成 `_RAW_MANIFEST.json`，记录 revision、路径、大小和 SHA-256；重跑会复用下载缓存并校验内容。迁移到 HDFS 时应整体复制目录及该 manifest。
 
-**仍需满足的条件：** CC-v2/Code 为 manual gated，Math 为 gated；发布时使用的 token 访问 CC-v2 返回 403，需要相应授权。这些 revision 固定了本次输入，但历史 raw revision 未留存，尚未证明它们覆盖全部历史入选指纹及重复次数；构建时会严格检查，缺失则失败。名称相同或 seed 相同都不能代替该检查。
+**输入假设与检查：** CC-v2/Code 为 manual gated，Math 为 gated；需要相应授权。历史 event log 显示了四类数据的实际上游路径和成功作业，服务器仍保留对应 OBS raw 副本；本发布假设这些 upstream ID、subset 路径和文件集合在历史运行期间没有变化。原始 HF commit 没有历史记录，因此不把固定 revision 宣称为已证明的历史 commit。构建会严格检查 raw schema、文件 SHA-256、历史 token fingerprint 和 multiplicity；缺失时退出。名称相同或 seed 相同都不能代替这些检查。
 
 ## 3. 构建两阶段
 
@@ -161,7 +161,7 @@ spark-submit --master yarn --deploy-mode client \
   --output-root hdfs:///datasets/puro-recipe-v1/phase2/hq
 ```
 
-脚本自动获取固定 tokenizer/PreSelect；只重跑配方不下载全量 metadata。HQ/HQ-Synthetic 用 PreSelect + MinHash，Math 用 `metadata.nemocurator_scores`；质量区间按原配置执行，不是固定 0.5 cutoff。Synthetic-Code 为随机抽样：phase1 10% / seed 42，phase2 15% / seed 20260601。
+脚本自动获取固定 tokenizer/PreSelect；只重跑配方不下载全量 metadata。HQ/HQ-Synthetic 用 PreSelect + MinHash，Math 用 `metadata.nemocurator_scores`；质量区间按原配置执行，不是固定 0.5 cutoff。Synthetic-Code 为随机抽样：phase1 10% / seed 42，phase2 15% / seed 20260601。历史 phase1 最终混合的 Spark 自动 shuffle seed 是 `1969376778147899793`；它记录在运行证据中，不等同于发布代码为新文档顺序使用的 seed。
 
 新执行的 Spark 抽样、近似分位数和 MinHash 代表选择受输入布局影响，不能保证历史名单相同。提供 `--historical-metadata` 指向对应 membership/progress 的 `data/` 后会比较指纹多重集，差异默认退出非零，并保留 `_AUDIT.json`。只有明确分析差异时才使用 `--allow-membership-difference`。
 
