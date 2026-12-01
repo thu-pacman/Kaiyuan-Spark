@@ -9,14 +9,20 @@ curriculum buckets, then creates a new deterministic document order. Historical
 Spark/YARN logs preserve the Nemotron input paths and phase-level seeds. The
 release assumes that the observed upstream IDs, subset paths and file sets did not
 change during the historical runs; this is an explicit input assumption, not a
-claim that the original HF commit was recorded. It does not restore the original
-training packing or per-step order. Full raw reconstruction has not been run; the
-quickstart lists the access and fingerprint-coverage checks.
+claim that the original HF commit was recorded. Under this assumption, the saved
+membership/progress metadata makes the historical document-level data
+conditionally recoverable after fingerprint and multiplicity checks. A fresh
+recipe replay is deterministic only when its raw bytes, preprocessing, runtime
+and Spark partition layout also match. Original packed training bytes and
+per-step order remain outside the release scope. Full raw reconstruction has not
+been run; the quickstart lists the access and fingerprint-coverage checks.
 
 The quickstart covers a small real-data smoke test, pinned raw downloads, phase1 →
 phase2 construction, output verification and optional independent recipe execution.
 The fixed asset identities are in [the release lock](configs/Puro_2B/reconstruction/release.json),
 and the historical evidence is in [HISTORICAL_LOGS_zh.md](docs/reconstruction/HISTORICAL_LOGS_zh.md).
+The precise best-effort boundary is machine-readable in
+[reproducibility_scope.json](configs/Puro_2B/reconstruction/reproducibility_scope.json).
 HF's `RELEASE.json` binds the final code commit to the metadata release and validation results.
 
 ## Upstream Kaiyuan-Spark framework

@@ -1,6 +1,6 @@
 # Puro-2B 文档级数据复现
 
-本指南恢复历史文档及原 token、source、可用原始 score 和课程桶，并生成新的确定性文档顺序。现存 Spark/YARN 运行记录还保留了 Nemotron 输入路径、phase1 自动 shuffle seed、Synthetic-Code 抽样 seed 和 phase2 shuffle 参数。对四类 Nemotron，发布采用一个明确假设：历史运行期间 upstream repo ID、subset 路径和数据文件集合没有变化。输出是文档级 Parquet；不承诺原训练的 packed 字节布局或逐 step 顺序。全量 raw 两阶段重建尚未执行，发布验收范围见 `RELEASE.json`。
+本指南恢复历史文档及原 token、source、可用原始 score 和课程桶，并生成新的确定性文档顺序。现存 Spark/YARN 运行记录还保留了 Nemotron 输入路径、phase1 自动 shuffle seed、Synthetic-Code 抽样 seed 和 phase2 shuffle 参数。对四类 Nemotron，发布采用一个明确假设：历史运行期间 upstream repo ID、subset 路径和数据文件集合没有变化。在这个假设下，保存的 membership/progress metadata 使文档级历史数据在 fingerprint 和 multiplicity 验收通过后可恢复；独立重跑配方还要求相同 raw bytes、预处理、运行环境和 Spark partition layout。原始 packed 字节布局和逐 step 顺序仍在本发布范围之外。全量 raw 两阶段重建尚未执行，发布验收范围见 `RELEASE.json`。
 
 | 目标 | 入口 |
 | --- | --- |
@@ -130,6 +130,14 @@ spark-submit --master yarn --deploy-mode client \
 不重新评分来发现历史入选名单；HQ/HQ-Synthetic 默认各检查最多 2,048 个保留文本的 PreSelect 分数。相同 token 的多个副本保留 multiplicity；其历史 score/progress 无原 row ID 的部分采用确定性配对。
 
 文档级总量为 phase1 **438,835,130,204 tokens**，phase2 本体 **938,059,901,951**，加 replay 后 **959,992,929,597**。论文训练口径约 961B；与这里的文档级计数不同，差额尚未完整核对，不归因于某个未经验证的 packing 操作。
+
+## 复现性边界（best-effort）
+
+1. **历史文档级数据：条件可恢复。** 构建读取已发布的 membership/progress、score 和 token patch metadata，再从 raw 中恢复对应 fingerprint；通过 fingerprint、multiplicity、阶段总量和 UD/CMA 配对校验后，可以得到历史文档 token、source、score 和课程记录。
+2. **独立重跑筛选：条件确定。** FastText 推理本身没有随机性；但 Spark 抽样、MinHash representative、近似 quantile 以及部分随机/order key 还依赖输入 partition、行序、文件路径、运行时和代码版本。相同 seed 只有在这些条件也一致时才足以重现结果。
+3. **历史顺序和训练 packing：证据不完整。** 当前已找回 phase-level seed、输入路径、分区数和成功作业；仍缺完整 file-to-partition 消费映射、原始 packer manifest、worker/rank 读取状态，因此不声称恢复原始 NPY bytes 或逐 step 顺序。
+
+机器可读的范围定义见 [`reproducibility_scope.json`](../../configs/Puro_2B/reconstruction/reproducibility_scope.json)。
 
 <a id="read-text"></a>
 

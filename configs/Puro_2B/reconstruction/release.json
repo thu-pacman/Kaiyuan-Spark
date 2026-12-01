@@ -35,7 +35,17 @@
   },
   "raw_provenance": {
     "file": "raw_provenance.json",
-    "sha256": "b5e083534a35d392a9b8d56c8875aa7208048c39ba5f39d8fd596ed5643476e9"
+    "sha256": "2975322d5a3526f9168f9e2fe16d3dcc381e1f528bbdf4e7a555c95fed1b1b1c"
   },
-  "historical_input_assumption": "The observed Nemotron upstream IDs, subset paths and file sets are assumed unchanged during the historical runs; historical Spark/YARN paths and phase-level seeds are recorded in raw_provenance.json. The original HF commit and original packed training bytes are not claimed to be recovered."
+  "historical_input_assumption": "The observed Nemotron upstream IDs, subset paths and file sets are assumed unchanged during the historical runs. Under this assumption, saved membership/progress metadata makes the historical document-level data conditionally recoverable after fingerprint and multiplicity checks. Historical Spark/YARN paths and phase-level seeds are recorded in raw_provenance.json. A fresh recipe replay additionally requires matching raw bytes, preprocessing, code, runtime and Spark partition layout. The original HF commit, packed training bytes and per-step order are not claimed to be verified.",
+  "reproducibility_scope": {
+    "file": "reproducibility_scope.json",
+    "sha256": "06c396f1082407e7c2b0773df76a3264d024f2f26861893a8e1ec2a91a944bac"
+  },
+  "reproducibility_claims": {
+    "document_level": "conditional-recoverable from saved membership/progress metadata plus raw fingerprint/multiplicity checks",
+    "fresh_recipe_replay": "conditionally-deterministic with matching raw bytes, preprocessing, model/code/runtime and Spark partition layout",
+    "historical_order": "partially-traced by recovered event-log paths, seeds and partition counts",
+    "packed_training": "not-verified; original packer and dataloader state are still required"
+  }
 }

@@ -86,4 +86,4 @@ curriculum:
   within_bucket: stable xxhash64 seed 20260601
   replay_fraction: 0.05
 scope: Historical document multiset and saved local curriculum progress, with versioned
-  deterministic document ordering; original packed training bytes are not reproduced.
+  deterministic document ordering; original packed training bytes are outside this scope.

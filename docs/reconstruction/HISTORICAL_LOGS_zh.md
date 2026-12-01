@@ -29,13 +29,17 @@
 
 当前重建配置中的 deterministic ordering seed 是为发布的新文档顺序服务的；phase1 的历史 Spark 自动 seed 是另一个值。二者都应保留，不能混写成“原训练顺序已恢复”。
 
-## 仍然不承诺的内容
+## best-effort 复现边界
 
-这些日志能增强文档级集合、输入路径、筛选参数和课程顺序的追溯性，但仍不能恢复：
+这组证据支持以下分层判断：
 
-1. 原始 HF commit 的历史证明和每个 raw 文件的历史 SHA-256；
-2. Spark 输入文件到分区的完整消费映射及每篇文档在原作业中的精确位置；
-3. Parquet 到 NPY 的原始 packer 命令、worker 消费顺序、尾部丢弃细节和 packed bytes；
-4. 逐 step 的训练样本顺序。
+1. **文档级历史集合是条件可恢复的。** 已发布的 membership/progress metadata 保存了 token fingerprint、multiplicity、score 和课程记录；只要 raw 包含这些 fingerprint，构建即可恢复历史文档级 token/source/score 集合。这个过程不要求原始 HF commit 标签或原始 Spark 行顺序。
+2. **独立重跑配方是条件确定的。** FastText 对同一模型 bytes 和同一预处理文本没有随机性；但 Spark sample、partition-dependent MinHash representative、approximate quantile 以及依赖 input file/row ID 的随机排序，都要求相同的输入布局、代码和运行时。
+3. **原始顺序与 packing 仍缺证据。**
 
-因此本发布的准确表述仍是“文档级数据可复现，并在固定 upstream 文件集合假设下重建完整配方”；不能表述为“原始 packed 训练数据逐字节复现”。
+   - 原始 HF commit 的历史证明和每个 raw 文件的历史 SHA-256；
+   - Spark 输入文件到分区的完整消费映射及每篇文档在原作业中的精确位置；
+   - Parquet 到 NPY 的原始 packer 命令、worker 消费顺序、尾部丢弃细节和 packed bytes；
+   - 逐 step 的训练样本顺序。
+
+因此本发布的准确表述是：**在固定 upstream 文件集合假设下，历史文档级数据可恢复；独立配方重跑在严格输入布局条件下可确定；原始 packed 训练数据逐字节和逐 step 顺序尚未验证。**

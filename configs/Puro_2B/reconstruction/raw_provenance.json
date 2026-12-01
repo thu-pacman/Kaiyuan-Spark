@@ -9,7 +9,8 @@
     "does_not_claim": [
       "the original HF commit was recorded",
       "the observed HF revision is cryptographically proven to be the historical revision",
-      "the original global document order or packed training bytes are recoverable"
+      "a fresh Spark replay is invariant to a different input partition layout",
+      "the original packed training bytes or per-step order have been verified"
     ]
   },
   "sources": {

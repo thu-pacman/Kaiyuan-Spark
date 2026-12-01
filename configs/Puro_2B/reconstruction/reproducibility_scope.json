@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "release": "Puro-2B-v1",
+  "level_1_historical_document_data": {
+    "status": "conditional-recoverable",
+    "claim": "Using the published membership/progress metadata, the raw inputs can restore the historical document token multiset, source IDs, available scores, duplicate multiplicities and curriculum records.",
+    "required_checks": [
+      "The selected raw token fingerprints are present with the recorded multiplicity.",
+      "The tokenizer, token hash contract and score/progress sidecars pass verification.",
+      "The build output passes the phase totals and pair/multiset checks."
+    ],
+    "does_not_require": "The original HF commit label or the original Spark row order, because historical membership metadata is used to select the documents."
+  },
+  "level_2_fresh_recipe_replay": {
+    "status": "conditionally-deterministic",
+    "claim": "A fresh scoring, deduplication, sampling and ordering run should reproduce the historical result when raw bytes, preprocessing, model bytes, code, dependencies, Spark version, input paths, partition layout and seeds all match.",
+    "layout_sensitive_operations": [
+      "Spark sample with a seed is sensitive to input partition and row layout.",
+      "The configured MinHash representative uses a partition-dependent monotonically_increasing_id.",
+      "Approximate quantiles and Spark random/order keys can depend on partitioning, file paths or row IDs."
+    ]
+  },
+  "level_3_historical_order": {
+    "status": "partially-traced",
+    "claim": "Historical phase-level seeds, input paths, shuffle partition counts and successful Spark jobs are recorded in raw_provenance.json.",
+    "missing": [
+      "Complete file-to-partition consumption mapping",
+      "The exact historical distributed Python bundle and all runtime dependency bytes",
+      "The complete writer/read-order manifest"
+    ]
+  },
+  "level_4_packed_training": {
+    "status": "not-verified",
+    "claim": "The original Parquet-to-NPY packed bytes and per-step training order require the original packer artifact or an equivalent lossless packing manifest.",
+    "missing": [
+      "Packing code and invocation",
+      "EOS/BOS, concatenation, sequence length and tail handling record",
+      "Shard, worker, rank and resume state used by the training dataloader"
+    ]
+  }
+}

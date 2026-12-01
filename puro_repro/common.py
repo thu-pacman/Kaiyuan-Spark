@@ -103,6 +103,10 @@ def checked_config(path):
     if config["raw_provenance"] != provenance["file"]:
         raise ValueError("Raw provenance identity differs from release lock")
     verify_file(path.parent / config["raw_provenance"], provenance["sha256"])
+    scope = release.get("reproducibility_scope")
+    if not isinstance(scope, dict) or set(scope) != {"file", "sha256"}:
+        raise ValueError("Release is missing the reproducibility scope lock")
+    verify_file(path.parent / scope["file"], scope["sha256"])
     if set(config["nemotron"]) != set(release["raw"]):
         raise ValueError("Nemotron component identities differ")
     for key, spec in config["nemotron"].items():
