@@ -1,0 +1,5825 @@
+{
+  "revision": "9bc9fe5cba2375cd083cb15b8f576620b943a7f6",
+  "files": [
+    {
+      "path": "phase1/alpaca-zh/part-00000.parquet",
+      "rows": 48818,
+      "source_ids": [
+        "alpaca-zh"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e0959cf95b249a29307a0b576b58568988d7122ebb204c8397743a969d7c5096",
+      "bytes": 12091833
+    },
+    {
+      "path": "phase1/arxiv/part-00000.parquet",
+      "rows": 174787,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "11b52f21efb560a338a7894eeb1deed375c4f1202a3b68ca7a6968fb3a576fb4",
+      "bytes": 2318552736
+    },
+    {
+      "path": "phase1/arxiv/part-00001.parquet",
+      "rows": 170819,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9892b2e3d7eeb9ddd0f846ee53bc3ede5af0c42604a88988a9f199327a326e9f",
+      "bytes": 2321547418
+    },
+    {
+      "path": "phase1/arxiv/part-00002.parquet",
+      "rows": 165430,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b1fea355a14e7418eb07e05e4906d44c79439d9208227d155061f242daeb8226",
+      "bytes": 2305045608
+    },
+    {
+      "path": "phase1/arxiv/part-00003.parquet",
+      "rows": 162694,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ff54350230db22c9c5dc9b0db772d256f319887c54294497d6b149131a7cbc36",
+      "bytes": 2312169821
+    },
+    {
+      "path": "phase1/arxiv/part-00004.parquet",
+      "rows": 160472,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7e918a5ff6c9a6e32ee690956ada3ed34866a49b9561959b50c8cdb922adc759",
+      "bytes": 2306032528
+    },
+    {
+      "path": "phase1/arxiv/part-00005.parquet",
+      "rows": 159246,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "879bf53d2d4d5592f39dce887262ca46f58f3e18ab97ba91fb936dda1a245697",
+      "bytes": 2295062312
+    },
+    {
+      "path": "phase1/arxiv/part-00006.parquet",
+      "rows": 157166,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cb8df15056d57b0bf1f2e263622b6699629829661d9f0508c95ee42b9ee18f38",
+      "bytes": 2287117645
+    },
+    {
+      "path": "phase1/arxiv/part-00007.parquet",
+      "rows": 156995,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6a0b4b181be86d7a3cccdf77bf441476fd31453e47a192ed13d145dfb9f087f9",
+      "bytes": 2301924923
+    },
+    {
+      "path": "phase1/arxiv/part-00008.parquet",
+      "rows": 155115,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1f842dee89b1147b9a551ee05e6e1c56bb7e367a42e0254edb5f155d5ae06ec1",
+      "bytes": 2282716678
+    },
+    {
+      "path": "phase1/arxiv/part-00009.parquet",
+      "rows": 95582,
+      "source_ids": [
+        "arxiv"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "31ed4cb64fdedf29e44c64972627447ca9d4c8e435e2d41b8a14df4b809776b9",
+      "bytes": 1371449352
+    },
+    {
+      "path": "phase1/baidu-baike/part-00000.parquet",
+      "rows": 587820,
+      "source_ids": [
+        "baidu-baike"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "30b2175cfe2ba9422e81abbdebdd17d108eb6559cc334b7dfeb60de006d5c5c1",
+      "bytes": 1146146457
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00000.parquet",
+      "rows": 2361256,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ba77176de274990348fa884bb00e6a9b13a80432d44b02743e0a47390a723040",
+      "bytes": 2590134377
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00001.parquet",
+      "rows": 2903044,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bd2f64ca620a114cb07fd65652006c469681db4a4093682c4ff17c8fc14773d8",
+      "bytes": 2555194932
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00002.parquet",
+      "rows": 2527192,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a78772f8301eecf7ab0d25f528cb53f4a0c86da9fd414d4843457ab1f214cfcf",
+      "bytes": 2564218960
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00003.parquet",
+      "rows": 2884137,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e786f07ab389487dbb2d62f9bda19a180602e7349f2301c0cd331a3976edfd2d",
+      "bytes": 2587098545
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00004.parquet",
+      "rows": 4204654,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "61d3a2304a094a6ad26aef58c622e8b4b3b53d877dc3573b434817b1876b2090",
+      "bytes": 2576104205
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00005.parquet",
+      "rows": 4519596,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e7d6f28ae8660bc859b0058bc5d8b1884a9239b6ca162d95aafc451506d1d37e",
+      "bytes": 2573327705
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00006.parquet",
+      "rows": 4536170,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1ba208b0e80062d0cc7327b2fbc9ea9f138026afa9ca6ec0e42a5fc5926a7fa9",
+      "bytes": 2580483441
+    },
+    {
+      "path": "phase1/chinesewebtext2-highquality-top50/part-00007.parquet",
+      "rows": 1593234,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "245c46548417bc6bb36baaae7ada8d8265741e7c94642a057f8338da6468a3b6",
+      "bytes": 1026366561
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00000.parquet",
+      "rows": 1850557,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "21d4076499054412b1b579f7f6d60041035cfa4c1e378c02d31b87f1de7b9cac",
+      "bytes": 2160039931
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00001.parquet",
+      "rows": 1849747,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ef5501bc567e0c78bb94270a14f0a64d9b24ca8d60e5ca60bc57b91ae48cb844",
+      "bytes": 2159158785
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00002.parquet",
+      "rows": 1849266,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c43c5a4ab2d54911e6f49c0fd45fd744ff4d40487e03e98866122d49f42dc91b",
+      "bytes": 2157199547
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00003.parquet",
+      "rows": 1849132,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "05e9adedf700c5878cc37a9dc50073e84f94b82e1bfe7a809868b3cca6f28aba",
+      "bytes": 2157779699
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00004.parquet",
+      "rows": 1849300,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cac9ec551ae36bf599f66fc795271509d7a5f92976170246a758fc713a3a8bdd",
+      "bytes": 2157153253
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00005.parquet",
+      "rows": 1848871,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "702e909f8d41935f5c8ca1b2862e4c24b464ea3a6f583aeb25bf54974c4398e4",
+      "bytes": 2157654605
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00006.parquet",
+      "rows": 1849242,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d7b149f8f0a50a3eb14d6504095d26d093baecaa19f57ad30db7449770efcf33",
+      "bytes": 2156146604
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00007.parquet",
+      "rows": 1848962,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3f011ff709d9d9b0d3a9568380042493943b9cd9f1f831ec854103bb7987df0e",
+      "bytes": 2157363921
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00008.parquet",
+      "rows": 1849247,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d9d37b2a917f37971fdb94e363cf8bd77378896123a8eb3c45410a2512f09495",
+      "bytes": 2156550298
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00009.parquet",
+      "rows": 1849132,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a0906e2d006c7b5fe6ff430a40d87e3d93de5c561f5b72533b9f676fb26d4e04",
+      "bytes": 2155733974
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00010.parquet",
+      "rows": 1849144,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "68325e414440b8a9c9d91517e30e3f46a88d1b88fbc3554c85767c0e8c5b4e31",
+      "bytes": 2155536538
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00011.parquet",
+      "rows": 1848995,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f9e3bf28c29b32c72f59ed67ee57d8302d0b7afdaf0f39eb5bec35255c5708c4",
+      "bytes": 2155414721
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00012.parquet",
+      "rows": 1849000,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0f7603e915e3cdc65db84ff8e5e42301705a22d532e8b89355ed33f18e892587",
+      "bytes": 2155522785
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00013.parquet",
+      "rows": 1849134,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bca7ebf55a849979bf7425d46e9440604c196355a64ef25bd28d059ea29027ad",
+      "bytes": 2155934305
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00014.parquet",
+      "rows": 1849063,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3076ad53a6b6ee4b90713a6fb2fb5210a85393978c2ed80ceddd7473aa920517",
+      "bytes": 2155261158
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00015.parquet",
+      "rows": 1848941,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c3a7d61bcca4034c375b943d770470614b7b016aed8dda9d6941d92b33930520",
+      "bytes": 2155261377
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00016.parquet",
+      "rows": 1848986,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8761a6eb7194c2611e0c8789aa433acdb643c70939c1d9bd1371ed6fe119c21b",
+      "bytes": 2154889396
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00017.parquet",
+      "rows": 1849189,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a0c483d9e679f2b53ac5ac61231c91970b76cf9706f6b24b2f244a0cf8b611bb",
+      "bytes": 2153268906
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00018.parquet",
+      "rows": 1849000,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "dca38840166778036f301d25a34922b29a39151faa159975397c4db62e3ef2da",
+      "bytes": 2152640811
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00019.parquet",
+      "rows": 1836672,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e37d12e7a96304a5c84aa6178d5f49e1d81f41a39c4cbd62a32c10d7740d9c0c",
+      "bytes": 2142496802
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00020.parquet",
+      "rows": 1853730,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8701c8ee5333acf21094baeb9ead8ace8985c3089aef7737838fe9b971d3c9bc",
+      "bytes": 2159838243
+    },
+    {
+      "path": "phase1/cosmopedia-v2/part-00021.parquet",
+      "rows": 308690,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "fc4fa435a8817b3a2ff794d46ca86a225d6493b8baea1fa3e1f2eaa39489f5ad",
+      "bytes": 359699532
+    },
+    {
+      "path": "phase1/finemath/part-00000.parquet",
+      "rows": 1632000,
+      "source_ids": [
+        "finemath"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b7954f88eb927980e5ab9fe58d32509d61499765f5269e52672abe91dc335a48",
+      "bytes": 2444932892
+    },
+    {
+      "path": "phase1/finemath/part-00001.parquet",
+      "rows": 1631000,
+      "source_ids": [
+        "finemath"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0cb4a8b64fa1274d09ca538f597658f6557eafd895576e9907369f22a22fea4d",
+      "bytes": 2445750388
+    },
+    {
+      "path": "phase1/finemath/part-00002.parquet",
+      "rows": 1614795,
+      "source_ids": [
+        "finemath"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "443b7d84859f007110ebad929fe25ee49ae1beea99b977d380d7656cfcac0f71",
+      "bytes": 2430972797
+    },
+    {
+      "path": "phase1/finemath/part-00003.parquet",
+      "rows": 1623619,
+      "source_ids": [
+        "finemath"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f2c4f00a5565098b417be0a7fc574fc8707d0bf62583e713f92c40e71c3f1e5e",
+      "bytes": 2424808029
+    },
+    {
+      "path": "phase1/finemath/part-00004.parquet",
+      "rows": 198079,
+      "source_ids": [
+        "finemath"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cef440052eb581ebc8d6376e2aa0b97bbe6a52f57fb42ea1e24e819e19e6aedd",
+      "bytes": 294440562
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00000.parquet",
+      "rows": 1156769,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "571da65fb5ae9c555f44e2315ece26f296cbdafc26c3d85cdcef535b9c316815",
+      "bytes": 2572448138
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00001.parquet",
+      "rows": 1174443,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c0dcdf2f9188a8ae7774c08af0054e43721de9954a01b5b0dd93a4ec524cffe3",
+      "bytes": 2572828318
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00002.parquet",
+      "rows": 1182332,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9cbd5c6fe4697618bbf8e2c54b5e04878ae9366e2e2a557b2e7f56e5096c3cf0",
+      "bytes": 2575651666
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00003.parquet",
+      "rows": 1186912,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ac4867057ba4fad5980c2e9a48362d25117a8d29233d3600ea2ddcdb314a6b2d",
+      "bytes": 2576367755
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00004.parquet",
+      "rows": 1191830,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0357b02dffbaf87b5a6d264d793e0f34e43fec9261d1e856c08a0ce3562c3161",
+      "bytes": 2576616366
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00005.parquet",
+      "rows": 1193629,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "89e73a1adc44f4fff2918155b43e5c077d94d3362c047e43a2b9ed5ff4d6f498",
+      "bytes": 2572639647
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00006.parquet",
+      "rows": 1201097,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "aad6d4b028592678c9be890c2833d1e13f72986a71ba66b7b6592a3826cc82c5",
+      "bytes": 2577567128
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00007.parquet",
+      "rows": 1202847,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c5089b302076ae078553bd7f7a984a0a93e8cd2e7b3eb941f4c0ebe8d8298150",
+      "bytes": 2574741633
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00008.parquet",
+      "rows": 1207815,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9bad2322cb797ec1f44de4b533b5cfc4d19fefaeafb477db3c3118d2676da8c4",
+      "bytes": 2576124669
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00009.parquet",
+      "rows": 1211805,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "46441d0004f4508d21b3b7831d91146363ac811b2beeb7c2b74b786b653f207e",
+      "bytes": 2575067461
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00010.parquet",
+      "rows": 1207796,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e86ade46dee1b54c99961d124100030346611cfec8d5656dc668c610e245b45a",
+      "bytes": 2574869914
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00011.parquet",
+      "rows": 1200805,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1020acbf75a34398546b64b1fe7c2eef7f70f869718501b57eb69fe63f3e2951",
+      "bytes": 2566543703
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-dedup/part-00012.parquet",
+      "rows": 540638,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ff3dcc52f43cce38c2ad4386c68c3188c2405fb76054f244702924362182162c",
+      "bytes": 1162929759
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00000.parquet",
+      "rows": 779230,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b88454ffb5fa3e69bf093d655e1d4eabe649a0f0f242e23b2f5ad1393162079d",
+      "bytes": 2300649048
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00001.parquet",
+      "rows": 1435631,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "77dfcec16d10da4005bdae19450c81aa6256335a5dfd63576e0ae70b8342e308",
+      "bytes": 2433006854
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00002.parquet",
+      "rows": 936502,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "184dd36e274fc7bf16a4af2603123adbb367bf557780af81046b878cf9cf1c09",
+      "bytes": 2450916541
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00003.parquet",
+      "rows": 1093771,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "267fc230fe8b6e095dc4a86b8b024f06bad0996eb614f90003b4eaff7e3120d4",
+      "bytes": 2529656266
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00004.parquet",
+      "rows": 1286723,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "fe626ba584af680ddf7806b427747716b33ff4b0003afb7ce27042d9a2cbb603",
+      "bytes": 2552715371
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00005.parquet",
+      "rows": 1292033,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bd0b8c333de6b09773e1daf1c13df81f051271d1ed49b68d253ad1316874bcaa",
+      "bytes": 2557629998
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00006.parquet",
+      "rows": 1253777,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e5dac545fac6503d079e1f8e2340aedcd4308109c427a75fe15927e34330999e",
+      "bytes": 2541904389
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00007.parquet",
+      "rows": 1083527,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "449d7c0a828ce89187a9437a747edf6ee1be1697a6bddedf1369ff412936933f",
+      "bytes": 2505668403
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00008.parquet",
+      "rows": 1031242,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a8ad0b3dbf79b4e674a01a0add78353049055c07cdd41ad65f5360204ef58824",
+      "bytes": 2513816011
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00009.parquet",
+      "rows": 1167370,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "54e7daaf015205c974728a40c17a9078fe17a9533f49cafd8cfeb4665b190ce0",
+      "bytes": 2520256552
+    },
+    {
+      "path": "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00010.parquet",
+      "rows": 114288,
+      "source_ids": [
+        "fineweb-edu-chinese-v2.2-3_4-top20"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ddb6fc5df24e77b53bbd3c6f40c7802d8059915f98a5a490257dbddd1071119f",
+      "bytes": 175093007
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00000.parquet",
+      "rows": 1487223,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3d09f5aed35504612b58e8926790d57fe254dbd166fbb750cc57a7ff12fb4020",
+      "bytes": 2398598291
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00001.parquet",
+      "rows": 1509270,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bad0d0715734ae31741e6a4e38420106352830f4870b745e3468b94d6782ba59",
+      "bytes": 2399548213
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00002.parquet",
+      "rows": 1533649,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e1c3fca685225ca1dcfeac825b6195860979628c5c8c93ce1362eec5ce0b8de9",
+      "bytes": 2404066491
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00003.parquet",
+      "rows": 1536634,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "10f8f31dcfd01246061ab0c488ee16bf6d861d64d4698f3f428761e0d14326c9",
+      "bytes": 2394443834
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00004.parquet",
+      "rows": 1554380,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "86ac03ff995ebf6a9808bbbbc4f38539abef658d85f17489f3cd3852951652de",
+      "bytes": 2396785432
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00005.parquet",
+      "rows": 1552813,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ff65181c63ca3a0df14d830a84352fbf04ba4f16d89306a4999f4d18e90d1ba1",
+      "bytes": 2403340040
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00006.parquet",
+      "rows": 1554177,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b1b90ae3a19c1d2ca87c6dd215fb8ef4a561e75d96076b553b7601a546829081",
+      "bytes": 2397435595
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00007.parquet",
+      "rows": 1525678,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6091927ed92530c456ec0aa978c41785a3b581325a057fa51c2bb944d67d8435",
+      "bytes": 2390204121
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00008.parquet",
+      "rows": 1520353,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "458174f2eea67b03a5a05b81fc8b2acf0da306eb9c868159a1acf31421624368",
+      "bytes": 2386705188
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00009.parquet",
+      "rows": 1490760,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "01a4d3bf5087e421f4e6fc91b4f95074cfcdb673055481830291d36d5bba0a35",
+      "bytes": 2386455577
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00010.parquet",
+      "rows": 1473472,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d58616ba30ebef984e77fcfbc4ca3843f8672eef3ce0fda98515c1ff0495e00a",
+      "bytes": 2384147730
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00011.parquet",
+      "rows": 1456177,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "84e037366687be9f6b13ef7f4c7f33bd8be4e6d0f7f70feb493fdbaaf7fdbaf8",
+      "bytes": 2389335712
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00012.parquet",
+      "rows": 1445709,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "84fc79fefd2c8183a4c11bba19ec181ac208021a3fe8d0389a299bff3da5791a",
+      "bytes": 2380359857
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00013.parquet",
+      "rows": 1436740,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "46847d119ca297231f1b64ef829db5ae1228391081f6a604b7b4cb0cbb5a9a85",
+      "bytes": 2375487744
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00014.parquet",
+      "rows": 1438674,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c603837d8f259b15a59cd171eed65ad4875e4213deeef0d80c4e82918cc86fc0",
+      "bytes": 2382644514
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00015.parquet",
+      "rows": 1410405,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9b096ac8e5e3250eacbd6ec1eeef049fb6fc3c262ff61afd58e1c2c0b9a19c55",
+      "bytes": 2364244470
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00016.parquet",
+      "rows": 1434253,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4e542bc81eea2c6fa3484726a22a3ea268d16cc956725b1300ea2788dafe291a",
+      "bytes": 2375995966
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00017.parquet",
+      "rows": 1444504,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1babfad13a9cd3141b78626c2b698cdc869e0aa00eb39467f085320dac92a7d7",
+      "bytes": 2378373392
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00018.parquet",
+      "rows": 1541418,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "049cd6943b2de896c307a38231289f8a28783460059fe802d59784cb6f61b289",
+      "bytes": 2387617382
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00019.parquet",
+      "rows": 1583887,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0339baa241956041fa2210a8b0c23f67052035ca978ec91a4379c57262048556",
+      "bytes": 2383312240
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00020.parquet",
+      "rows": 1610780,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5592b42754fce96255c4508605c53f0f200d5da44ab2b9b129ddca8cc29f3be0",
+      "bytes": 2388943548
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00021.parquet",
+      "rows": 1652181,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9c3bde8e8633fb13ce4751f3f7a6115286130172a762d2e96f31fd8f090cefd1",
+      "bytes": 2381696706
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00022.parquet",
+      "rows": 1583057,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "defc8f11953013addc77611fec5e4b6875f6c5df139baf10d69d0fe015bc3425",
+      "bytes": 2377761328
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00023.parquet",
+      "rows": 1397970,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a402c5b52c5c562bdbc02d37c57cdbe120832a710b9119ba812b376dca3c9e4c",
+      "bytes": 2376993641
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00024.parquet",
+      "rows": 1426769,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "92cc9b38a2a4f3881c7012fa4e090ab2bd6186615cc2b1872adfc17a90e97694",
+      "bytes": 2386124406
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00025.parquet",
+      "rows": 1448894,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b73bba8b84c2a6940a3f02ab380c21649c7a47e7448314bc24abb5515c90bc44",
+      "bytes": 2390582771
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00026.parquet",
+      "rows": 1469228,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "692d41ca155c8bfba5172db44bb74d17fec2866ecfbfcf0be917406b17a95e6e",
+      "bytes": 2391952017
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00027.parquet",
+      "rows": 1471997,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "2eed432abf1eb1d6419fc3474dd3e9778eb1320d3b0d264285e8baea1cbd28cd",
+      "bytes": 2395416438
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00028.parquet",
+      "rows": 1483224,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8b93a8c2dab384db404d4198cce002394612def9cf24560a6b4874d5c51be828",
+      "bytes": 2390957072
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00029.parquet",
+      "rows": 1492181,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e746f112eda3db53cb8ecfe6b7a342415c073191e858da5759c85889962d0eef",
+      "bytes": 2394151123
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00030.parquet",
+      "rows": 1513332,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "fb86d339aec11c681c3a772f5f4059493418e1ea31d89a710191331d8a9d2553",
+      "bytes": 2399664312
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00031.parquet",
+      "rows": 1518927,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3df802a9906dc954291f4e5cb773dc74ee0fa52b70a6f54be211494dadf9f6e2",
+      "bytes": 2399485326
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00032.parquet",
+      "rows": 1544574,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "befd76463a641dcf0581ffee782bf062732eca03ec1bd7927e06ed5f4cca020e",
+      "bytes": 2401055247
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00033.parquet",
+      "rows": 1549662,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "acdbe322fcef0bd8f44b78d06f3b876e838b69cc9ae4e955b7e87121662cb4d9",
+      "bytes": 2397145003
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00034.parquet",
+      "rows": 1565912,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e3d53e434258c78d6cc53e451567f28649821fe31da2b22d2ce88d54eb323f94",
+      "bytes": 2393924629
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00035.parquet",
+      "rows": 1591807,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6bb8cdac34bb80aaf7c38c9448ae81f9672b5741ff0f18837b62a2e1fb4db000",
+      "bytes": 2388424245
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00036.parquet",
+      "rows": 1631577,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b23a180226db2cef288c1c00ad41c1f241ff1dcf6398b0d2ad7b993397bf75e7",
+      "bytes": 2384524148
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00037.parquet",
+      "rows": 1704331,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "925bce135474ac84d3828c3163c5747471733444e6bc5805e5d547c878e4b153",
+      "bytes": 2381849376
+    },
+    {
+      "path": "phase1/fineweb-edu-dedup/part-00038.parquet",
+      "rows": 337964,
+      "source_ids": [
+        "fineweb-edu-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "76246a853f51566a88739b5f7a2444040411302a5a6a62fba40c44d730dc3626",
+      "bytes": 510653740
+    },
+    {
+      "path": "phase1/finewiki-zh/part-00000.parquet",
+      "rows": 1295955,
+      "source_ids": [
+        "finewiki-zh"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "589b1160e100f920737a653a19366d02882420fc328c1401f8008e60c3081854",
+      "bytes": 1290436883
+    },
+    {
+      "path": "phase1/python-edu/part-00000.parquet",
+      "rows": 5847638,
+      "source_ids": [
+        "python-edu"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9008aa3cd3bdc9d3566192704ce13e67cf9ba2ba1cae7e9221b36d44fa417d79",
+      "bytes": 2635939479
+    },
+    {
+      "path": "phase1/python-edu/part-00001.parquet",
+      "rows": 1830810,
+      "source_ids": [
+        "python-edu"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b2e6201a03ccbabcde5a37d8c7083c4cc944c8c51064163d25fed16d74a6ce71",
+      "bytes": 807260184
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00000.parquet",
+      "rows": 1182423,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "628fee1bcb36aecd0d219662b82335ad58ce7a63461f00d628947422a9f02713",
+      "bytes": 2351525121
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00001.parquet",
+      "rows": 1200445,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cd39059170ba5f3f3b71b8e0a5b727edf256c038c18be566e76f7aaf6792d529",
+      "bytes": 2347998878
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00002.parquet",
+      "rows": 1210012,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d45530c6e30be3071be0826d4647b2a2c830f7bbdb6225aaae6b32ce512e1245",
+      "bytes": 2350022612
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00003.parquet",
+      "rows": 1188063,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "68bd0e42287eed50d1236c47ac35e3f559e55d1a5c2122e312b53b5e257c4f62",
+      "bytes": 2361726120
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00004.parquet",
+      "rows": 1187310,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "23adb1446df6c1c4fc0166c54774dc33716101cfc4b86d5fbbe24d980f199437",
+      "bytes": 2364342627
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00005.parquet",
+      "rows": 1165295,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d3f4cd9ad55dd5a66c772420311788238198c8913205d9ace8386ec0f33f2664",
+      "bytes": 2362759679
+    },
+    {
+      "path": "phase1/swallow-code-v2/part-00006.parquet",
+      "rows": 42049,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0e981c4e56b0c2863ff7909024d6be4091414f541ca963d1d6825d2f11ba3643",
+      "bytes": 95158692
+    },
+    {
+      "path": "phase1/swallow-math-v2/part-00000.parquet",
+      "rows": 1655198,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ce070794cd86e55e7982fe3e0e70cabc1e3116108355a98308e011f57bcc4085",
+      "bytes": 2358640929
+    },
+    {
+      "path": "phase1/swallow-math-v2/part-00001.parquet",
+      "rows": 1647953,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b34b0e7866433e2d69bc6728616ea7d1ff41bc2b9a6b7c1967f42f1479ab40fe",
+      "bytes": 2352662352
+    },
+    {
+      "path": "phase1/swallow-math-v2/part-00002.parquet",
+      "rows": 2795678,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "668da5cf755a85ace71e76673b425ce62f9894b8140842ef0f91ed9af870e0f7",
+      "bytes": 2415663515
+    },
+    {
+      "path": "phase1/swallow-math-v2/part-00003.parquet",
+      "rows": 1683909,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e22fa4d5722e85d988e39cc239a942b8bb49cfd90c347d72cb2b9332cdcb8519",
+      "bytes": 1592489907
+    },
+    {
+      "path": "phase1/undl-zh2en-aligned/part-00000.parquet",
+      "rows": 15331650,
+      "source_ids": [
+        "undl-zh2en-aligned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4da45ce7011288649ccce2ae4dbbddd8906b4beafc7ef3260063f4e8deb8e36a",
+      "bytes": 2246027286
+    },
+    {
+      "path": "phase2/alpaca-zh/part-00000.parquet",
+      "rows": 48818,
+      "source_ids": [
+        "alpaca-zh"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "28b4267cd99f3e19bdf9fa4c74e869209948830f508be63be8e9c43031cd6a1e",
+      "bytes": 12091833
+    },
+    {
+      "path": "phase2/automathtext/part-00000.parquet",
+      "rows": 1272945,
+      "source_ids": [
+        "automathtext"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ce956581f4efceccc05864aed90ea0ee6eb24f0c49452860f661bd75f61462a9",
+      "bytes": 2464096299
+    },
+    {
+      "path": "phase2/automathtext/part-00001.parquet",
+      "rows": 1275240,
+      "source_ids": [
+        "automathtext"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "23a7b538242be08016d0aafbfc07eec31b2855357466775bc226bfb7d49c2eda",
+      "bytes": 2464324851
+    },
+    {
+      "path": "phase2/automathtext/part-00002.parquet",
+      "rows": 1281927,
+      "source_ids": [
+        "automathtext"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b9841546b6d54e2b0ec6f397a8071d611d797b968aa5a5823d5d43038a2a82d7",
+      "bytes": 2465470563
+    },
+    {
+      "path": "phase2/automathtext/part-00003.parquet",
+      "rows": 1106180,
+      "source_ids": [
+        "automathtext"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8e4ba82d682fb84c22463a459e17562682e795308db3cdaf74adae61eb25d655",
+      "bytes": 2043341188
+    },
+    {
+      "path": "phase2/baidu-baike/part-00000.parquet",
+      "rows": 587820,
+      "source_ids": [
+        "baidu-baike"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "58c0826eec1776fcbe265a2c5c0c4ed30f7afef6aa60288fd57b65b6679d11a8",
+      "bytes": 1146146457
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00000.parquet",
+      "rows": 1980710,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3b402073bd8d25ca019878bf3d0ecd5bc7bbe97ac9749ab08833b64d49a6a35b",
+      "bytes": 2616335229
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00001.parquet",
+      "rows": 2802195,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1566ab351d3871a154f710d1282893c6455c8a5121a41049a330bdac208482ab",
+      "bytes": 2554346165
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00002.parquet",
+      "rows": 2776191,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b5e7671854c1f750580e65fb058bebd76757fdb6ab3706c7aabd08524cc1f0dc",
+      "bytes": 2570182838
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00003.parquet",
+      "rows": 2535209,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0f38ed484a66d044e8d75474a9073b07b0155a78dab223798a8dfb4285a33172",
+      "bytes": 2572685479
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00004.parquet",
+      "rows": 2352660,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "455ca8d98f67720b8b7092d48cfbb5da874e95725b3f39678a856db2db564d88",
+      "bytes": 2565909648
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00005.parquet",
+      "rows": 2623725,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "718229879416ae757a17da74e09615e80972f3a5daaf5aeb61429e988dda72b4",
+      "bytes": 2574491924
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00006.parquet",
+      "rows": 3419983,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "29961b8229bdd1b3dd3ba979f6506a29c258ac9eb4a53b0e780ce9df16c08bb4",
+      "bytes": 2586209545
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00007.parquet",
+      "rows": 4307381,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7b2491f83b2018bccc6ba6a6007c650e85392b8f105bca059bbdaec36f9d86c4",
+      "bytes": 2581978515
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00008.parquet",
+      "rows": 4476073,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bc56966da2871b77db2330f4011901a910851efd006137925dac0148fe8333bf",
+      "bytes": 2567909356
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00009.parquet",
+      "rows": 4504345,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "abd7cfca5579acf39306086b38d6df4792ef59bb6245a84452cd762679156e31",
+      "bytes": 2579959061
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00010.parquet",
+      "rows": 4497179,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ca0d02ee8e9a5bfc8ed23a02ee59d1494170162b1df1351de5a3a9b718ee782c",
+      "bytes": 2576096113
+    },
+    {
+      "path": "phase2/chinesewebtext2-highquality-top50/part-00011.parquet",
+      "rows": 2560377,
+      "source_ids": [
+        "chinesewebtext2-highquality-top50"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "21210b19dafbd60e99423cc6e2c133047708bae0ae70c1923d9734760971dbca",
+      "bytes": 1703745320
+    },
+    {
+      "path": "phase2/codeforces-cots/checker-interactor/part-00000.parquet",
+      "rows": 35718,
+      "source_ids": [
+        "pac-codeforces-cots__checker-interactor"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "92ddf7e70bebf12419f9d741bc5255059edf687d272f80e1231196c33b7622f3",
+      "bytes": 56581386
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-decontaminated/part-00000.parquet",
+      "rows": 40665,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-decontaminated"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "14be9105e011c471c7fc18a5bdaa70b1f82fadcb4efcbcf9583fa1cec8674360",
+      "bytes": 380260979
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-py-decontaminated/part-00000.parquet",
+      "rows": 8133,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-py-decontaminated"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f2471f307a56a981959df33b5b4c0ee24321044e687aab490c1cc9a89ae5a985",
+      "bytes": 85970751
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-py/part-00000.parquet",
+      "rows": 9556,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-py"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c76d0ad66587e69181ef4f015af73522cad50e9b5b98c531ec4fc08bfa5283be",
+      "bytes": 102924350
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-short-and-long-decontaminated/part-00000.parquet",
+      "rows": 16266,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-short-and-long-decontaminated"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9cd1a7b2d2beb780736ff96475819c5f65d4717f6d8e26fb44fb993a1d843d25",
+      "bytes": 171548101
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-w-editorials-decontaminated/part-00000.parquet",
+      "rows": 24490,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-w-editorials-decontaminated"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "eed548a26f07de9a5d7ced9659acc53253c421109a011995f79c54e539d6bc88",
+      "bytes": 189941522
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-w-editorials-py-decontaminated/part-00000.parquet",
+      "rows": 9796,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-w-editorials-py-decontaminated"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "2674e30f3b68dc79dd7862d1c1c040db44813593ddb5295adf06d3ab9c1866bb",
+      "bytes": 83525957
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-w-editorials-py/part-00000.parquet",
+      "rows": 11672,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-w-editorials-py"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "08a32483bcd2e92838bab4c464583a8ebc68e522fdd38341a8b7dcdd24a683c1",
+      "bytes": 101907687
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions-w-editorials/part-00000.parquet",
+      "rows": 29180,
+      "source_ids": [
+        "pac-codeforces-cots__solutions-w-editorials"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d8eba7e8c44b99dd531f8135fb4ccf77927e768aecc01a05f13a4dbbcc296a63",
+      "bytes": 231219695
+    },
+    {
+      "path": "phase2/codeforces-cots/solutions/part-00000.parquet",
+      "rows": 47780,
+      "source_ids": [
+        "pac-codeforces-cots__solutions"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "93c799814ec4ef9ea7ca48e8d69f22e5a713be91aafae0d968f0caa45e3d3708",
+      "bytes": 455414962
+    },
+    {
+      "path": "phase2/codeforces-cots/test-input-generator/part-00000.parquet",
+      "rows": 20620,
+      "source_ids": [
+        "pac-codeforces-cots__test-input-generator"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "063f9e709e3ceba188249523df2adb191e0f5ac462bbbc21d7921d4c68d9cdb2",
+      "bytes": 180139946
+    },
+    {
+      "path": "phase2/coderforge/trajectories-tokenized-qwencoder/part-00000.parquet",
+      "rows": 75969,
+      "source_ids": [
+        "pac-coderforge__trajectories-tokenized-qwencoder"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "60de5fa1c00fb0e2f43b35593afc30bc4ed7f4b5926d83c23730d3b3d0adb627",
+      "bytes": 688748843
+    },
+    {
+      "path": "phase2/coderforge/trajectories-tokenized-qwencoder/part-00001.parquet",
+      "rows": 77677,
+      "source_ids": [
+        "pac-coderforge__trajectories-tokenized-qwencoder"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "54c0c0b2571b472ef348b71574df2689d6d62c05f5a4a7c181246b863314af79",
+      "bytes": 677067145
+    },
+    {
+      "path": "phase2/coderforge/trajectories-tokenized-qwencoder/part-00002.parquet",
+      "rows": 81448,
+      "source_ids": [
+        "pac-coderforge__trajectories-tokenized-qwencoder"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "982dfde4ab4aac1bd32c029ee34b55c7cf4e534938735f98c9c1132a36aefd99",
+      "bytes": 677529420
+    },
+    {
+      "path": "phase2/coderforge/trajectories-tokenized-qwencoder/part-00003.parquet",
+      "rows": 69815,
+      "source_ids": [
+        "pac-coderforge__trajectories-tokenized-qwencoder"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6500b5b0e454764ba541dbb377dcaecc0faa62b22bf1ca2e5959c009224e3d40",
+      "bytes": 690036035
+    },
+    {
+      "path": "phase2/coderforge/trajectories-tokenized-qwencoder/part-00004.parquet",
+      "rows": 52496,
+      "source_ids": [
+        "pac-coderforge__trajectories-tokenized-qwencoder"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "06213049b35bb0ba21886a481131590e5d9af8174ffe3b41489d7b27f0040470",
+      "bytes": 477059655
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00000.parquet",
+      "rows": 1849413,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d82a9459c44a68b8dad73c384da5ad49659ff45469dc3c4f2e3f3585bcd6ede7",
+      "bytes": 2155860420
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00001.parquet",
+      "rows": 1849192,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "637924b10fbd6d9d63822af32d68accf7f8d809284c762c88d1be4a6b8b0b93f",
+      "bytes": 2155379287
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00002.parquet",
+      "rows": 1849098,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3266ff981d67930fe4c631ccce805fb4008b62ce816e9158a1f17c5d1877a954",
+      "bytes": 2155238996
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00003.parquet",
+      "rows": 1849213,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e80869444c7febd92d1821334b9b85f341b6cb5af07b64578af8cf002e46b8b5",
+      "bytes": 2156554591
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00004.parquet",
+      "rows": 1849402,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bd94672f4a4ca100bfa4ac24d9e7bcc8e38c06738b1370a2e32498e2507c2d63",
+      "bytes": 2156223359
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00005.parquet",
+      "rows": 1849120,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a804571b2bb62b95d6d3bf49e1b73f3a5389cfef81fc56773f9c2751efabc518",
+      "bytes": 2155153920
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00006.parquet",
+      "rows": 1849164,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3f99c8a31b52a7d30bca55c4f7ba41fd609765b55223789afbe9f41d4d9bbeb7",
+      "bytes": 2156936661
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00007.parquet",
+      "rows": 1848946,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1bae6163970958626150aa4e4610915c311a483d6b9f0018070854ed8ae46db0",
+      "bytes": 2156629919
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00008.parquet",
+      "rows": 1849420,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bdcd9fd16bb4b3c77ad696bedf6f41612bb5698e21c68e7182ce8c842f71d11e",
+      "bytes": 2155974112
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00009.parquet",
+      "rows": 1848982,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a22ea05b68996f3abe23601516995467864465b4000f3e361a0657bca8b51635",
+      "bytes": 2155892131
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00010.parquet",
+      "rows": 1849308,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "13f34b3f0e8c0615c23c5d62fe8bcdfe3d9bf02567d755b2f1c2730f2f1d4f28",
+      "bytes": 2156564046
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00011.parquet",
+      "rows": 1848260,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a81c5080abee324ce000fa9c79efe46c9a5c1f34bbec6aa63eda4c71134252ee",
+      "bytes": 2155396118
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00012.parquet",
+      "rows": 1849348,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b3c4b3f15d23d79e97b95a659098a1702552f7e46e91e5f2ef1403f6499c4389",
+      "bytes": 2155793091
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00013.parquet",
+      "rows": 1849128,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0a7d13bb843e5b2458523230fbe2a32b9e5ddcd20b17ceeaa568c824cab70291",
+      "bytes": 2156423147
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00014.parquet",
+      "rows": 1849184,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c6d8f0c75fa808bcb9af4530faa70d1017ee860404a4aa0dd141af7d4f4de244",
+      "bytes": 2156283872
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00015.parquet",
+      "rows": 1849142,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f6fe7489c2fe18dbe83fc8410b70eed824dcbb2a971f286cd852a435d795b4db",
+      "bytes": 2156410722
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00016.parquet",
+      "rows": 1848220,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "709bd9351e0184f5aefbb71f13f3a727fb8d9368bab42c6a204144072d191537",
+      "bytes": 2155236141
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00017.parquet",
+      "rows": 1849126,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bf48cf35842c8222a5fd7405f6f0d1d1e0c00ddd0120d3e7000b7651fb90e037",
+      "bytes": 2156257224
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00018.parquet",
+      "rows": 1848293,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0f8ccef7adc1411ec38957b0fe3d7b4d7dcba66474c5261994245051f8068408",
+      "bytes": 2155394779
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00019.parquet",
+      "rows": 1839623,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7470ff6ddf9949c4c24d49e05a7f08469c89665d6d5b4c0f945fa660d8704bdf",
+      "bytes": 2145467690
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00020.parquet",
+      "rows": 1853729,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "622b9ebaf6998d62257c4de9db749ef30d323be18265fb4476aa02614914a639",
+      "bytes": 2161643633
+    },
+    {
+      "path": "phase2/cosmopedia-v2/part-00021.parquet",
+      "rows": 308689,
+      "source_ids": [
+        "cosmopedia-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "2dccd26f7da472dc30e1b53f39d83b824eea32aacfdaf4e32fd0ae7cfaa69575",
+      "bytes": 360666521
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00000.parquet",
+      "rows": 2254646,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "2ba1f5f1882d78dc11ec96f0b184dea2e5fe177e0b8157fff2a163c918bcb1ed",
+      "bytes": 2465166366
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00001.parquet",
+      "rows": 2254698,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7ebc9932e3545a2c1421c04127ef3cda00128ee39392d1dcd454a41b77fcde23",
+      "bytes": 2467157738
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00002.parquet",
+      "rows": 2260898,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c5f87603754c419e27a02de195d48a82844668cfeb60a13e5efec9c706205a44",
+      "bytes": 2467445167
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00003.parquet",
+      "rows": 2253272,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0120672c9314004b9cd4caa8e5a21cddf5e6c6c9eb17472538662e42ba950634",
+      "bytes": 2465345166
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00004.parquet",
+      "rows": 2256652,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b8cec86be61a8fd2809424cc711442cf1eba16c9527aa1e7562831022ab5ff6d",
+      "bytes": 2468405565
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00005.parquet",
+      "rows": 2262363,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e67c9da2d5bed6db988145dfe9ca98131e02013d658a9586bd07c9d64ff1fa4d",
+      "bytes": 2468109564
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00006.parquet",
+      "rows": 2255492,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ec8459e22b56e5cbd6d22917c0dfba4de44bd7c32be551674954bc3da22e83a5",
+      "bytes": 2464622127
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00007.parquet",
+      "rows": 2251499,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9b58e025812ea920248f166432ae3821400f8a3557905a1e1efd9fb1c66067a3",
+      "bytes": 2464552781
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00008.parquet",
+      "rows": 2263702,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0d0f75f0db4ba94a362f4dddce254ab0dd7addde0bb41f15884f9887fb6808f0",
+      "bytes": 2467635701
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00009.parquet",
+      "rows": 2303390,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "928acef8c3d3a6077375b0b00dc925b1c247ce101807e798c5441956662030d6",
+      "bytes": 2465084978
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00010.parquet",
+      "rows": 2306273,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "dc5f28ac118ada7a499e126d1032d1326fe47d6341b06a7e79afd2b9f34e99ed",
+      "bytes": 2464622337
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00011.parquet",
+      "rows": 2317891,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "201dc5998a235dcc30eacc1c4775e4d6f9421821fac7d7167e9a209967cee957",
+      "bytes": 2469538078
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00012.parquet",
+      "rows": 2319679,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d0364344a4141abf9093d129906dfbb6b75577c31bb7ed032484da604a1b7787",
+      "bytes": 2465357199
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00013.parquet",
+      "rows": 2332759,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bc233c08bc5d845a3d86ebdc94f53185d4c41538c64c50b27e6b678d7fcccf4d",
+      "bytes": 2467214311
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00014.parquet",
+      "rows": 2342731,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "087bbb1c56f5ee1dc3aa85a1d1090a870dd07a6323224bc1aed28169e62e9da5",
+      "bytes": 2469048292
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00015.parquet",
+      "rows": 2350256,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c161c3c0675bad1fcec1ac86c7187ba390714c4d0b7e20ec8d2c8b79162a7516",
+      "bytes": 2468375622
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00016.parquet",
+      "rows": 2357042,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "766e60bc12d2ab36d4f0902bb6a44e8bcc36c6462132ce3b57fb3af09903a708",
+      "bytes": 2467041198
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00017.parquet",
+      "rows": 2364369,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "33f260ec0c3ab76999019976dc197308155fbbabdefef5e7effc60532dc3ab17",
+      "bytes": 2469465937
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00018.parquet",
+      "rows": 2323008,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "caf6828ff373eb4e1256c55416a16dc10c931201831eb45eef5d217b87af7455",
+      "bytes": 2471694208
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00019.parquet",
+      "rows": 2303409,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "21425c9cfbde0dd361e2f56e635ff4980735375e6354cccdc04819bca1a973b8",
+      "bytes": 2469665676
+    },
+    {
+      "path": "phase2/dclm-dedup/part-00020.parquet",
+      "rows": 2125170,
+      "source_ids": [
+        "dclm-dedup"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a7cd33ce4666c3250237de73a9fde43aedf88f94dbff0801fd909fb6ec0aa771",
+      "bytes": 2283678209
+    },
+    {
+      "path": "phase2/fineproofs-sft/data/part-00000.parquet",
+      "rows": 4281,
+      "source_ids": [
+        "pac-fineproofs-sft__data"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a7bae972b77b5d175a4b3bb47b6a145a8005e8772c4f88d3fa423ad4b0ce2a89",
+      "bytes": 90959474
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00000.parquet",
+      "rows": 1114943,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e038713534d2c374e4040b0e8e96d6c0d231f2261e1bbeaffba4ee84de3385ea",
+      "bytes": 2549126277
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00001.parquet",
+      "rows": 1115860,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6f20fbd44a39e152f4bbed2e16feadcb74020eace4766c8e17ac905ed12791e4",
+      "bytes": 2550136475
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00002.parquet",
+      "rows": 1113285,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3b0fcc5069791972bb697736ae6907d3b455ff5515a455e4c681082eaf5d83f1",
+      "bytes": 2551816230
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00003.parquet",
+      "rows": 1113867,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3b08a85df71d8bd769804ef74b9bb9fc589eb1e37369fdcf20df07c01310849e",
+      "bytes": 2546781189
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00004.parquet",
+      "rows": 1115671,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9db54a933d1ea66f56c923d2c6c889640a121960c0d6726c213de2faf93dd6d6",
+      "bytes": 2546916395
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00005.parquet",
+      "rows": 1116265,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "837072b6b00a36b4f8c8f8acd1d753eeda17996c5a6c3c18d9dc2b5ae36ac028",
+      "bytes": 2549075710
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00006.parquet",
+      "rows": 1115451,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "540096cda7ac951ef2184821621d818eb8d08d8ed61e357b540260523b694bff",
+      "bytes": 2549111428
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00007.parquet",
+      "rows": 1113456,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "60cbd97331af51c051ac34d653a9fd020a4fc6de90580bdba63978bb094dec3f",
+      "bytes": 2547025275
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00008.parquet",
+      "rows": 1114972,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6cdf145f38588a33e00a1fc70385ceb9d2533914ba40f491d70e196a3cc50ebc",
+      "bytes": 2546150233
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00009.parquet",
+      "rows": 1115008,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "83ba835fae5dd63b2d325fecac7f4ecf98bc379ccb07ef4b0244669e53039b43",
+      "bytes": 2548830580
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00010.parquet",
+      "rows": 1112497,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d947c8f5a2ebbd6e631fbb86fc100d9d3db8182b1f9e78544431b90881bfe0f6",
+      "bytes": 2546818824
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00011.parquet",
+      "rows": 1114974,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1bb14f5dccef3d6ebc2ec21dcb65296e0b3a75a4b6dd582c54095d9aaa67b906",
+      "bytes": 2548936656
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00012.parquet",
+      "rows": 1116106,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7af3761cc853b9254545524e83af4c152e3edbcca9c739371042af3db3bba3b1",
+      "bytes": 2547180813
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00013.parquet",
+      "rows": 1115604,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "96b3b9302f7003b0b7e0570086bd6ae6a70c47bef71feee355e4ad2e77e1d87a",
+      "bytes": 2547844927
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00014.parquet",
+      "rows": 1116458,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e91946c7afa792c418b1096a48fca022ac3b3a4ea1b78fbc5578e1717ae67d09",
+      "bytes": 2550790457
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00015.parquet",
+      "rows": 1116030,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "25092693e8d7b90d1dd0eeb4c44ecce0821ecf730629b8b3f42b9ee3f4cd1fad",
+      "bytes": 2544913827
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00016.parquet",
+      "rows": 1114689,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "39c93d9e4d1868c7c28dd4b5578a73d29618709115bbdc911bb90e9ba491b520",
+      "bytes": 2546919381
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00017.parquet",
+      "rows": 1115378,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e237b068976b3a3f41b4c537c77ad876d3d1494267a147dd8135b3b41ea4b153",
+      "bytes": 2549832339
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00018.parquet",
+      "rows": 1115625,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "60935b84e54ee861c7e7d275af2a1a0ebfb56ef4c1be09908f3f99a075df1d68",
+      "bytes": 2549410326
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00019.parquet",
+      "rows": 1117059,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f0e5f6abde50a966eed2fe228e5919e769e037ae6c71e293db8546567aa9bf4c",
+      "bytes": 2547955035
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00020.parquet",
+      "rows": 1113718,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c34905812ffa8649fced1168174ae0268f3076e8aca93bbaf1bd58339a6b46d2",
+      "bytes": 2546420750
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00021.parquet",
+      "rows": 1116628,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "145377bf1f4e942b4843f8a392c03393d87d6ae023c808f559aa5ad21b2bf8eb",
+      "bytes": 2557223944
+    },
+    {
+      "path": "phase2/fineweb-edu-chinese-dedup/part-00022.parquet",
+      "rows": 47566,
+      "source_ids": [
+        "fineweb-edu-chinese-dedup-cleaned"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cc9d62f98c7e671d1706d7af0a8b61e55a2366a45a6112e291f3086d9b7f088b",
+      "bytes": 108954567
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00000.parquet",
+      "rows": 835408,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "06eae6c9a4a0572ea2de0530641595953a636a61efc28d5fae1c8ca26b43de84",
+      "bytes": 2252556386
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00001.parquet",
+      "rows": 900077,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "80d2480b547addd7a9616b6836e49e475d3be1d4e97e7b2807eb297f0a8ee17b",
+      "bytes": 2305813182
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00002.parquet",
+      "rows": 854769,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "49361f62f6dbe62bcec220ece86bb114e4dd8e4efeb9003c8113438650ea8318",
+      "bytes": 2325347298
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00003.parquet",
+      "rows": 884279,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "32acb843bf40457d89bb90a57b742bbc97f3cbe02600f4116e50e5f830e7b67a",
+      "bytes": 2428591145
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00004.parquet",
+      "rows": 821103,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b97e1bcc1d03b76bf774c8b9b5d8e1b831cce579ac4e3475a8c3a40b79f97861",
+      "bytes": 2366140855
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00005.parquet",
+      "rows": 849883,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d3cf62dcc32f7ee64d945de75c382576bbef75709e3e22b889437b787b5ad7c4",
+      "bytes": 2273195724
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00006.parquet",
+      "rows": 916339,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "936f88c131a3bef9117b6551620e18d4a0297e2b6bb22829e56cb8d259c51b55",
+      "bytes": 2461339069
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00007.parquet",
+      "rows": 906844,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5947522d98e8d7f16d527bd3e52adc4c55cd26ab278041b358ea95bd70e2a014",
+      "bytes": 2499533028
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00008.parquet",
+      "rows": 1427500,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0b4ce2cef5a4594dc82df1291d9fc923e684869879852b3c29b54e3acffcc6fd",
+      "bytes": 2456930094
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00009.parquet",
+      "rows": 1022512,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4e830883cfa5b0458c0b4076bd8cb6f1937a3ae9bea72b4304ce8d7ca2ae8852",
+      "bytes": 2448689841
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00010.parquet",
+      "rows": 1033699,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ed3878f003d7628dd845dc1032ba439140adb44e20f4639713bc7f6355cc207e",
+      "bytes": 2485715086
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00011.parquet",
+      "rows": 1119457,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "824a96f4da0862f24a4ac9f3c29e332fcbd0f542d75a17ace57920e1a563f497",
+      "bytes": 2499960526
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00012.parquet",
+      "rows": 1144182,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4c3fffead3218337103df5da6f54b4ebebb880f2accf19acdb3a807f3e77f280",
+      "bytes": 2514257863
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00013.parquet",
+      "rows": 1148299,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9c66e6dee899d05acfc8b867efbf8505f9fd968a5f314c2c3b7501f010d9fe4f",
+      "bytes": 2505223550
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00014.parquet",
+      "rows": 1158444,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6841af7f531e86de12681b5d9372ff2a3b706c4819968aa6f650930ea6646cb4",
+      "bytes": 2516823155
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00015.parquet",
+      "rows": 1153883,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "474892c2f7cfdce9e76957dab9617c1034cbc140cceef92656930d0c8d736ab4",
+      "bytes": 2508973319
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00016.parquet",
+      "rows": 1184495,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "99a76f68b0c53c102e01cb2889bffce2938d72466f82d1ddb289ff7e4027b33e",
+      "bytes": 2485836211
+    },
+    {
+      "path": "phase2/fineweb-edu-v2-2/4-5/part-00017.parquet",
+      "rows": 426222,
+      "source_ids": [
+        "pac-fineweb-edu-v2-2__4-5"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "081b179d7e31b9b755e7aedd5e8ea16f69fcc03d1a318895fba86c50f5e4f980",
+      "bytes": 766988938
+    },
+    {
+      "path": "phase2/finewiki-en/part-00000.parquet",
+      "rows": 1578017,
+      "source_ids": [
+        "finewiki-en"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "04ef2290dfe6e706ab7355b54872f48a9ac0fd6326c82e96741d8e30d61f11bc",
+      "bytes": 2374362142
+    },
+    {
+      "path": "phase2/finewiki-en/part-00001.parquet",
+      "rows": 1661305,
+      "source_ids": [
+        "finewiki-en"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7ec1d407949038f948d225ea256a7b9d949f9a3c46aa2ee10386179a2549bed2",
+      "bytes": 2387873608
+    },
+    {
+      "path": "phase2/finewiki-en/part-00002.parquet",
+      "rows": 1580388,
+      "source_ids": [
+        "finewiki-en"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "340c6a1d35c46d6fa57c4d2360bc3e2c64e1ff1f1403c9e2bd7d938821f43ab6",
+      "bytes": 2361662087
+    },
+    {
+      "path": "phase2/finewiki-en/part-00003.parquet",
+      "rows": 1569075,
+      "source_ids": [
+        "finewiki-en"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4958b65425e87fb3ed49598d650bda9b752c7c740a3fd9461a38acdd48ba5519",
+      "bytes": 2346342924
+    },
+    {
+      "path": "phase2/finewiki-en/part-00004.parquet",
+      "rows": 225870,
+      "source_ids": [
+        "finewiki-en"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3ec50df434ba96ae90f549c9cc6dc0203e5f43c239b160330ca736653fb64579",
+      "bytes": 221541990
+    },
+    {
+      "path": "phase2/finewiki-zh/part-00000.parquet",
+      "rows": 1295955,
+      "source_ids": [
+        "finewiki-zh"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bd78362ea375defd5322df95509e5a675238e7681b4927eb61c9da6e03d30f1c",
+      "bytes": 1290436883
+    },
+    {
+      "path": "phase2/github-top-code/train/part-00000.parquet",
+      "rows": 704846,
+      "source_ids": [
+        "pac-github-top-code__train"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "78ff0e6b7dd00b77ffcc594591db1f5dc0294ee09d04eae5db536d4901a2338e",
+      "bytes": 675382681
+    },
+    {
+      "path": "phase2/github-top-code/validation/part-00000.parquet",
+      "rows": 34506,
+      "source_ids": [
+        "pac-github-top-code__validation"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "96be1291554f759acff6cf9e36af4635de7c0fc9a29f34ed967ba8afbd5b8afb",
+      "bytes": 36513910
+    },
+    {
+      "path": "phase2/jupyter-agent/data/part-00000.parquet",
+      "rows": 102778,
+      "source_ids": [
+        "pac-jupyter-agent__data"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "908362b5ad31f281a43ae90c4297fb11fb89189837d2620144b26442aac15f94",
+      "bytes": 124568479
+    },
+    {
+      "path": "phase2/longalpaca/12k/part-00000.parquet",
+      "rows": 12000,
+      "source_ids": [
+        "pac-longalpaca__longalpaca-12k"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "96ef7b4c1b2bb27bc37eb69bc00669012cc50f69e7127cff037456fcb4f842d7",
+      "bytes": 133330324
+    },
+    {
+      "path": "phase2/longcodeu/cu-dfa/part-00000.parquet",
+      "rows": 500,
+      "source_ids": [
+        "pac-longcodeu__cu-dfa"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "760f7302a2f9eb7fe12899e7f7bc9094e4bb5a4e7320e9d418e577ec215194fe",
+      "bytes": 19409095
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00000.parquet",
+      "rows": 5991205,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4d968ea2ab8557ce135bd042c701ffbe5bccc455f4b46be202e275ebfc72c11d",
+      "bytes": 2390465477
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00001.parquet",
+      "rows": 6008288,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bc94f05762c3aa8794a74215d72af5e9864a5c70b5512b3a2b67c87be68af70d",
+      "bytes": 2396792041
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00002.parquet",
+      "rows": 5919875,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "58da002158228df3fb09cb148b53cfa7ebe969b0c67a2b627f14a369f109c153",
+      "bytes": 2363756770
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00003.parquet",
+      "rows": 5832747,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5d1c9a8622a90159060b213e66544a41fa93ee06927df4f4681bbe16292bf51a",
+      "bytes": 2334257336
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00004.parquet",
+      "rows": 5938198,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "714be6b512044f5cc359a226f86061256a4fa6914d623b733881b12c400eec64",
+      "bytes": 2372339349
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00005.parquet",
+      "rows": 5947012,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "007d8e4b10b0ea7cb31c6b08325b6af19788db0b890f6de88d338e7a2afeb350",
+      "bytes": 2375622872
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00006.parquet",
+      "rows": 5972859,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6f661f5e19855ecade50ef1c45d9cf52cc178dfad34a7f6d0a3f8ca395dd6d95",
+      "bytes": 2368876132
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00007.parquet",
+      "rows": 5990185,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e667846ea50243a56d0839dbee5ed8a4130c6c5205231eba7355113cc5e3d979",
+      "bytes": 2397387511
+    },
+    {
+      "path": "phase2/megamath/text-code-block/part-00008.parquet",
+      "rows": 5086153,
+      "source_ids": [
+        "megamath-megamath-text-code-block"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5df99751935c0bfd450ca82dea03b912600d9a65a599137ffcbfb2b4300ade88",
+      "bytes": 2034277478
+    },
+    {
+      "path": "phase2/megamath/web-pro/part-00000.parquet",
+      "rows": 3228275,
+      "source_ids": [
+        "megamath-megamath-web-pro"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5632337b26418e1c340d1afac91fda2c384200651681c31f6e6e87c053e4a273",
+      "bytes": 2337404564
+    },
+    {
+      "path": "phase2/megamath/web-pro/part-00001.parquet",
+      "rows": 3285797,
+      "source_ids": [
+        "megamath-megamath-web-pro"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5a5386755f07ba949b305d6b12e2bfdbf9de1f11d847072fbf146378b5e3a0d6",
+      "bytes": 2342086122
+    },
+    {
+      "path": "phase2/megamath/web-pro/part-00002.parquet",
+      "rows": 3269382,
+      "source_ids": [
+        "megamath-megamath-web-pro"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "162bf95823ff429fbfb36b6e412aa3d324a18b77493912b0ab3cd41a5395a509",
+      "bytes": 2344095639
+    },
+    {
+      "path": "phase2/megamath/web-pro/part-00003.parquet",
+      "rows": 3205550,
+      "source_ids": [
+        "megamath-megamath-web-pro"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b023fe8bf1f72ea192d3fdad12662987469ce2d385a384386ad409790c38bb8a",
+      "bytes": 2313813060
+    },
+    {
+      "path": "phase2/megamath/web-pro/part-00004.parquet",
+      "rows": 1989852,
+      "source_ids": [
+        "megamath-megamath-web-pro"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4f85426d39c7d8c1d092af6ce2196653573e985bc17025caba7feefd680c85a4",
+      "bytes": 1454275590
+    },
+    {
+      "path": "phase2/multi-turn-long-context/few-shot-learning-single-turn/part-00000.parquet",
+      "rows": 398,
+      "source_ids": [
+        "pac-multi-turn-long-context__few-shot-learning-single_turn-few_shot_learning"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a73516d706f33a65adc713e1217ce5ecfd85dd0115b5e59ea82c94ce9718d3df",
+      "bytes": 2956809
+    },
+    {
+      "path": "phase2/multi-turn-long-context/few-shot-learning/part-00000.parquet",
+      "rows": 398,
+      "source_ids": [
+        "pac-multi-turn-long-context__few-shot-learning"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4a2b7375af8d90a2e3c3082bdb06f42988c8c2fb942856d8a2b7ac89d35e6645",
+      "bytes": 2975189
+    },
+    {
+      "path": "phase2/multi-turn-long-context/needle-in-haystack-single-turn/part-00000.parquet",
+      "rows": 500,
+      "source_ids": [
+        "pac-multi-turn-long-context__needle-in-haystack-single_turn-needle_in_haystack"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d62449f1668a5dbf71c3e78a60bf61e04f616f5ced4e0fec72b28349bef7abbd",
+      "bytes": 1738976
+    },
+    {
+      "path": "phase2/multi-turn-long-context/needle-in-haystack/part-00000.parquet",
+      "rows": 500,
+      "source_ids": [
+        "pac-multi-turn-long-context__needle-in-haystack"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "16d118c1fccab291dde86c6f24b8927dec8e4f4edc5d9939cc499370cec109c1",
+      "bytes": 3890096
+    },
+    {
+      "path": "phase2/multi-turn-long-context/question-answering-single-turn/part-00000.parquet",
+      "rows": 1150,
+      "source_ids": [
+        "pac-multi-turn-long-context__question-answering-single_turn-question_answering"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "51369d55905636432d23043f35bc51c275aff4a200dd597f6734abd5fcae261b",
+      "bytes": 18441622
+    },
+    {
+      "path": "phase2/multi-turn-long-context/question-answering/part-00000.parquet",
+      "rows": 3000,
+      "source_ids": [
+        "pac-multi-turn-long-context__question-answering"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8fbe6d9f3f428a9097c19a217494b6bb8bc9a3e46449816db5d685308e93e08f",
+      "bytes": 104748210
+    },
+    {
+      "path": "phase2/multi-turn-long-context/summarization-single-turn/part-00000.parquet",
+      "rows": 597,
+      "source_ids": [
+        "pac-multi-turn-long-context__summarization-single_turn-summarization"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f0b8d7357dad7b58dec26ab33a9db2c92893c96c6651c6772f15949eccffe613",
+      "bytes": 6649917
+    },
+    {
+      "path": "phase2/multi-turn-long-context/summarization/part-00000.parquet",
+      "rows": 1500,
+      "source_ids": [
+        "pac-multi-turn-long-context__summarization"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e45f0bc80ab435440db3feb5866d5a6fe530a613244878d5df1869ae96b053c8",
+      "bytes": 34901458
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-processing-medium/part-00000.parquet",
+      "rows": 3343,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-processing-medium-data_processing"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "82934a7ad5072eaa5b4186518fdc383f61ec6d4b4546f2a028c22d51ab69ca5c",
+      "bytes": 33254096
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-processing-mixed/part-00000.parquet",
+      "rows": 957,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-processing-mixed-data_processing"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8186d30d9b59710179c49694be01a71a35566eeb643bc48e7faa6b4e41e3f8b7",
+      "bytes": 7670858
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-processing/part-00000.parquet",
+      "rows": 4987,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-processing"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8065cf06a2e7fff6bcd56bf4b91f55e3f32d84f891424b61a2b8435a8d26bae2",
+      "bytes": 31840585
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-querying-medium/part-00000.parquet",
+      "rows": 4535,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-querying-medium-data_querying"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5ca941c4e14d159050d6e8813befd35cdfa03c22dcb5ad50f0625e6ecf4ab6a7",
+      "bytes": 44701261
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-querying/part-00000.parquet",
+      "rows": 5000,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-querying"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8c2f442bd7ea3517493d651222070d6b069630bc1b8eba9b6cfbbb9b452f6eb8",
+      "bytes": 30710243
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-science-medium/part-00000.parquet",
+      "rows": 11645,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-science-medium-data_science"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3444ea5e619ad5e9a6cc6a5a3582d8ed031bab3e72096575b0a11ba000b4afd0",
+      "bytes": 114588390
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-science-mixed/part-00000.parquet",
+      "rows": 944,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-science-mixed-data_science"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d34c6d4d325a3ab9e3916829cbbc2d9cc19811bb7739ae4a6ecf9a1d30140166",
+      "bytes": 7624631
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/data-science/part-00000.parquet",
+      "rows": 4976,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__data-science"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6f0df75613ee8d8b9dd06047a9de95c152186a1ce01ad3d7122917906ef1641b",
+      "bytes": 34161436
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/dataset-adapters/part-00000.parquet",
+      "rows": 203531,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__dataset-adapters"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "adac71ff77b0dc5c69cee22fd6b68272561b6320f970f14c1a6c426da6ce9746",
+      "bytes": 1989145715
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/dataset-adapters/part-00001.parquet",
+      "rows": 22782,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__dataset-adapters"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "75d1084d869aadf56751995b186a0003572e6b301ec5d1f68d342a2b71412a54",
+      "bytes": 356109834
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/debugging-medium/part-00000.parquet",
+      "rows": 11467,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__debugging-medium-debugging"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "918f3c31bff25671f927d4d7029a2d8db994d8104a6a4d6040099ed85f5eff5f",
+      "bytes": 150269139
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/debugging-mixed/part-00000.parquet",
+      "rows": 950,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__debugging-mixed-debugging"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3ef026c4801071637dedb136b1538ff948fa7792266d1d2b89c9f191d8ad74b8",
+      "bytes": 7890342
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/debugging/part-00000.parquet",
+      "rows": 4965,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__debugging"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e778bf77f7b7ffaea6072708bbfd84cfa0e0ab4a6d2b753c2fa24b7e74c2e474",
+      "bytes": 37740668
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/dependency-management-medium/part-00000.parquet",
+      "rows": 4941,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__dependency-management-medium-dependency_management"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "768d5c1b81395947d8df818598e33e9cdd786ec7f1c3858f8f48bafc1d796104",
+      "bytes": 35463591
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/dependency-management/part-00000.parquet",
+      "rows": 4994,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__dependency-management"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "633e03cf7b7870f5e872f0f6277cfc8d454c92ec198411f01d835adcbd502e3f",
+      "bytes": 30404095
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/file-operations-medium/part-00000.parquet",
+      "rows": 10291,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__file-operations-medium-file_operations"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f865a60897106612942f3bc60fd441b2ade74ce9ca2b22084ea86cdf2750df48",
+      "bytes": 112747745
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/file-operations-mixed/part-00000.parquet",
+      "rows": 851,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__file-operations-mixed-file_operations"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "acd61f1d3e6df418202b3990f643a7946973f39a5f872c1c791b8cc1af4b820e",
+      "bytes": 7082431
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/file-operations/part-00000.parquet",
+      "rows": 4954,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__file-operations"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "baeb7ab8252a1442dc409ea92db9a4ca8d7b54cad23582bed6c4f1f6b2531fb1",
+      "bytes": 32536437
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/model-training/part-00000.parquet",
+      "rows": 214,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__model-training"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "64f140eb428e3315a9bc2ebd070d9b4beaea8af3f8fd7fa22011ba7219db7535",
+      "bytes": 3139479
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/scientific-computing-medium/part-00000.parquet",
+      "rows": 13483,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__scientific-computing-medium-scientific_computing"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "004f06f7f3293ed752bacfe20fc2b22066e9abb5819f1854fb68bcae7a6975dd",
+      "bytes": 130216900
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/scientific-computing-mixed/part-00000.parquet",
+      "rows": 1000,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__scientific-computing-mixed-scientific_computing"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f36f920080b040bca85946c2459af72dbc6f0c903c64d75dd4c2a4bf8e345a00",
+      "bytes": 6708019
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/scientific-computing/part-00000.parquet",
+      "rows": 4999,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__scientific-computing"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "09740e7ee4fcd8f924beb9712e3d7fb0e68a0902f72f8a4a457bfb22265b3a8a",
+      "bytes": 34760828
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/security-medium/part-00000.parquet",
+      "rows": 11046,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__security-medium-security"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e08204fb94ba3426ecbeaf446af4318efe7ab14af7db4a565e68c8a25207e883",
+      "bytes": 120305032
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/security-mixed/part-00000.parquet",
+      "rows": 987,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__security-mixed-security"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "99eb1b06632631b4897cd386783084fab4f07efa3f160dfa60bb352fba7e22f6",
+      "bytes": 7144489
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/security/part-00000.parquet",
+      "rows": 4977,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__security"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a43c303a61f4676da185e6fd17d08ac500257c242b19ecc507badc6e76099203",
+      "bytes": 45672127
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/software-engineering-medium/part-00000.parquet",
+      "rows": 10602,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__software-engineering-medium-software_engineering"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cfab5ea0dbca679e5ae1aaeca3657207b3d1a1a63f2bd0b48991284513ee8797",
+      "bytes": 113514568
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/software-engineering/part-00000.parquet",
+      "rows": 4957,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__software-engineering"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b6edc942b81a84608055a5ba7c1730d4a5d4eb60f222fc33075a5eaa80886b7f",
+      "bytes": 44216859
+    },
+    {
+      "path": "phase2/nemotron-terminal-corpus/system-administration/part-00000.parquet",
+      "rows": 7776,
+      "source_ids": [
+        "pac-nemotron-terminal-corpus__system-administration"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a7fb2e26c3c0b6067fdec75d41fa8462d69ee071e5303e5dbadd434d9ca94d9a",
+      "bytes": 76125834
+    },
+    {
+      "path": "phase2/numinamath-cot/data/part-00000.parquet",
+      "rows": 859594,
+      "source_ids": [
+        "pac-numinamath-cot__data"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a7a6aec13d7c909d1fb54912d8483c0a7bb7b6712af58278564097771362eade",
+      "bytes": 335193137
+    },
+    {
+      "path": "phase2/open-web-math/part-00000.parquet",
+      "rows": 1015777,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "69207693c6faf4c93d80d545bf874181dfd948234f38f92c5693e0bede12c252",
+      "bytes": 2394239808
+    },
+    {
+      "path": "phase2/open-web-math/part-00001.parquet",
+      "rows": 1015458,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "88a75a080e26e3d8df6f2511edff19b54d01cac90ae0a905d84e43292dfe9b3a",
+      "bytes": 2394596016
+    },
+    {
+      "path": "phase2/open-web-math/part-00002.parquet",
+      "rows": 1040918,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8fff96775bb4a29777dcb06f1daf06a3a7e39b0b3fef6ca402265489106d1b25",
+      "bytes": 2459985291
+    },
+    {
+      "path": "phase2/open-web-math/part-00003.parquet",
+      "rows": 1032518,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4835b05f42ef5d7ba45d1a6937e2540273ebc567b4132834f7ad1458cab6f2c0",
+      "bytes": 2449371984
+    },
+    {
+      "path": "phase2/open-web-math/part-00004.parquet",
+      "rows": 1028667,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c44f6999786dca5904b15cc0d482b9d54cec024e23446b128f103f1fc99f8796",
+      "bytes": 2441296969
+    },
+    {
+      "path": "phase2/open-web-math/part-00005.parquet",
+      "rows": 1042064,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7929b723415f969254df3ab8281242de23036523e4223d638a7c068eb884b604",
+      "bytes": 2423876161
+    },
+    {
+      "path": "phase2/open-web-math/part-00006.parquet",
+      "rows": 139831,
+      "source_ids": [
+        "open-web-math"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c74d2cf213c4cf652776a73e0e6bcd0c045f75168b47ca0e0159dbb427306632",
+      "bytes": 324614865
+    },
+    {
+      "path": "phase2/openthoughts-agent/data/part-00000.parquet",
+      "rows": 15209,
+      "source_ids": [
+        "pac-openthoughts-agent__data"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a1b25c499dab2a93fbd8c3e14f5c1a04a1900c2b929b53332409635e535b4bad",
+      "bytes": 30243204
+    },
+    {
+      "path": "phase2/organic-cot/reasoning-sft/part-00000.parquet",
+      "rows": 194958,
+      "source_ids": [
+        "pac-organic-cot__organic-cot-reasoning-sft"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0f16c2381dd72af6532c3aedfb8b1aaa9a78a7f7617379cb2d2969a9ed90b9ac",
+      "bytes": 165357882
+    },
+    {
+      "path": "phase2/python-code-large/part-00000.parquet",
+      "rows": 1704978,
+      "source_ids": [
+        "pac-python-code-large__python-code-large"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7f64749bb1a32a5d7d42ed3ea506e16c9c66cb3a92e43ac8d14670e3aa0384d2",
+      "bytes": 1627257081
+    },
+    {
+      "path": "phase2/python-code-large/part-00001.parquet",
+      "rows": 502262,
+      "source_ids": [
+        "pac-python-code-large__python-code-large"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "96a4da82d8befe5d979403b77f5a8d7b9357a61a6aeb87f1457e7a7fa8052bdb",
+      "bytes": 462618318
+    },
+    {
+      "path": "phase2/sft-jiuzhang3-0-corpus-pt-cot/part-00000.parquet",
+      "rows": 3950510,
+      "source_ids": [
+        "sft-jiuzhang3-0-corpus-pt-cot"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "accfcd0a8f53c56dad35a8223112e367c95b35b059f227ad771da2c1609d556f",
+      "bytes": 2375466754
+    },
+    {
+      "path": "phase2/sft-jiuzhang3-0-corpus-pt-cot/part-00001.parquet",
+      "rows": 430847,
+      "source_ids": [
+        "sft-jiuzhang3-0-corpus-pt-cot"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3c6c48322149b9955552ce15a1651d41269ab5a10ffe894ba12b6c2b613c1f19",
+      "bytes": 258891884
+    },
+    {
+      "path": "phase2/slimorca/part-00000.parquet",
+      "rows": 517982,
+      "source_ids": [
+        "slimorca"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7540763f046785e81f94148b1d04a1e7ebbaf57e3e26894b77753a0b7ab80b3b",
+      "bytes": 264923742
+    },
+    {
+      "path": "phase2/stackexchange/part-00000.parquet",
+      "rows": 3507108,
+      "source_ids": [
+        "stackexchange"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "29db917b0308aafe1241f09483e26be420bd7a8ad2b808e6e9bb49f06b97f15b",
+      "bytes": 2519738072
+    },
+    {
+      "path": "phase2/stackexchange/part-00001.parquet",
+      "rows": 3477629,
+      "source_ids": [
+        "stackexchange"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8a701d2f9c6a0ef6305e4ef7114c53bc7d458721c6c38db7088ebc187d79ad5d",
+      "bytes": 2506642601
+    },
+    {
+      "path": "phase2/stackexchange/part-00002.parquet",
+      "rows": 1963414,
+      "source_ids": [
+        "stackexchange"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b48703a06089c3472841babda719e035a0673c6397b0c8517db20e7a6f9eee31",
+      "bytes": 1301387399
+    },
+    {
+      "path": "phase2/stem-reasoning-complex/data/part-00000.parquet",
+      "rows": 118255,
+      "source_ids": [
+        "pac-stem-reasoning-complex__data"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6f16fb8660dcde728fa5382dcfd3a861512928cb0b2c32caf88cdb5d8f41c281",
+      "bytes": 1162122271
+    },
+    {
+      "path": "phase2/swallow-code-v2/part-00000.parquet",
+      "rows": 1092984,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8cb21217d80d5fbc579749dc6d5e84d804a2048cc1b4c18b6fd588275960df2d",
+      "bytes": 2359585994
+    },
+    {
+      "path": "phase2/swallow-code-v2/part-00001.parquet",
+      "rows": 1118112,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "76d2f7545ae4458c898bed099af875bb3b68e5e948902c8324030ace47868afc",
+      "bytes": 2363555066
+    },
+    {
+      "path": "phase2/swallow-code-v2/part-00002.parquet",
+      "rows": 1089418,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6ffa8b7cd5030441b07b59cb2230100c580ab068bb2f8dcf554a3e73da966ce7",
+      "bytes": 2358069131
+    },
+    {
+      "path": "phase2/swallow-code-v2/part-00003.parquet",
+      "rows": 1007876,
+      "source_ids": [
+        "swallow-code-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8a11399f7b8a8e938215e42ee50bb8ac0968d15220bbe154795f837369037833",
+      "bytes": 2217177939
+    },
+    {
+      "path": "phase2/swallow-math-v2/part-00000.parquet",
+      "rows": 1655506,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0ea05bed71f345013ca695f3cb1296b0e99fb45b06dbba086db2e8153c189311",
+      "bytes": 2355883521
+    },
+    {
+      "path": "phase2/swallow-math-v2/part-00001.parquet",
+      "rows": 1640312,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ab6611cc99bba6a1a20b4156d21dd0bd345e92fad36d898a80406e56afd59ed1",
+      "bytes": 2347467503
+    },
+    {
+      "path": "phase2/swallow-math-v2/part-00002.parquet",
+      "rows": 1781207,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3b0e7580c3f70c95276b89bc240e9079506b124598869032d979b182b32b8231",
+      "bytes": 2354457123
+    },
+    {
+      "path": "phase2/swallow-math-v2/part-00003.parquet",
+      "rows": 3052007,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "40a3c3828f6e881101297078977b185147af4300e9e4d1dd356cd446ff63fccb",
+      "bytes": 2438259746
+    },
+    {
+      "path": "phase2/swallow-math-v2/part-00004.parquet",
+      "rows": 2244690,
+      "source_ids": [
+        "swallow-math-v2"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "0cbc7292a696b534d9e6af219dd165f26eed85c4e42a10aaf23556f26f2f0c28",
+      "bytes": 2123655955
+    },
+    {
+      "path": "phase2/toolbench/benchmark/part-00000.parquet",
+      "rows": 1100,
+      "source_ids": [
+        "pac-toolbench__benchmark"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": null,
+      "bytes": 99176
+    },
+    {
+      "path": "phase2/toolbench/data/part-00000.parquet",
+      "rows": 188304,
+      "source_ids": [
+        "pac-toolbench__data"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d0f1b565c1b8fb9c6ec4cd40f3ab81f1528b81c55b5a68a65c33a5558d168d07",
+      "bytes": 184245071
+    },
+    {
+      "path": "phase2/toolmind-web-qa/part-00000.parquet",
+      "rows": 12425,
+      "source_ids": [
+        "pac-toolmind-web-qa__toolmind-web-qa"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e5c179b3d2f4f07e8a53c50bf15d5733b80e60e0aad97bbb5b8bc57759dcb812",
+      "bytes": 268420851
+    },
+    {
+      "path": "phase2/toolmind/graph-syn-datasets/part-00000.parquet",
+      "rows": 163180,
+      "source_ids": [
+        "pac-toolmind__graph-syn-datasets"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "ec2f848d89b61c793aa5004f64c34c64c72b9b00ba5bf7019d61c4b198bd92f0",
+      "bytes": 297792647
+    },
+    {
+      "path": "phase2/toolmind/open-datasets/part-00000.parquet",
+      "rows": 205431,
+      "source_ids": [
+        "pac-toolmind__open-datasets"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a17a3ba14f8c4792c686ad09c60a5f91f5758bb4b543bda38938966f3a4ca9ee",
+      "bytes": 145877535
+    },
+    {
+      "path": "phase2/tulu-3-sft-0225/part-00000.parquet",
+      "rows": 866137,
+      "source_ids": [
+        "tulu-3-sft-0225"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1fcbecedaca0f828452ae4ba8b9bbf246ecc0b5f476fd71a9f1f59aa8c7b11a3",
+      "bytes": 754175002
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00000.parquet",
+      "rows": 1099884,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e8a4ba84eddea1cf4c72400a7d128a56ecaef1ac10d512ca12ff6d23417c3fd3",
+      "bytes": 2372181023
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00001.parquet",
+      "rows": 1200000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "745b05e51053632f2c2147899b483060c663b3d528c9ad12fe5513bc4a8b6221",
+      "bytes": 2350510842
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00002.parquet",
+      "rows": 1120000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "744ddca083cd349053aa729a2395db9507853a89f0bfbeca8b3ff1b7ee8f3682",
+      "bytes": 2396389722
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00003.parquet",
+      "rows": 980000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3f04176eb4697dba54fdecc981b93507f43ecc10a2115c7e662a3422f0843996",
+      "bytes": 2397644016
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00004.parquet",
+      "rows": 1020000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e39afb352b98d1e483d86ad543dd0907ddcb8c9d94f31c9e91ec2deb06151e45",
+      "bytes": 2433181973
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00005.parquet",
+      "rows": 920000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "19bc5789bba7c5f33dc7efdc59aa2ec60eb1099bb9708c4b8bf17b479c393c2d",
+      "bytes": 2366551629
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00006.parquet",
+      "rows": 840000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "de1a73d18a86bd882d997b09a89ad23ecce4d35ff5c8a54586231c14631722eb",
+      "bytes": 2438086820
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00007.parquet",
+      "rows": 798889,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "244d38a586b15ab17ef9d1ddff3bace0fdf83505a36954a0db057b466836686e",
+      "bytes": 2387879779
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00008.parquet",
+      "rows": 800000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e10608b007476114d6a6c2fba2066ab70d8b916578f453fa11c6a78afb415798",
+      "bytes": 2406975789
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00009.parquet",
+      "rows": 760000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8c02fa6f0988d0dc0cc528101ba74f846da05799b2b3d32291b3673e726be4e6",
+      "bytes": 2393985347
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00010.parquet",
+      "rows": 760000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "95edc8bdac3780bf8f11ea849a77f6bf6208f55d8b5b5e714aecd6ecebf92983",
+      "bytes": 2395901979
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00011.parquet",
+      "rows": 780000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "e37db3258e1f7a2a4bd4bebb74866be55969928c4b797c7839cd88b0eafdd2df",
+      "bytes": 2361168069
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00012.parquet",
+      "rows": 800000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "3987b6216e6057ae1d05a477b00ef0c9ea61d86c5f38d1b44af59e8aa67648e0",
+      "bytes": 2418660915
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00013.parquet",
+      "rows": 840000,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "53900082d1c4aee7419a0440a950852d8c0eff2ef8975b8508ebabc3b2405cea",
+      "bytes": 2471940966
+    },
+    {
+      "path": "phase2/ultradata-math/l2-preview/part-00014.parquet",
+      "rows": 989078,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l2-preview"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "70ab7c604f3c205af689f317218a31aa6b08e06dca6df8bc5799e16e27bb8d2f",
+      "bytes": 2358490241
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00000.parquet",
+      "rows": 2363334,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "7a6aadb1acf0155b0ea1a9bd2aef648208f578ef63f50863dd735b6f3ebf1d01",
+      "bytes": 2306415398
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00001.parquet",
+      "rows": 2363414,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "90776ac46fcb5a7cb0ab8c7b44044620a5578d55524c63dcd1b28c1e65b1d07c",
+      "bytes": 2306110679
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00002.parquet",
+      "rows": 2363405,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "97c16dd5d16ff1c3cd5b8a4c29cc1261bb94e450d2977a8a6bd8572794fd499b",
+      "bytes": 2306646353
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00003.parquet",
+      "rows": 2363385,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "239c078fc66bccad98b14f2acd63d01e1674ce71c856297579d7213b9f3f7477",
+      "bytes": 2305449972
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00004.parquet",
+      "rows": 2363409,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cf71ddf7cf139c98756c6f83832b6858da766ae2bb75ad29209916434a175aa2",
+      "bytes": 2306402145
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00005.parquet",
+      "rows": 2363259,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "d0f9beb5f05e0ff5113bdf6353e6370797334aedc5488b89085859742fb677f6",
+      "bytes": 2305618053
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00006.parquet",
+      "rows": 2363222,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "bed3437310a65efe01a55cf63bed9a0b058ba30288d25d583e0578924b3da9b9",
+      "bytes": 2304534904
+    },
+    {
+      "path": "phase2/ultradata-math/l3-conversation-synthetic/part-00007.parquet",
+      "rows": 337612,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-conversation-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a364f336bbfab25b67af306c4f79bd8f77cf6a04f49d92d26e78c5801ed667d5",
+      "bytes": 329129692
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00000.parquet",
+      "rows": 1662122,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "88041da7c50facd1901e8f4fa1d7a72b634fa496ee6fe99a7f7094e039bad12d",
+      "bytes": 2311981887
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00001.parquet",
+      "rows": 1664087,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "dd0c9c9351d7b60d9b444b120f8ae8d7be42f55bff502bf82056eb1b87fb8b9e",
+      "bytes": 2311699598
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00002.parquet",
+      "rows": 1663937,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b407162fb620e087d99c7041f274d204da10b8158d84adbddadb0fe549030eda",
+      "bytes": 2311686308
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00003.parquet",
+      "rows": 1663214,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "dcd85a9599d9b7b3600de5a6ca2dd276f18462933b3065672c16f9044d0db4a9",
+      "bytes": 2312350669
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00004.parquet",
+      "rows": 1663377,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "f7a091b8f022f6813628fdc768d4329edfa4ce9ab66af8a7590c087e2f983940",
+      "bytes": 2312572587
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00005.parquet",
+      "rows": 1664151,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5cf86a5784550d8419b243c2898a2eda371e4692bf0a3cb78c6e7a84b798e141",
+      "bytes": 2312187803
+    },
+    {
+      "path": "phase2/ultradata-math/l3-multi-style-synthetic/part-00006.parquet",
+      "rows": 1464558,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "25f5fa6adc225a69559f2588a81dd8f20f160a025528f99d29cac75633a4e6b8",
+      "bytes": 2033729611
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00000.parquet",
+      "rows": 4023495,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "18f157f2cae70f4e5dcabdb2857efe38c254b736009a3155dcef68215fe4d1d8",
+      "bytes": 2341170222
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00001.parquet",
+      "rows": 4017806,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "dd9d9e864eae6e91ae8fda4a8cab3481a10d2f08c8a28deed367f3396b37dd31",
+      "bytes": 2341050628
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00002.parquet",
+      "rows": 4022050,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "4518b587ad628333b7dfddfd5e6615f1c55bfd3c8698559ed256ab972f54817b",
+      "bytes": 2341533527
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00003.parquet",
+      "rows": 4015991,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b42f341c99a605978b8c4ee8c2d4a9c1da7a5c01b020a2c41fc747bbb1f3b8db",
+      "bytes": 2340558651
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00004.parquet",
+      "rows": 4019870,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b09d6e4490b7380736b69d75883a05c1304d88c0c7c178788a0064a6e7d75c1c",
+      "bytes": 2341107295
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00005.parquet",
+      "rows": 4021034,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "b787c7d512e9381dd0b0d9982fef6676fb62d2a02634bc41d2dbad6e28d1e8c5",
+      "bytes": 2341005480
+    },
+    {
+      "path": "phase2/ultradata-math/l3-qa-synthetic/part-00006.parquet",
+      "rows": 2993648,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-qa-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "83e11831fd640a1bd397baa92eae99703148a974644aa5deb8c1fa32131f5b45",
+      "bytes": 1743892091
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00000.parquet",
+      "rows": 3434420,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a644f9af4bb78617e10de8f4c6f96dd404885355eb5672f4bd832ae347271f94",
+      "bytes": 2208056544
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00001.parquet",
+      "rows": 3522497,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "54e1dbbeaf39fc4cf5af8056aa4e39312be9a37f55a3141f53f0b4b0636f56a6",
+      "bytes": 2264965787
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00002.parquet",
+      "rows": 3526821,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "9077d53aba43323656c10883894869ba244bd287a557ef002289e40813078c55",
+      "bytes": 2267063618
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00003.parquet",
+      "rows": 3529901,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "1a7f64b13cf498d348de66e90645cc5fd03211b5f2a60129daf6da1b01efdaaa",
+      "bytes": 2269850709
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00004.parquet",
+      "rows": 3434861,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "5032e0194d34feaa07c9d85e1d49c1310ee6bc9da482e87d7791699194bc128a",
+      "bytes": 2208820786
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00005.parquet",
+      "rows": 3529690,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "8fa985764962ec6068a3d3c7f32183f560e9dbd5efcf9d6785422d80f9455de6",
+      "bytes": 2270254202
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00006.parquet",
+      "rows": 3518148,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "6071c96490daee99f78012df1e0b25ce00ef2b96321c8b140d9a7d287e3d8b57",
+      "bytes": 2262472164
+    },
+    {
+      "path": "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00007.parquet",
+      "rows": 1509332,
+      "source_ids": [
+        "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "35a74b9eaee79d26abdd64e195164270df6ef0d100b46c8ae0e3664e7c1771dd",
+      "bytes": 970412791
+    },
+    {
+      "path": "phase2/zh-dedup-global-pac-score/part-00000.parquet",
+      "rows": 3300287,
+      "source_ids": [
+        "zh-dedup-global-pac-score"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "cb09c8f3ab76b7554d6e3934ea1da243bffd479474ff2216c3e0f96b784849c5",
+      "bytes": 2606616067
+    },
+    {
+      "path": "phase2/zh-dedup-global-pac-score/part-00001.parquet",
+      "rows": 3313306,
+      "source_ids": [
+        "zh-dedup-global-pac-score"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "c7d6dbd175122f6e2993d39c615bb9ae08acac7309fc0c4fbcadd28f2c15b078",
+      "bytes": 2603339437
+    },
+    {
+      "path": "phase2/zh-dedup-global-pac-score/part-00002.parquet",
+      "rows": 3324848,
+      "source_ids": [
+        "zh-dedup-global-pac-score"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "84b613bbddc1240da940920136ccbdbebe6460d7cf9f0faaf42724da473e6fd7",
+      "bytes": 2601623513
+    },
+    {
+      "path": "phase2/zh-dedup-global-pac-score/part-00003.parquet",
+      "rows": 3089832,
+      "source_ids": [
+        "zh-dedup-global-pac-score"
+      ],
+      "schema": [
+        "text",
+        "token_count",
+        "domain_category",
+        "source_component_id"
+      ],
+      "sha256": "a828617b121e877e99604792f9494471c673a4cca79dbcfce8b2b2930110e824",
+      "bytes": 2409185533
+    }
+  ]
+}

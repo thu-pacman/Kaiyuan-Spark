@@ -1,0 +1,12 @@
+# Spark 3.4.1 / Python 3.9, CPU-only reconstruction and tests.
+pyspark==3.4.1
+numpy==1.26.4
+scipy==1.13.1
+pyarrow==21.0.0
+transformers==4.53.2
+tokenizers==0.21.2
+fasttext==0.9.3
+huggingface_hub==0.33.4
+PyYAML==6.0.2
+jieba==0.42.1
+regex==2024.11.6

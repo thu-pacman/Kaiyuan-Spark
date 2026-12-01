@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01",
+  "command": "PURO_SPARK_TESTS=1 PURO_TEST_TOKENIZER=<verified assets> python -m unittest",
+  "tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "python": "3.9.9",
+  "spark": "3.4.1",
+  "includes": "duplicate preservation, hash equivalence, HF token repairs, missing fingerprints/scores, partition-independent IDs, quantile direction, MinHash without edges, ordered Parquet manifests, tokenizer batch equivalence"
+}

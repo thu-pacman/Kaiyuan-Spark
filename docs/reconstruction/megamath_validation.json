@@ -1,0 +1,9 @@
+{
+  "source_id": "megamath-megamath-text-code-block",
+  "hf_rows": 52686522,
+  "zero_token_rows": 2512665,
+  "positive_token_rows": 50173857,
+  "tokens": 42765784878,
+  "null_counters": 0,
+  "checked": "all 9 original HF files, token_count column"
+}

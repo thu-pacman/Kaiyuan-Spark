@@ -5,6 +5,11 @@
 
 A scalable data preprocessing framework built on PySpark for [PCMind-2.1-Kaiyuan-2B](https://huggingface.co/thu-pacman/PCMind-2.1-Kaiyuan-2B), a leading fully open-source language model with 2B total parameters (1.4B non-embedding parameters).
 
+Puro phase1/phase2 reconstruction, including Nemotron scoring and selection,
+is documented in [the reconstruction guide](docs/reconstruction/README.md).
+The [two phase configs](configs/Puro_2B/reconstruction) pin public inputs,
+historical membership metadata, quality scores and curriculum progress.
+
 ## Overview
 
 This framework provides a tree-structured pipeline framework for large-scale data preprocessing, where input files serve as leaf nodes and the final output as the root. The design emphasizes:

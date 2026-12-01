@@ -1,0 +1,86 @@
+version: 1
+phase: phase1
+catalog: catalog.json
+hf_inventory: hf_inventory.json
+metadata:
+  status: local-validation
+  repo: thu-pacman/Puro-2B
+  prefix: reconstruction/v1
+  revision: null
+selection_mode: historical-membership
+nemotron:
+  nemotron-high-quality:
+    upstream_repo: nvidia/Nemotron-CC-v2
+    subset: High-Quality
+    observed_revision: 2669787c66d18601c0e91167fd520be6c1245865
+    historical_revision: unknown
+    score: preselect
+    dedup: minhash
+    quality_quantile:
+    - 0.05
+    - 0.25
+  nemotron-high-quality-synthetic:
+    upstream_repo: nvidia/Nemotron-CC-v2
+    subset: High-Quality-Synthetic
+    observed_revision: 2669787c66d18601c0e91167fd520be6c1245865
+    historical_revision: unknown
+    score: preselect
+    dedup: minhash
+    quality_quantile:
+    - 0.05
+    - 0.15
+  nemotron-synthetic-code:
+    upstream_repo: nvidia/Nemotron-Pretraining-Code-v1
+    subset: Synthetic-Code
+    observed_revision: 01393d3bd890ddc5c15da8a2c9afb57391277659
+    historical_revision: unknown
+    score: null
+    dedup: null
+    sample_fraction: 0.1
+    sample_seed: 42
+  nemotron-cc-math-v1-4plus:
+    upstream_repo: nvidia/Nemotron-CC-Math-v1
+    subset: 4plus
+    observed_revision: 397a2502f2028c659ba411a6c4935b464a7f03aa
+    historical_revision: unknown
+    score: metadata.nemocurator_scores
+    dedup: null
+    quality_quantile:
+    - 0.05
+    - 0.25
+scoring:
+  repo: hkust-nlp/preselect-fasttext-classifier
+  revision: 467086fdc507d674dbb041971f1e9cae3c6e2140
+  file: PreSelect-classifier.bin
+  sha256: 5018a14b97edfbcd83e472160bcfca76f89f117b576bb7fa29d1db912f9702ff
+  label: __label__1
+  num_labels: 2
+  output_dtype: float32
+  preprocessing: replace LF and CR with space; strip; lowercase; empty -> 0; no clamp
+minhash:
+  num_permutations: 128
+  threshold: 0.7
+  seed: 1234
+  ngram_size: 5
+  min_length: 5
+  language: en
+  representative: legacy monotonically_increasing_id; partition dependent
+quantile:
+  direction: desc
+  relative_error: 0.0001
+  tie_breaker_scale: 1.0e-09
+  inclusive_bounds: true
+  tie_columns:
+  - text_tokenized
+curriculum:
+  mode: uniform
+  local_buckets: 376
+  score_bins: 256
+  tie_hash_shards: 64
+  random_bins: 4096
+  relative_error: 0.01
+  null_score: lowest-quality
+  within_bucket: stable xxhash64 seed 20260601
+  replay_fraction: 0
+scope: Historical document multiset and saved local curriculum progress, with versioned
+  deterministic document ordering; original packed training bytes are not reproduced.

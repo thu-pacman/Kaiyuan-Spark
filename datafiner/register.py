@@ -1,6 +1,19 @@
 import importlib
 
-CLASS_REGISTRY = {}
+class NodeRegistry(dict):
+    def __missing__(self, name):
+        # Import only the requested node and its actual dependencies.
+        import datafiner
+        try:
+            getattr(datafiner, name)
+        except AttributeError as exc:
+            raise KeyError(name) from exc
+        if name not in self:
+            raise KeyError(name)
+        return self[name]
+
+
+CLASS_REGISTRY = NodeRegistry()
 
 
 def register(name, required_packages=None):

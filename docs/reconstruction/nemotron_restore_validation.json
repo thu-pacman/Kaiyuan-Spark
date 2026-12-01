@@ -1,0 +1,12 @@
+{
+  "scope": "bounded real Nemotron HQ restoration smoke, not a full raw rebuild",
+  "raw_sample_rows": 2048,
+  "matched_historical_metadata_rows": 407,
+  "rows": 407,
+  "tokens": 323069,
+  "score_check": {
+    "checked": 407,
+    "maximum_absolute_error": 0.0
+  },
+  "restored_document_ids_unique": true
+}

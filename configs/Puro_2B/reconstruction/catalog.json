@@ -1,0 +1,2245 @@
+{
+  "version": 1,
+  "base_dataset_revision": "9bc9fe5cba2375cd083cb15b8f576620b943a7f6",
+  "sources": [
+    {
+      "phase": "phase1",
+      "source_id": "alpaca-zh",
+      "dataset_id": "alpaca-zh",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 48818,
+        "tokens": 6950232
+      },
+      "hf_source_id": "alpaca-zh",
+      "hf_paths": [
+        "phase1/alpaca-zh/part-00000.parquet"
+      ],
+      "hf_rows": 48818
+    },
+    {
+      "phase": "phase1",
+      "source_id": "baidu-baike",
+      "dataset_id": "baidu-baike",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 587820,
+        "tokens": 1192779358
+      },
+      "hf_source_id": "baidu-baike",
+      "hf_paths": [
+        "phase1/baidu-baike/part-00000.parquet"
+      ],
+      "hf_rows": 587820
+    },
+    {
+      "phase": "phase1",
+      "source_id": "fineweb-edu-chinese-dedup-cleaned",
+      "dataset_id": "fineweb-edu-chinese-dedup-cleaned",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 14858468,
+        "tokens": 19734897043
+      },
+      "hf_source_id": "fineweb-edu-chinese-dedup-cleaned",
+      "hf_paths": [
+        "phase1/fineweb-edu-chinese-dedup/part-00000.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00001.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00002.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00003.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00004.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00005.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00006.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00007.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00008.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00009.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00010.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00011.parquet",
+        "phase1/fineweb-edu-chinese-dedup/part-00012.parquet"
+      ],
+      "hf_rows": 14858718
+    },
+    {
+      "phase": "phase1",
+      "source_id": "finewiki-zh",
+      "dataset_id": "finewiki-zh",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1295955,
+        "tokens": 1099589725
+      },
+      "hf_source_id": "finewiki-zh",
+      "hf_paths": [
+        "phase1/finewiki-zh/part-00000.parquet"
+      ],
+      "hf_rows": 1295955
+    },
+    {
+      "phase": "phase1",
+      "source_id": "undl-zh2en-aligned",
+      "dataset_id": "undl-zh2en-aligned",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 15331650,
+        "tokens": 1752340346
+      },
+      "hf_source_id": "undl-zh2en-aligned",
+      "hf_paths": [
+        "phase1/undl-zh2en-aligned/part-00000.parquet"
+      ],
+      "hf_rows": 15331650
+    },
+    {
+      "phase": "phase1",
+      "source_id": "nemotron-synthetic-code",
+      "dataset_id": "nemotron-synthetic-code",
+      "domain": "code",
+      "input_kind": "nemotron",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 31269702,
+        "tokens": 17087979976
+      }
+    },
+    {
+      "phase": "phase1",
+      "source_id": "python-edu",
+      "dataset_id": "python-edu",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 7678447,
+        "tokens": 3413744872
+      },
+      "hf_source_id": "python-edu",
+      "hf_paths": [
+        "phase1/python-edu/part-00000.parquet",
+        "phase1/python-edu/part-00001.parquet"
+      ],
+      "hf_rows": 7678448
+    },
+    {
+      "phase": "phase1",
+      "source_id": "swallow-code-v2",
+      "dataset_id": "swallow-code-v2",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 7166347,
+        "tokens": 14121076352
+      },
+      "hf_source_id": "swallow-code-v2",
+      "hf_paths": [
+        "phase1/swallow-code-v2/part-00000.parquet",
+        "phase1/swallow-code-v2/part-00001.parquet",
+        "phase1/swallow-code-v2/part-00002.parquet",
+        "phase1/swallow-code-v2/part-00003.parquet",
+        "phase1/swallow-code-v2/part-00004.parquet",
+        "phase1/swallow-code-v2/part-00005.parquet",
+        "phase1/swallow-code-v2/part-00006.parquet"
+      ],
+      "hf_rows": 7175597
+    },
+    {
+      "phase": "phase1",
+      "source_id": "arxiv",
+      "dataset_id": "arxiv",
+      "domain": "en",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1558306,
+        "tokens": 28932352442
+      },
+      "hf_source_id": "arxiv",
+      "hf_paths": [
+        "phase1/arxiv/part-00000.parquet",
+        "phase1/arxiv/part-00001.parquet",
+        "phase1/arxiv/part-00002.parquet",
+        "phase1/arxiv/part-00003.parquet",
+        "phase1/arxiv/part-00004.parquet",
+        "phase1/arxiv/part-00005.parquet",
+        "phase1/arxiv/part-00006.parquet",
+        "phase1/arxiv/part-00007.parquet",
+        "phase1/arxiv/part-00008.parquet",
+        "phase1/arxiv/part-00009.parquet"
+      ],
+      "hf_rows": 1558306
+    },
+    {
+      "phase": "phase1",
+      "source_id": "cosmopedia-v2",
+      "dataset_id": "cosmopedia-v2",
+      "domain": "en",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 39134000,
+        "tokens": 27410581345
+      },
+      "hf_source_id": "cosmopedia-v2",
+      "hf_paths": [
+        "phase1/cosmopedia-v2/part-00000.parquet",
+        "phase1/cosmopedia-v2/part-00001.parquet",
+        "phase1/cosmopedia-v2/part-00002.parquet",
+        "phase1/cosmopedia-v2/part-00003.parquet",
+        "phase1/cosmopedia-v2/part-00004.parquet",
+        "phase1/cosmopedia-v2/part-00005.parquet",
+        "phase1/cosmopedia-v2/part-00006.parquet",
+        "phase1/cosmopedia-v2/part-00007.parquet",
+        "phase1/cosmopedia-v2/part-00008.parquet",
+        "phase1/cosmopedia-v2/part-00009.parquet",
+        "phase1/cosmopedia-v2/part-00010.parquet",
+        "phase1/cosmopedia-v2/part-00011.parquet",
+        "phase1/cosmopedia-v2/part-00012.parquet",
+        "phase1/cosmopedia-v2/part-00013.parquet",
+        "phase1/cosmopedia-v2/part-00014.parquet",
+        "phase1/cosmopedia-v2/part-00015.parquet",
+        "phase1/cosmopedia-v2/part-00016.parquet",
+        "phase1/cosmopedia-v2/part-00017.parquet",
+        "phase1/cosmopedia-v2/part-00018.parquet",
+        "phase1/cosmopedia-v2/part-00019.parquet",
+        "phase1/cosmopedia-v2/part-00020.parquet",
+        "phase1/cosmopedia-v2/part-00021.parquet"
+      ],
+      "hf_rows": 39134000
+    },
+    {
+      "phase": "phase1",
+      "source_id": "fineweb-edu-dedup",
+      "dataset_id": "fineweb-edu-dedup",
+      "domain": "en",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 57924543,
+        "tokens": 59794930607
+      },
+      "hf_source_id": "fineweb-edu-dedup",
+      "hf_paths": [
+        "phase1/fineweb-edu-dedup/part-00000.parquet",
+        "phase1/fineweb-edu-dedup/part-00001.parquet",
+        "phase1/fineweb-edu-dedup/part-00002.parquet",
+        "phase1/fineweb-edu-dedup/part-00003.parquet",
+        "phase1/fineweb-edu-dedup/part-00004.parquet",
+        "phase1/fineweb-edu-dedup/part-00005.parquet",
+        "phase1/fineweb-edu-dedup/part-00006.parquet",
+        "phase1/fineweb-edu-dedup/part-00007.parquet",
+        "phase1/fineweb-edu-dedup/part-00008.parquet",
+        "phase1/fineweb-edu-dedup/part-00009.parquet",
+        "phase1/fineweb-edu-dedup/part-00010.parquet",
+        "phase1/fineweb-edu-dedup/part-00011.parquet",
+        "phase1/fineweb-edu-dedup/part-00012.parquet",
+        "phase1/fineweb-edu-dedup/part-00013.parquet",
+        "phase1/fineweb-edu-dedup/part-00014.parquet",
+        "phase1/fineweb-edu-dedup/part-00015.parquet",
+        "phase1/fineweb-edu-dedup/part-00016.parquet",
+        "phase1/fineweb-edu-dedup/part-00017.parquet",
+        "phase1/fineweb-edu-dedup/part-00018.parquet",
+        "phase1/fineweb-edu-dedup/part-00019.parquet",
+        "phase1/fineweb-edu-dedup/part-00020.parquet",
+        "phase1/fineweb-edu-dedup/part-00021.parquet",
+        "phase1/fineweb-edu-dedup/part-00022.parquet",
+        "phase1/fineweb-edu-dedup/part-00023.parquet",
+        "phase1/fineweb-edu-dedup/part-00024.parquet",
+        "phase1/fineweb-edu-dedup/part-00025.parquet",
+        "phase1/fineweb-edu-dedup/part-00026.parquet",
+        "phase1/fineweb-edu-dedup/part-00027.parquet",
+        "phase1/fineweb-edu-dedup/part-00028.parquet",
+        "phase1/fineweb-edu-dedup/part-00029.parquet",
+        "phase1/fineweb-edu-dedup/part-00030.parquet",
+        "phase1/fineweb-edu-dedup/part-00031.parquet",
+        "phase1/fineweb-edu-dedup/part-00032.parquet",
+        "phase1/fineweb-edu-dedup/part-00033.parquet",
+        "phase1/fineweb-edu-dedup/part-00034.parquet",
+        "phase1/fineweb-edu-dedup/part-00035.parquet",
+        "phase1/fineweb-edu-dedup/part-00036.parquet",
+        "phase1/fineweb-edu-dedup/part-00037.parquet",
+        "phase1/fineweb-edu-dedup/part-00038.parquet"
+      ],
+      "hf_rows": 57924543
+    },
+    {
+      "phase": "phase1",
+      "source_id": "nemotron-high-quality",
+      "dataset_id": "nemotron-high-quality",
+      "domain": "en",
+      "input_kind": "nemotron",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 140837400,
+        "tokens": 107506336813
+      }
+    },
+    {
+      "phase": "phase1",
+      "source_id": "nemotron-high-quality-synthetic",
+      "dataset_id": "nemotron-high-quality-synthetic",
+      "domain": "en",
+      "input_kind": "nemotron",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 279175907,
+        "tokens": 97666974096
+      }
+    },
+    {
+      "phase": "phase1",
+      "source_id": "finemath",
+      "dataset_id": "finemath",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 6699493,
+        "tokens": 10098506062
+      },
+      "hf_source_id": "finemath",
+      "hf_paths": [
+        "phase1/finemath/part-00000.parquet",
+        "phase1/finemath/part-00001.parquet",
+        "phase1/finemath/part-00002.parquet",
+        "phase1/finemath/part-00003.parquet",
+        "phase1/finemath/part-00004.parquet"
+      ],
+      "hf_rows": 6699493
+    },
+    {
+      "phase": "phase1",
+      "source_id": "nemotron-cc-math-v1-4plus",
+      "dataset_id": "nemotron-cc-math-v1-4plus",
+      "domain": "math",
+      "input_kind": "nemotron",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 9280539,
+        "tokens": 11475529409
+      }
+    },
+    {
+      "phase": "phase1",
+      "source_id": "swallow-math-v2",
+      "dataset_id": "swallow-math-v2",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 7782738,
+        "tokens": 9989091028
+      },
+      "hf_source_id": "swallow-math-v2",
+      "hf_paths": [
+        "phase1/swallow-math-v2/part-00000.parquet",
+        "phase1/swallow-math-v2/part-00001.parquet",
+        "phase1/swallow-math-v2/part-00002.parquet",
+        "phase1/swallow-math-v2/part-00003.parquet"
+      ],
+      "hf_rows": 7782738
+    },
+    {
+      "phase": "phase1",
+      "source_id": "chinesewebtext2-highquality-top50",
+      "dataset_id": "chinesewebtext2-highquality-top50",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 25529283,
+        "tokens": 11046816553
+      },
+      "hf_source_id": "chinesewebtext2-highquality-top50",
+      "hf_paths": [
+        "phase1/chinesewebtext2-highquality-top50/part-00000.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00001.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00002.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00003.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00004.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00005.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00006.parquet",
+        "phase1/chinesewebtext2-highquality-top50/part-00007.parquet"
+      ],
+      "hf_rows": 25529283
+    },
+    {
+      "phase": "phase1",
+      "source_id": "fineweb-edu-chinese-v2.2-3_4-top20",
+      "dataset_id": "fineweb-edu-chinese-v2.2-3_4-top20",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 11474094,
+        "tokens": 16504653945
+      },
+      "hf_source_id": "fineweb-edu-chinese-v2.2-3_4-top20",
+      "hf_paths": [
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00000.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00001.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00002.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00003.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00004.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00005.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00006.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00007.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00008.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00009.parquet",
+        "phase1/fineweb-edu-chinese-v2.2-3_4-top20/part-00010.parquet"
+      ],
+      "hf_rows": 11474094
+    },
+    {
+      "phase": "phase2",
+      "source_id": "alpaca-zh",
+      "dataset_id": "alpaca-zh",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 48818,
+        "tokens": 6950232
+      },
+      "hf_source_id": "alpaca-zh",
+      "hf_paths": [
+        "phase2/alpaca-zh/part-00000.parquet"
+      ],
+      "hf_rows": 48818
+    },
+    {
+      "phase": "phase2",
+      "source_id": "automathtext",
+      "dataset_id": "automathtext",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "lm_q1q2_score",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4936292,
+        "tokens": 8713878640
+      },
+      "hf_source_id": "automathtext",
+      "hf_paths": [
+        "phase2/automathtext/part-00000.parquet",
+        "phase2/automathtext/part-00001.parquet",
+        "phase2/automathtext/part-00002.parquet",
+        "phase2/automathtext/part-00003.parquet"
+      ],
+      "hf_rows": 4936292
+    },
+    {
+      "phase": "phase2",
+      "source_id": "baidu-baike",
+      "dataset_id": "baidu-baike",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 587820,
+        "tokens": 1192779358
+      },
+      "hf_source_id": "baidu-baike",
+      "hf_paths": [
+        "phase2/baidu-baike/part-00000.parquet"
+      ],
+      "hf_rows": 587820
+    },
+    {
+      "phase": "phase2",
+      "source_id": "chinesewebtext2-highquality-top50",
+      "dataset_id": "chinesewebtext2-highquality-top50",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 38836028,
+        "tokens": 17503653007
+      },
+      "hf_source_id": "chinesewebtext2-highquality-top50",
+      "hf_paths": [
+        "phase2/chinesewebtext2-highquality-top50/part-00000.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00001.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00002.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00003.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00004.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00005.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00006.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00007.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00008.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00009.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00010.parquet",
+        "phase2/chinesewebtext2-highquality-top50/part-00011.parquet"
+      ],
+      "hf_rows": 38836028
+    },
+    {
+      "phase": "phase2",
+      "source_id": "cosmopedia-v2",
+      "dataset_id": "cosmopedia-v2",
+      "domain": "en",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 39134000,
+        "tokens": 27410581345
+      },
+      "hf_source_id": "cosmopedia-v2",
+      "hf_paths": [
+        "phase2/cosmopedia-v2/part-00000.parquet",
+        "phase2/cosmopedia-v2/part-00001.parquet",
+        "phase2/cosmopedia-v2/part-00002.parquet",
+        "phase2/cosmopedia-v2/part-00003.parquet",
+        "phase2/cosmopedia-v2/part-00004.parquet",
+        "phase2/cosmopedia-v2/part-00005.parquet",
+        "phase2/cosmopedia-v2/part-00006.parquet",
+        "phase2/cosmopedia-v2/part-00007.parquet",
+        "phase2/cosmopedia-v2/part-00008.parquet",
+        "phase2/cosmopedia-v2/part-00009.parquet",
+        "phase2/cosmopedia-v2/part-00010.parquet",
+        "phase2/cosmopedia-v2/part-00011.parquet",
+        "phase2/cosmopedia-v2/part-00012.parquet",
+        "phase2/cosmopedia-v2/part-00013.parquet",
+        "phase2/cosmopedia-v2/part-00014.parquet",
+        "phase2/cosmopedia-v2/part-00015.parquet",
+        "phase2/cosmopedia-v2/part-00016.parquet",
+        "phase2/cosmopedia-v2/part-00017.parquet",
+        "phase2/cosmopedia-v2/part-00018.parquet",
+        "phase2/cosmopedia-v2/part-00019.parquet",
+        "phase2/cosmopedia-v2/part-00020.parquet",
+        "phase2/cosmopedia-v2/part-00021.parquet"
+      ],
+      "hf_rows": 39134000
+    },
+    {
+      "phase": "phase2",
+      "source_id": "dclm-dedup",
+      "dataset_id": "dclm-dedup",
+      "domain": "en",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 48059199,
+        "tokens": 33766725928
+      },
+      "hf_source_id": "dclm-dedup",
+      "hf_paths": [
+        "phase2/dclm-dedup/part-00000.parquet",
+        "phase2/dclm-dedup/part-00001.parquet",
+        "phase2/dclm-dedup/part-00002.parquet",
+        "phase2/dclm-dedup/part-00003.parquet",
+        "phase2/dclm-dedup/part-00004.parquet",
+        "phase2/dclm-dedup/part-00005.parquet",
+        "phase2/dclm-dedup/part-00006.parquet",
+        "phase2/dclm-dedup/part-00007.parquet",
+        "phase2/dclm-dedup/part-00008.parquet",
+        "phase2/dclm-dedup/part-00009.parquet",
+        "phase2/dclm-dedup/part-00010.parquet",
+        "phase2/dclm-dedup/part-00011.parquet",
+        "phase2/dclm-dedup/part-00012.parquet",
+        "phase2/dclm-dedup/part-00013.parquet",
+        "phase2/dclm-dedup/part-00014.parquet",
+        "phase2/dclm-dedup/part-00015.parquet",
+        "phase2/dclm-dedup/part-00016.parquet",
+        "phase2/dclm-dedup/part-00017.parquet",
+        "phase2/dclm-dedup/part-00018.parquet",
+        "phase2/dclm-dedup/part-00019.parquet",
+        "phase2/dclm-dedup/part-00020.parquet"
+      ],
+      "hf_rows": 48059199
+    },
+    {
+      "phase": "phase2",
+      "source_id": "fineweb-edu-chinese-dedup-cleaned",
+      "dataset_id": "fineweb-edu-chinese-dedup-cleaned",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 24581110,
+        "tokens": 34789594824
+      },
+      "hf_source_id": "fineweb-edu-chinese-dedup-cleaned",
+      "hf_paths": [
+        "phase2/fineweb-edu-chinese-dedup/part-00000.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00001.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00002.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00003.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00004.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00005.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00006.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00007.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00008.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00009.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00010.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00011.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00012.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00013.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00014.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00015.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00016.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00017.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00018.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00019.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00020.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00021.parquet",
+        "phase2/fineweb-edu-chinese-dedup/part-00022.parquet"
+      ],
+      "hf_rows": 24581110
+    },
+    {
+      "phase": "phase2",
+      "source_id": "finewiki-en",
+      "dataset_id": "finewiki-en",
+      "domain": "en",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 6614655,
+        "tokens": 8736417400
+      },
+      "hf_source_id": "finewiki-en",
+      "hf_paths": [
+        "phase2/finewiki-en/part-00000.parquet",
+        "phase2/finewiki-en/part-00001.parquet",
+        "phase2/finewiki-en/part-00002.parquet",
+        "phase2/finewiki-en/part-00003.parquet",
+        "phase2/finewiki-en/part-00004.parquet"
+      ],
+      "hf_rows": 6614655
+    },
+    {
+      "phase": "phase2",
+      "source_id": "finewiki-zh",
+      "dataset_id": "finewiki-zh",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1295955,
+        "tokens": 1099589725
+      },
+      "hf_source_id": "finewiki-zh",
+      "hf_paths": [
+        "phase2/finewiki-zh/part-00000.parquet"
+      ],
+      "hf_rows": 1295955
+    },
+    {
+      "phase": "phase2",
+      "source_id": "megamath-megamath-text-code-block",
+      "dataset_id": "megamath-megamath-text-code-block",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 50173857,
+        "tokens": 42765784878
+      },
+      "hf_source_id": "megamath-megamath-text-code-block",
+      "hf_paths": [
+        "phase2/megamath/text-code-block/part-00000.parquet",
+        "phase2/megamath/text-code-block/part-00001.parquet",
+        "phase2/megamath/text-code-block/part-00002.parquet",
+        "phase2/megamath/text-code-block/part-00003.parquet",
+        "phase2/megamath/text-code-block/part-00004.parquet",
+        "phase2/megamath/text-code-block/part-00005.parquet",
+        "phase2/megamath/text-code-block/part-00006.parquet",
+        "phase2/megamath/text-code-block/part-00007.parquet",
+        "phase2/megamath/text-code-block/part-00008.parquet"
+      ],
+      "hf_rows": 52686522
+    },
+    {
+      "phase": "phase2",
+      "source_id": "megamath-megamath-web-pro",
+      "dataset_id": "megamath-megamath-web-pro",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "math_score",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 14978856,
+        "tokens": 13451178434
+      },
+      "hf_source_id": "megamath-megamath-web-pro",
+      "hf_paths": [
+        "phase2/megamath/web-pro/part-00000.parquet",
+        "phase2/megamath/web-pro/part-00001.parquet",
+        "phase2/megamath/web-pro/part-00002.parquet",
+        "phase2/megamath/web-pro/part-00003.parquet",
+        "phase2/megamath/web-pro/part-00004.parquet"
+      ],
+      "hf_rows": 14978856
+    },
+    {
+      "phase": "phase2",
+      "source_id": "nemotron-cc-math-v1-4plus",
+      "dataset_id": "nemotron-cc-math-v1-4plus",
+      "domain": "math",
+      "input_kind": "nemotron",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 2258394,
+        "tokens": 2470376890
+      }
+    },
+    {
+      "phase": "phase2",
+      "source_id": "nemotron-high-quality",
+      "dataset_id": "nemotron-high-quality",
+      "domain": "en",
+      "input_kind": "nemotron",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 528185018,
+        "tokens": 447968471845
+      }
+    },
+    {
+      "phase": "phase2",
+      "source_id": "nemotron-high-quality-synthetic",
+      "dataset_id": "nemotron-high-quality-synthetic",
+      "domain": "en",
+      "input_kind": "nemotron",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 139722815,
+        "tokens": 39639562599
+      }
+    },
+    {
+      "phase": "phase2",
+      "source_id": "nemotron-synthetic-code",
+      "dataset_id": "nemotron-synthetic-code",
+      "domain": "code",
+      "input_kind": "nemotron",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 46912409,
+        "tokens": 25635144476
+      }
+    },
+    {
+      "phase": "phase2",
+      "source_id": "open-web-math",
+      "dataset_id": "open-web-math",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "meta.extraction_info.math_score",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 6315233,
+        "tokens": 13229880973
+      },
+      "hf_source_id": "open-web-math",
+      "hf_paths": [
+        "phase2/open-web-math/part-00000.parquet",
+        "phase2/open-web-math/part-00001.parquet",
+        "phase2/open-web-math/part-00002.parquet",
+        "phase2/open-web-math/part-00003.parquet",
+        "phase2/open-web-math/part-00004.parquet",
+        "phase2/open-web-math/part-00005.parquet",
+        "phase2/open-web-math/part-00006.parquet"
+      ],
+      "hf_rows": 6315233
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__checker-interactor",
+      "dataset_id": "pac-codeforces-cots__checker-interactor",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 35718,
+        "tokens": 106438226
+      },
+      "hf_source_id": "pac-codeforces-cots__checker-interactor",
+      "hf_paths": [
+        "phase2/codeforces-cots/checker-interactor/part-00000.parquet"
+      ],
+      "hf_rows": 35718
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions",
+      "dataset_id": "pac-codeforces-cots__solutions",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 47780,
+        "tokens": 660619933
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions/part-00000.parquet"
+      ],
+      "hf_rows": 47780
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-decontaminated",
+      "dataset_id": "pac-codeforces-cots__solutions-decontaminated",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 40665,
+        "tokens": 552612414
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-decontaminated",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-decontaminated/part-00000.parquet"
+      ],
+      "hf_rows": 40665
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-py",
+      "dataset_id": "pac-codeforces-cots__solutions-py",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 9556,
+        "tokens": 131976814
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-py",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-py/part-00000.parquet"
+      ],
+      "hf_rows": 9556
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-py-decontaminated",
+      "dataset_id": "pac-codeforces-cots__solutions-py-decontaminated",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 8133,
+        "tokens": 110365708
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-py-decontaminated",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-py-decontaminated/part-00000.parquet"
+      ],
+      "hf_rows": 8133
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-short-and-long-decontaminated",
+      "dataset_id": "pac-codeforces-cots__solutions-short-and-long-decontaminated",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 16266,
+        "tokens": 223050366
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-short-and-long-decontaminated",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-short-and-long-decontaminated/part-00000.parquet"
+      ],
+      "hf_rows": 16266
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-w-editorials",
+      "dataset_id": "pac-codeforces-cots__solutions-w-editorials",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 29180,
+        "tokens": 351986926
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-w-editorials",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-w-editorials/part-00000.parquet"
+      ],
+      "hf_rows": 29180
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-w-editorials-decontaminated",
+      "dataset_id": "pac-codeforces-cots__solutions-w-editorials-decontaminated",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 24490,
+        "tokens": 289817532
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-w-editorials-decontaminated",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-w-editorials-decontaminated/part-00000.parquet"
+      ],
+      "hf_rows": 24490
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-w-editorials-py",
+      "dataset_id": "pac-codeforces-cots__solutions-w-editorials-py",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 11672,
+        "tokens": 140771304
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-w-editorials-py",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-w-editorials-py/part-00000.parquet"
+      ],
+      "hf_rows": 11672
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__solutions-w-editorials-py-decontaminated",
+      "dataset_id": "pac-codeforces-cots__solutions-w-editorials-py-decontaminated",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 9796,
+        "tokens": 115632907
+      },
+      "hf_source_id": "pac-codeforces-cots__solutions-w-editorials-py-decontaminated",
+      "hf_paths": [
+        "phase2/codeforces-cots/solutions-w-editorials-py-decontaminated/part-00000.parquet"
+      ],
+      "hf_rows": 9796
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-codeforces-cots__test-input-generator",
+      "dataset_id": "pac-codeforces-cots__test-input-generator",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 20620,
+        "tokens": 244977632
+      },
+      "hf_source_id": "pac-codeforces-cots__test-input-generator",
+      "hf_paths": [
+        "phase2/codeforces-cots/test-input-generator/part-00000.parquet"
+      ],
+      "hf_rows": 20620
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-coderforge__trajectories-tokenized-qwencoder",
+      "dataset_id": "pac-coderforge__trajectories-tokenized-qwencoder",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "__source_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 357405,
+        "tokens": 15778317458
+      },
+      "hf_source_id": "pac-coderforge__trajectories-tokenized-qwencoder",
+      "hf_paths": [
+        "phase2/coderforge/trajectories-tokenized-qwencoder/part-00000.parquet",
+        "phase2/coderforge/trajectories-tokenized-qwencoder/part-00001.parquet",
+        "phase2/coderforge/trajectories-tokenized-qwencoder/part-00002.parquet",
+        "phase2/coderforge/trajectories-tokenized-qwencoder/part-00003.parquet",
+        "phase2/coderforge/trajectories-tokenized-qwencoder/part-00004.parquet"
+      ],
+      "hf_rows": 357405
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-fineproofs-sft__data",
+      "dataset_id": "pac-fineproofs-sft__data",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "__source_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4281,
+        "tokens": 129972481
+      },
+      "hf_source_id": "pac-fineproofs-sft__data",
+      "hf_paths": [
+        "phase2/fineproofs-sft/data/part-00000.parquet"
+      ],
+      "hf_rows": 4281
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-github-top-code__train",
+      "dataset_id": "pac-github-top-code__train",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 704846,
+        "tokens": 1479137467
+      },
+      "hf_source_id": "pac-github-top-code__train",
+      "hf_paths": [
+        "phase2/github-top-code/train/part-00000.parquet"
+      ],
+      "hf_rows": 704846
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-github-top-code__validation",
+      "dataset_id": "pac-github-top-code__validation",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 34506,
+        "tokens": 74244446
+      },
+      "hf_source_id": "pac-github-top-code__validation",
+      "hf_paths": [
+        "phase2/github-top-code/validation/part-00000.parquet"
+      ],
+      "hf_rows": 34506
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-jupyter-agent__data",
+      "dataset_id": "pac-jupyter-agent__data",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "__source_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 102778,
+        "tokens": 229417479
+      },
+      "hf_source_id": "pac-jupyter-agent__data",
+      "hf_paths": [
+        "phase2/jupyter-agent/data/part-00000.parquet"
+      ],
+      "hf_rows": 102778
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-longalpaca__longalpaca-12k",
+      "dataset_id": "pac-longalpaca__longalpaca-12k",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 12000,
+        "tokens": 115030572
+      },
+      "hf_source_id": "pac-longalpaca__longalpaca-12k",
+      "hf_paths": [
+        "phase2/longalpaca/12k/part-00000.parquet"
+      ],
+      "hf_rows": 12000
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-longcodeu__cu-dfa",
+      "dataset_id": "pac-longcodeu__cu-dfa",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 500,
+        "tokens": 16684752
+      },
+      "hf_source_id": "pac-longcodeu__cu-dfa",
+      "hf_paths": [
+        "phase2/longcodeu/cu-dfa/part-00000.parquet"
+      ],
+      "hf_rows": 500
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__few-shot-learning",
+      "dataset_id": "pac-multi-turn-long-context__few-shot-learning",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 398,
+        "tokens": 3240261
+      },
+      "hf_source_id": "pac-multi-turn-long-context__few-shot-learning",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/few-shot-learning/part-00000.parquet"
+      ],
+      "hf_rows": 398
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__few-shot-learning-single_turn-few_shot_learning",
+      "dataset_id": "pac-multi-turn-long-context__few-shot-learning-single_turn-few_shot_learning",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 398,
+        "tokens": 3191727
+      },
+      "hf_source_id": "pac-multi-turn-long-context__few-shot-learning-single_turn-few_shot_learning",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/few-shot-learning-single-turn/part-00000.parquet"
+      ],
+      "hf_rows": 398
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__needle-in-haystack",
+      "dataset_id": "pac-multi-turn-long-context__needle-in-haystack",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 500,
+        "tokens": 15740653
+      },
+      "hf_source_id": "pac-multi-turn-long-context__needle-in-haystack",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/needle-in-haystack/part-00000.parquet"
+      ],
+      "hf_rows": 500
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__needle-in-haystack-single_turn-needle_in_haystack",
+      "dataset_id": "pac-multi-turn-long-context__needle-in-haystack-single_turn-needle_in_haystack",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 500,
+        "tokens": 6776930
+      },
+      "hf_source_id": "pac-multi-turn-long-context__needle-in-haystack-single_turn-needle_in_haystack",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/needle-in-haystack-single-turn/part-00000.parquet"
+      ],
+      "hf_rows": 500
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__question-answering",
+      "dataset_id": "pac-multi-turn-long-context__question-answering",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 3000,
+        "tokens": 125748890
+      },
+      "hf_source_id": "pac-multi-turn-long-context__question-answering",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/question-answering/part-00000.parquet"
+      ],
+      "hf_rows": 3000
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__question-answering-single_turn-question_answering",
+      "dataset_id": "pac-multi-turn-long-context__question-answering-single_turn-question_answering",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1150,
+        "tokens": 15538148
+      },
+      "hf_source_id": "pac-multi-turn-long-context__question-answering-single_turn-question_answering",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/question-answering-single-turn/part-00000.parquet"
+      ],
+      "hf_rows": 1150
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__summarization",
+      "dataset_id": "pac-multi-turn-long-context__summarization",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1500,
+        "tokens": 37302681
+      },
+      "hf_source_id": "pac-multi-turn-long-context__summarization",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/summarization/part-00000.parquet"
+      ],
+      "hf_rows": 1500
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-multi-turn-long-context__summarization-single_turn-summarization",
+      "dataset_id": "pac-multi-turn-long-context__summarization-single_turn-summarization",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 597,
+        "tokens": 10838058
+      },
+      "hf_source_id": "pac-multi-turn-long-context__summarization-single_turn-summarization",
+      "hf_paths": [
+        "phase2/multi-turn-long-context/summarization-single-turn/part-00000.parquet"
+      ],
+      "hf_rows": 597
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-processing",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-processing",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4987,
+        "tokens": 57445842
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-processing",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-processing/part-00000.parquet"
+      ],
+      "hf_rows": 4987
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-processing-medium-data_processing",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-processing-medium-data_processing",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 3343,
+        "tokens": 57702349
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-processing-medium-data_processing",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-processing-medium/part-00000.parquet"
+      ],
+      "hf_rows": 3343
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-processing-mixed-data_processing",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-processing-mixed-data_processing",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 957,
+        "tokens": 13135223
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-processing-mixed-data_processing",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-processing-mixed/part-00000.parquet"
+      ],
+      "hf_rows": 957
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-querying",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-querying",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 5000,
+        "tokens": 63224201
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-querying",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-querying/part-00000.parquet"
+      ],
+      "hf_rows": 5000
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-querying-medium-data_querying",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-querying-medium-data_querying",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4535,
+        "tokens": 87832192
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-querying-medium-data_querying",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-querying-medium/part-00000.parquet"
+      ],
+      "hf_rows": 4535
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-science",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-science",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4976,
+        "tokens": 63616868
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-science",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-science/part-00000.parquet"
+      ],
+      "hf_rows": 4976
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-science-medium-data_science",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-science-medium-data_science",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 11645,
+        "tokens": 224553647
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-science-medium-data_science",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-science-medium/part-00000.parquet"
+      ],
+      "hf_rows": 11645
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__data-science-mixed-data_science",
+      "dataset_id": "pac-nemotron-terminal-corpus__data-science-mixed-data_science",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 944,
+        "tokens": 13250312
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__data-science-mixed-data_science",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/data-science-mixed/part-00000.parquet"
+      ],
+      "hf_rows": 944
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__dataset-adapters",
+      "dataset_id": "pac-nemotron-terminal-corpus__dataset-adapters",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 226313,
+        "tokens": 3956472346
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__dataset-adapters",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/dataset-adapters/part-00000.parquet",
+        "phase2/nemotron-terminal-corpus/dataset-adapters/part-00001.parquet"
+      ],
+      "hf_rows": 226313
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__debugging",
+      "dataset_id": "pac-nemotron-terminal-corpus__debugging",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4965,
+        "tokens": 59914994
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__debugging",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/debugging/part-00000.parquet"
+      ],
+      "hf_rows": 4965
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__debugging-medium-debugging",
+      "dataset_id": "pac-nemotron-terminal-corpus__debugging-medium-debugging",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 11467,
+        "tokens": 231861212
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__debugging-medium-debugging",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/debugging-medium/part-00000.parquet"
+      ],
+      "hf_rows": 11467
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__debugging-mixed-debugging",
+      "dataset_id": "pac-nemotron-terminal-corpus__debugging-mixed-debugging",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 950,
+        "tokens": 13084704
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__debugging-mixed-debugging",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/debugging-mixed/part-00000.parquet"
+      ],
+      "hf_rows": 950
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__dependency-management",
+      "dataset_id": "pac-nemotron-terminal-corpus__dependency-management",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4994,
+        "tokens": 78547003
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__dependency-management",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/dependency-management/part-00000.parquet"
+      ],
+      "hf_rows": 4994
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__dependency-management-medium-dependency_management",
+      "dataset_id": "pac-nemotron-terminal-corpus__dependency-management-medium-dependency_management",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4941,
+        "tokens": 74911963
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__dependency-management-medium-dependency_management",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/dependency-management-medium/part-00000.parquet"
+      ],
+      "hf_rows": 4941
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__file-operations",
+      "dataset_id": "pac-nemotron-terminal-corpus__file-operations",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4954,
+        "tokens": 56624954
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__file-operations",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/file-operations/part-00000.parquet"
+      ],
+      "hf_rows": 4954
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__file-operations-medium-file_operations",
+      "dataset_id": "pac-nemotron-terminal-corpus__file-operations-medium-file_operations",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 10291,
+        "tokens": 199214882
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__file-operations-medium-file_operations",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/file-operations-medium/part-00000.parquet"
+      ],
+      "hf_rows": 10291
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__file-operations-mixed-file_operations",
+      "dataset_id": "pac-nemotron-terminal-corpus__file-operations-mixed-file_operations",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 851,
+        "tokens": 11769393
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__file-operations-mixed-file_operations",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/file-operations-mixed/part-00000.parquet"
+      ],
+      "hf_rows": 851
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__model-training",
+      "dataset_id": "pac-nemotron-terminal-corpus__model-training",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 214,
+        "tokens": 7441145
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__model-training",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/model-training/part-00000.parquet"
+      ],
+      "hf_rows": 214
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__scientific-computing",
+      "dataset_id": "pac-nemotron-terminal-corpus__scientific-computing",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4999,
+        "tokens": 60343149
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__scientific-computing",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/scientific-computing/part-00000.parquet"
+      ],
+      "hf_rows": 4999
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__scientific-computing-medium-scientific_computing",
+      "dataset_id": "pac-nemotron-terminal-corpus__scientific-computing-medium-scientific_computing",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 13483,
+        "tokens": 229570450
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__scientific-computing-medium-scientific_computing",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/scientific-computing-medium/part-00000.parquet"
+      ],
+      "hf_rows": 13483
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__scientific-computing-mixed-scientific_computing",
+      "dataset_id": "pac-nemotron-terminal-corpus__scientific-computing-mixed-scientific_computing",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1000,
+        "tokens": 10730348
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__scientific-computing-mixed-scientific_computing",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/scientific-computing-mixed/part-00000.parquet"
+      ],
+      "hf_rows": 1000
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__security",
+      "dataset_id": "pac-nemotron-terminal-corpus__security",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4977,
+        "tokens": 75903112
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__security",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/security/part-00000.parquet"
+      ],
+      "hf_rows": 4977
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__security-medium-security",
+      "dataset_id": "pac-nemotron-terminal-corpus__security-medium-security",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 11046,
+        "tokens": 203632681
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__security-medium-security",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/security-medium/part-00000.parquet"
+      ],
+      "hf_rows": 11046
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__security-mixed-security",
+      "dataset_id": "pac-nemotron-terminal-corpus__security-mixed-security",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 987,
+        "tokens": 11701115
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__security-mixed-security",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/security-mixed/part-00000.parquet"
+      ],
+      "hf_rows": 987
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__software-engineering",
+      "dataset_id": "pac-nemotron-terminal-corpus__software-engineering",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4957,
+        "tokens": 75175890
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__software-engineering",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/software-engineering/part-00000.parquet"
+      ],
+      "hf_rows": 4957
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__software-engineering-medium-software_engineering",
+      "dataset_id": "pac-nemotron-terminal-corpus__software-engineering-medium-software_engineering",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 10602,
+        "tokens": 190614744
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__software-engineering-medium-software_engineering",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/software-engineering-medium/part-00000.parquet"
+      ],
+      "hf_rows": 10602
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-nemotron-terminal-corpus__system-administration",
+      "dataset_id": "pac-nemotron-terminal-corpus__system-administration",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 7776,
+        "tokens": 140820459
+      },
+      "hf_source_id": "pac-nemotron-terminal-corpus__system-administration",
+      "hf_paths": [
+        "phase2/nemotron-terminal-corpus/system-administration/part-00000.parquet"
+      ],
+      "hf_rows": 7776
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-numinamath-cot__data",
+      "dataset_id": "pac-numinamath-cot__data",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 859594,
+        "tokens": 438971159
+      },
+      "hf_source_id": "pac-numinamath-cot__data",
+      "hf_paths": [
+        "phase2/numinamath-cot/data/part-00000.parquet"
+      ],
+      "hf_rows": 859594
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-openthoughts-agent__data",
+      "dataset_id": "pac-openthoughts-agent__data",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 15209,
+        "tokens": 108788694
+      },
+      "hf_source_id": "pac-openthoughts-agent__data",
+      "hf_paths": [
+        "phase2/openthoughts-agent/data/part-00000.parquet"
+      ],
+      "hf_rows": 15209
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-organic-cot__organic-cot-reasoning-sft",
+      "dataset_id": "pac-organic-cot__organic-cot-reasoning-sft",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 194958,
+        "tokens": 113084881
+      },
+      "hf_source_id": "pac-organic-cot__organic-cot-reasoning-sft",
+      "hf_paths": [
+        "phase2/organic-cot/reasoning-sft/part-00000.parquet"
+      ],
+      "hf_rows": 194958
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-python-code-large__python-code-large",
+      "dataset_id": "pac-python-code-large__python-code-large",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 2207240,
+        "tokens": 4369408273
+      },
+      "hf_source_id": "pac-python-code-large__python-code-large",
+      "hf_paths": [
+        "phase2/python-code-large/part-00000.parquet",
+        "phase2/python-code-large/part-00001.parquet"
+      ],
+      "hf_rows": 2207240
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-stem-reasoning-complex__data",
+      "dataset_id": "pac-stem-reasoning-complex__data",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 118255,
+        "tokens": 1207500092
+      },
+      "hf_source_id": "pac-stem-reasoning-complex__data",
+      "hf_paths": [
+        "phase2/stem-reasoning-complex/data/part-00000.parquet"
+      ],
+      "hf_rows": 118255
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-toolbench__benchmark",
+      "dataset_id": "pac-toolbench__benchmark",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 1100,
+        "tokens": 61536
+      },
+      "hf_source_id": "pac-toolbench__benchmark",
+      "hf_paths": [
+        "phase2/toolbench/benchmark/part-00000.parquet"
+      ],
+      "hf_rows": 1100
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-toolbench__data",
+      "dataset_id": "pac-toolbench__data",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 188304,
+        "tokens": 470040827
+      },
+      "hf_source_id": "pac-toolbench__data",
+      "hf_paths": [
+        "phase2/toolbench/data/part-00000.parquet"
+      ],
+      "hf_rows": 188304
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-toolmind-web-qa__toolmind-web-qa",
+      "dataset_id": "pac-toolmind-web-qa__toolmind-web-qa",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 12425,
+        "tokens": 427006567
+      },
+      "hf_source_id": "pac-toolmind-web-qa__toolmind-web-qa",
+      "hf_paths": [
+        "phase2/toolmind-web-qa/part-00000.parquet"
+      ],
+      "hf_rows": 12425
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-toolmind__graph-syn-datasets",
+      "dataset_id": "pac-toolmind__graph-syn-datasets",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 163180,
+        "tokens": 303228810
+      },
+      "hf_source_id": "pac-toolmind__graph-syn-datasets",
+      "hf_paths": [
+        "phase2/toolmind/graph-syn-datasets/part-00000.parquet"
+      ],
+      "hf_rows": 163180
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-toolmind__open-datasets",
+      "dataset_id": "pac-toolmind__open-datasets",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 205431,
+        "tokens": 222046893
+      },
+      "hf_source_id": "pac-toolmind__open-datasets",
+      "hf_paths": [
+        "phase2/toolmind/open-datasets/part-00000.parquet"
+      ],
+      "hf_rows": 205431
+    },
+    {
+      "phase": "phase2",
+      "source_id": "sft-jiuzhang3-0-corpus-pt-cot",
+      "dataset_id": "sft-jiuzhang3-0-corpus-pt-cot",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4381357,
+        "tokens": 3575160211
+      },
+      "hf_source_id": "sft-jiuzhang3-0-corpus-pt-cot",
+      "hf_paths": [
+        "phase2/sft-jiuzhang3-0-corpus-pt-cot/part-00000.parquet",
+        "phase2/sft-jiuzhang3-0-corpus-pt-cot/part-00001.parquet"
+      ],
+      "hf_rows": 4381357
+    },
+    {
+      "phase": "phase2",
+      "source_id": "slimorca",
+      "dataset_id": "slimorca",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 517982,
+        "tokens": 199339602
+      },
+      "hf_source_id": "slimorca",
+      "hf_paths": [
+        "phase2/slimorca/part-00000.parquet"
+      ],
+      "hf_rows": 517982
+    },
+    {
+      "phase": "phase2",
+      "source_id": "stackexchange",
+      "dataset_id": "stackexchange",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 8948151,
+        "tokens": 5538875497
+      },
+      "hf_source_id": "stackexchange",
+      "hf_paths": [
+        "phase2/stackexchange/part-00000.parquet",
+        "phase2/stackexchange/part-00001.parquet",
+        "phase2/stackexchange/part-00002.parquet"
+      ],
+      "hf_rows": 8948151
+    },
+    {
+      "phase": "phase2",
+      "source_id": "swallow-code-v2",
+      "dataset_id": "swallow-code-v2",
+      "domain": "code",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 4308390,
+        "tokens": 9295737783
+      },
+      "hf_source_id": "swallow-code-v2",
+      "hf_paths": [
+        "phase2/swallow-code-v2/part-00000.parquet",
+        "phase2/swallow-code-v2/part-00001.parquet",
+        "phase2/swallow-code-v2/part-00002.parquet",
+        "phase2/swallow-code-v2/part-00003.parquet"
+      ],
+      "hf_rows": 4308390
+    },
+    {
+      "phase": "phase2",
+      "source_id": "swallow-math-v2",
+      "dataset_id": "swallow-math-v2",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 10373722,
+        "tokens": 13317056018
+      },
+      "hf_source_id": "swallow-math-v2",
+      "hf_paths": [
+        "phase2/swallow-math-v2/part-00000.parquet",
+        "phase2/swallow-math-v2/part-00001.parquet",
+        "phase2/swallow-math-v2/part-00002.parquet",
+        "phase2/swallow-math-v2/part-00003.parquet",
+        "phase2/swallow-math-v2/part-00004.parquet"
+      ],
+      "hf_rows": 10373722
+    },
+    {
+      "phase": "phase2",
+      "source_id": "tulu-3-sft-0225",
+      "dataset_id": "tulu-3-sft-0225",
+      "domain": "sft",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 866137,
+        "tokens": 639710018
+      },
+      "hf_source_id": "tulu-3-sft-0225",
+      "hf_paths": [
+        "phase2/tulu-3-sft-0225/part-00000.parquet"
+      ],
+      "hf_rows": 866137
+    },
+    {
+      "phase": "phase2",
+      "source_id": "zh-dedup-global-pac-score",
+      "dataset_id": "zh-dedup-global-pac-score",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__component_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 13028273,
+        "tokens": 5772357698
+      },
+      "hf_source_id": "zh-dedup-global-pac-score",
+      "hf_paths": [
+        "phase2/zh-dedup-global-pac-score/part-00000.parquet",
+        "phase2/zh-dedup-global-pac-score/part-00001.parquet",
+        "phase2/zh-dedup-global-pac-score/part-00002.parquet",
+        "phase2/zh-dedup-global-pac-score/part-00003.parquet"
+      ],
+      "hf_rows": 13028273
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-fineweb-edu-v2-2__4-5",
+      "dataset_id": "pac-fineweb-edu-v2-2__4-5",
+      "domain": "cn",
+      "input_kind": "hf",
+      "score_column": "__source_score__",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 17787395,
+        "tokens": 28110090574
+      },
+      "hf_source_id": "pac-fineweb-edu-v2-2__4-5",
+      "hf_paths": [
+        "phase2/fineweb-edu-v2-2/4-5/part-00000.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00001.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00002.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00003.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00004.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00005.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00006.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00007.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00008.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00009.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00010.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00011.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00012.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00013.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00014.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00015.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00016.parquet",
+        "phase2/fineweb-edu-v2-2/4-5/part-00017.parquet"
+      ],
+      "hf_rows": 17787395
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-ultradata-math__ultradata-math-l2-preview",
+      "dataset_id": "pac-ultradata-math__ultradata-math-l2-preview",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 13707851,
+        "tokens": 34434282258
+      },
+      "hf_source_id": "pac-ultradata-math__ultradata-math-l2-preview",
+      "hf_paths": [
+        "phase2/ultradata-math/l2-preview/part-00000.parquet",
+        "phase2/ultradata-math/l2-preview/part-00001.parquet",
+        "phase2/ultradata-math/l2-preview/part-00002.parquet",
+        "phase2/ultradata-math/l2-preview/part-00003.parquet",
+        "phase2/ultradata-math/l2-preview/part-00004.parquet",
+        "phase2/ultradata-math/l2-preview/part-00005.parquet",
+        "phase2/ultradata-math/l2-preview/part-00006.parquet",
+        "phase2/ultradata-math/l2-preview/part-00007.parquet",
+        "phase2/ultradata-math/l2-preview/part-00008.parquet",
+        "phase2/ultradata-math/l2-preview/part-00009.parquet",
+        "phase2/ultradata-math/l2-preview/part-00010.parquet",
+        "phase2/ultradata-math/l2-preview/part-00011.parquet",
+        "phase2/ultradata-math/l2-preview/part-00012.parquet",
+        "phase2/ultradata-math/l2-preview/part-00013.parquet",
+        "phase2/ultradata-math/l2-preview/part-00014.parquet"
+      ],
+      "hf_rows": 13707851
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-ultradata-math__ultradata-math-l3-conversation-synthetic",
+      "dataset_id": "pac-ultradata-math__ultradata-math-l3-conversation-synthetic",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 16881040,
+        "tokens": 18430100413
+      },
+      "hf_source_id": "pac-ultradata-math__ultradata-math-l3-conversation-synthetic",
+      "hf_paths": [
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00000.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00001.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00002.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00003.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00004.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00005.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00006.parquet",
+        "phase2/ultradata-math/l3-conversation-synthetic/part-00007.parquet"
+      ],
+      "hf_rows": 16881040
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic",
+      "dataset_id": "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 11445446,
+        "tokens": 17403837808
+      },
+      "hf_source_id": "pac-ultradata-math__ultradata-math-l3-multi-style-synthetic",
+      "hf_paths": [
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00000.parquet",
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00001.parquet",
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00002.parquet",
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00003.parquet",
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00004.parquet",
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00005.parquet",
+        "phase2/ultradata-math/l3-multi-style-synthetic/part-00006.parquet"
+      ],
+      "hf_rows": 11445446
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-ultradata-math__ultradata-math-l3-qa-synthetic",
+      "dataset_id": "pac-ultradata-math__ultradata-math-l3-qa-synthetic",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 27113894,
+        "tokens": 23385215692
+      },
+      "hf_source_id": "pac-ultradata-math__ultradata-math-l3-qa-synthetic",
+      "hf_paths": [
+        "phase2/ultradata-math/l3-qa-synthetic/part-00000.parquet",
+        "phase2/ultradata-math/l3-qa-synthetic/part-00001.parquet",
+        "phase2/ultradata-math/l3-qa-synthetic/part-00002.parquet",
+        "phase2/ultradata-math/l3-qa-synthetic/part-00003.parquet",
+        "phase2/ultradata-math/l3-qa-synthetic/part-00004.parquet",
+        "phase2/ultradata-math/l3-qa-synthetic/part-00005.parquet",
+        "phase2/ultradata-math/l3-qa-synthetic/part-00006.parquet"
+      ],
+      "hf_rows": 27113894
+    },
+    {
+      "phase": "phase2",
+      "source_id": "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic",
+      "dataset_id": "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic",
+      "domain": "math",
+      "input_kind": "hf",
+      "score_column": "",
+      "score_direction": "desc",
+      "expected": {
+        "rows": 26005670,
+        "tokens": 24678903150
+      },
+      "hf_source_id": "pac-ultradata-math__ultradata-math-l3-textbook-exercise-synthetic",
+      "hf_paths": [
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00000.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00001.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00002.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00003.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00004.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00005.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00006.parquet",
+        "phase2/ultradata-math/l3-textbook-exercise-synthetic/part-00007.parquet"
+      ],
+      "hf_rows": 26005670
+    }
+  ],
+  "expected_phase2_rows": 1113815852,
+  "expected_phase2_tokens": 938059901951,
+  "expected_phase1_tokens": 438835130204,
+  "replay_seed": 20260601,
+  "replay_ratio": 0.05,
+  "expected_replay_rows": 32858672,
+  "expected_replay_tokens": 21933027646,
+  "curriculum_seed": 20260601,
+  "uniform_seed": 20260609,
+  "phase1_order_seed": 20260601,
+  "phase2_buckets": 376,
+  "bucket_target_tokens": 2500000000,
+  "expected_phase1_rows": 657633510
+}

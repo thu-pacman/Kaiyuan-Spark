@@ -244,7 +244,7 @@ class MinHash(PipelineNode):
         edges = same_samples.flatMap(
             lambda x: generate_edges(i[2] for i in x[1])
         ).distinct()
-        components = self.spark.createDataFrame(edges, ["src", "dst"])
+        components = self.spark.createDataFrame(edges, "src long, dst long")
 
         # wcc
         wcc = weakly_connected_component_spark(components, self.num_parallel)
