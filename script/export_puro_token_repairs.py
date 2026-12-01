@@ -7,6 +7,7 @@ arrays are stored only when decode -> encode changes them. Nemotron remains
 independently downloaded by users and is never redistributed here.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import sys
 from pathlib import Path
@@ -44,22 +45,22 @@ def main():
     parser.add_argument("--output-root", required=True)
     parser.add_argument("--tokenizer", required=True)
     parser.add_argument("--source", action="append")
+    parser.add_argument("--source-workers", type=int, default=1,
+                        help="Independent source jobs submitted concurrently to avoid idle long tails")
     args = parser.parse_args()
+    if args.source_workers < 1:
+        parser.error("--source-workers must be positive")
     from pyspark.sql import SparkSession, functions as F
     from puro_repro.spark import require_new, hadoop_fs, put_json, read_json
     from puro_repro.common import verify_tokenizer
     verify_tokenizer(args.tokenizer)
     spark = SparkSession.builder.appName("puro-public-token-repairs").getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
-    results = []
-    for entry in json.loads(Path(args.plan).read_text())["sources"]:
-        if entry["input_kind"] != "hf" or (args.source and entry["source_id"] not in args.source):
-            continue
+    def export_one(entry):
         output = f"{args.output_root}/{entry['phase']}/{entry['source_id']}"
         fs, done = hadoop_fs(spark, output + "/_COMPLETE.json")
         if fs.exists(done):
-            results.append(read_json(spark, output + "/_COMPLETE.json"))
-            continue
+            return read_json(spark, output + "/_COMPLETE.json")
         require_new(spark, output)
         original = spark.read.parquet(entry["input_path"]).select("text_tokenized").filter(F.size("text_tokenized") > 0)
         path = args.tokenizer
@@ -73,8 +74,15 @@ def main():
         result = dict(phase=entry["phase"], source_id=entry["source_id"], repair_hashes=count,
                       decode={"skip_special_tokens": True, "clean_up_tokenization_spaces": True})
         put_json(spark, output + "/_COMPLETE.json", result)
-        results.append(result)
         print(json.dumps(result), flush=True)
+        return result
+    entries = [entry for entry in json.loads(Path(args.plan).read_text())["sources"]
+               if entry["input_kind"] == "hf"
+               and (not args.source or entry["source_id"] in args.source)]
+    # Each job writes its own immutable component directory. map preserves the
+    # plan order in the final marker even when jobs finish in another order.
+    with ThreadPoolExecutor(max_workers=args.source_workers) as pool:
+        results = list(pool.map(export_one, entries))
     put_json(spark, args.output_root.rstrip("/") + ("/_PARTIAL.json" if args.source else "/_REPAIRS_COMPLETE.json"),
              dict(version=1, partial=bool(args.source), components=results))
     spark.stop()

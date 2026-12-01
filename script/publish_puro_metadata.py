@@ -12,16 +12,37 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+def upload_patterns(root, paths):
+    """Collapse complete directories to globs to avoid quadratic Hub filtering."""
+    groups = {}
+    for path in paths:
+        groups.setdefault(str(Path(path).parent), set()).add(path)
+    patterns = []
+    for parent, selected in groups.items():
+        children = list((root / parent).iterdir())
+        visible = {p.relative_to(root).as_posix() for p in children
+                   if p.is_file() and not p.name.startswith(".")}
+        # Hub fnmatch globs also match '/', so only collapse leaf directories.
+        collapse = visible == selected and not any(p.is_dir() for p in children)
+        patterns.extend([parent + "/*"] if collapse else sorted(selected))
+    return patterns
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upload-root", required=True, help="Contains reconstruction/v1/")
     parser.add_argument("--token-file", required=True)
     parser.add_argument("--state", required=True, help="Private local publication state file")
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--workers", type=int, default=32, help="Concurrent workers for files up to 256 MiB")
+    parser.add_argument("--large-file-workers", type=int, default=4, help="Lower concurrency for long uploads")
     parser.add_argument("--stage-only", action="store_true", help="Upload completed components while remaining repairs are being exported; do not seal")
+    parser.add_argument("--stage-max-mib", type=int, default=0,
+                        help="During staging, defer files larger than this size; zero uploads all sizes")
     parser.add_argument("--direct-storage", action="store_true", help="Bypass HTTP proxies for AWS LFS storage; keep the Hub API proxy configuration")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if args.stage_max_mib < 0 or (args.stage_max_mib and not args.stage_only):
+        parser.error("--stage-max-mib must be nonnegative and is only allowed with --stage-only")
     from huggingface_hub import HfApi
     from huggingface_hub.utils import disable_progress_bars
     from puro_repro.release import verify_bundle
@@ -65,12 +86,35 @@ def main():
             raise FileExistsError("Reconstruction prefix already exists; use a recorded publication state to resume")
         state = dict(identity=identity, base_head=api.repo_info(repo, repo_type="dataset").sha)
         write_json(state_path, state)
-    # The Hub helper can make several commits. The final completion manifest is
-    # excluded until all files have finished uploading.
-    api.upload_large_folder(repo_id=repo, repo_type="dataset", folder_path=root,
-                            allow_patterns=[prefix + "/**"],
-                            ignore_patterns=[prefix + "/_METADATA_MANIFEST.json", "**/.*"],
-                            num_workers=args.workers, print_report_every=60)
+    # Long uploads can outlive proxy connections if bandwidth is divided among
+    # too many files. Finish large files with low concurrency, then upload the
+    # small files concurrently. Newly completed repair sources can arrive while
+    # a staging upload is in progress. The completion manifest is always last.
+    def eligible():
+        return {p.relative_to(root).as_posix(): p.stat().st_size for p in bundle.rglob("*")
+                if p.is_file() and not any(s.startswith(".") for s in p.relative_to(root).parts)
+                and p.name != "_METADATA_MANIFEST.json" and "._COPYING_" not in p.name
+                and (not args.stage_max_mib or p.stat().st_size <= args.stage_max_mib * 1024**2)}
+    def upload(paths, workers):
+        patterns = upload_patterns(root, paths)
+        # Python 3.9 fnmatch caches only 256 compiled patterns. Passing thousands
+        # of exact filenames makes every file recompile the entire pattern list.
+        for start in range(0, len(patterns), 128):
+            api.upload_large_folder(repo_id=repo, repo_type="dataset", folder_path=root,
+                                    allow_patterns=patterns[start:start + 128], ignore_patterns=["**/.*"],
+                                    num_workers=workers, print_report_every=60)
+    threshold = 256 * 1024**2
+    processed = set()
+    while True:
+        files = eligible()
+        large = sorted(p for p, size in files.items() if size > threshold and p not in processed)
+        if not large:
+            break
+        upload(large, args.large_file_workers)
+        processed.update(large)
+    small = sorted(p for p, size in eligible().items() if size <= threshold)
+    if small:
+        upload(small, args.workers)
     if args.stage_only:
         print(json.dumps(dict(status="staged, unsealed", revision=api.repo_info(repo, repo_type="dataset").sha)), flush=True)
         return

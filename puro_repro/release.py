@@ -35,6 +35,10 @@ def make_manifest(root):
             raise ValueError(f"Metadata component marker differs: {key}")
     if {(r["phase"], r["source_id"]) for r in repairs["components"]} != expected_repairs:
         raise ValueError("Repair component identities differ from catalog")
+    for record in repairs["components"]:
+        marker = root / "repairs" / record["phase"] / record["source_id"] / "_COMPLETE.json"
+        if json.loads(marker.read_text()) != record:
+            raise ValueError(f"Repair component marker differs: {record['phase']}/{record['source_id']}")
     files = []
     for path in sorted(root.rglob("*")):
         if path.is_file() and not path.name.startswith(".") and path.name != "_METADATA_MANIFEST.json":
