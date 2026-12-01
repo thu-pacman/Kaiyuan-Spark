@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "code_revision": "9c57ef6e30bf4fdc3a7ac8cb1d9bd538450c9a62",
+  "historical_metadata_components": 125,
+  "public_hf_patch_components": 102,
+  "patch_rows": 66112540,
+  "patch_parquet_files": 343,
+  "patch_parquet_bytes": 7915947226,
+  "original_u32_payload_bytes": 656585873728,
+  "codec": "zstd-dict-u32le-v1",
+  "zstandard_version": "0.23.0",
+  "all_rows_roundtrip_verified": true,
+  "full_raw_nemotron_rebuild_executed": false,
+  "scope": "Counts concern sparse, unique repair fingerprints within each component; they are not all training-document occurrences. Every export row was decompressed and checked against the original array and fingerprint."
+}

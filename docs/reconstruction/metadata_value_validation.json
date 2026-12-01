@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "sidecars_checked": 117,
+  "phase1_scored_sources": 10,
+  "phase2_scored_sources": 15,
+  "phase2_progress_sources": 92,
+  "score_metadata_rows_checked": 1373222857,
+  "progress_metadata_rows_checked": 1052315276,
+  "null_or_nonfinite_scored_values": 0,
+  "null_or_nonfinite_progress_values": 0,
+  "all_local_progress_between_zero_and_one": true,
+  "all_local_buckets_between_zero_and_375": true,
+  "note": "Checks scan every metadata row; counters refer to grouped metadata records, not expanded document occurrences."
+}
