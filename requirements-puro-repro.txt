@@ -10,3 +10,4 @@ huggingface_hub==0.33.4
 PyYAML==6.0.2
 jieba==0.42.1
 regex==2024.11.6
+zstandard==0.23.0

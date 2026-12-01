@@ -191,13 +191,21 @@ lost original row ID.
 
 Detokenization can remove special tokens or clean punctuation spaces. Encoding
 that public text again need not recover the original token array. The sparse
-`repairs/PHASE/SOURCE/` sidecars contain original arrays only for these public HF
-documents outside the four separately obtained Nemotron subsets, plus the fingerprint of the re-encoded public text.
+`patches/PHASE/SOURCE/` sidecars losslessly encode the original arrays for these
+public HF documents outside the four separately obtained Nemotron subsets.
+They contain both token fingerprints, original length and a Zstandard frame.
+The dictionary is the re-encoded public token array serialized as little-endian
+uint32 values; it is not duplicated in the sidecar. The codec is
+`zstd-dict-u32le-v1`, implemented in `puro_repro.token_patch`.
 The builder first verifies the complete public text fingerprint multiset against
 membership plus repairs; it then restores original arrays and verifies their
 SHA-256 and lengths. This also preserves original counters and replay decisions.
 Repairs exclude raw text and token arrays from the four separately obtained
 Nemotron subsets; the already public Terminal Corpus follows the HF path.
+Every published patch is decompressed and checked against its original array
+and SHA-256 during publication. Recovery repeats the SHA-256 check. The release
+manifest defines the required files; any files from an unsealed staging attempt
+outside that manifest are not release inputs.
 
 ## Validation and independent recipe audit
 
@@ -253,7 +261,9 @@ archive named `puro_tokenizer` supplies the tokenizer and `puro_env` supplies
 Assets and input metadata otherwise require a shared filesystem.
 
 Publisher-only scripts export membership/progress/scores from an externally
-supplied private plan and export sparse token repairs. The private plan is never
+supplied private plan and export sparse token repairs. The publisher then runs
+`compress_puro_token_repairs.py` to create and verify dictionary-compressed
+patches from completed repair exports. The private plan is never
 included in the public bundle. `puro_metadata_bundle.py create|verify ROOT`
 hashes the release and rejects incomplete sets of components. No historical
 full raw reconstruction is claimed solely from a small smoke test; the release

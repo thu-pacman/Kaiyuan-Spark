@@ -12,7 +12,10 @@ def make_manifest(root):
     complete = json.loads((root / "_EXPORT_COMPLETE.json").read_text())
     if complete.get("partial") or len(complete["components"]) != 125:
         raise ValueError("Expected all 18 membership, 92 progress and 15 score components")
-    repairs = json.loads((root / "repairs/_REPAIRS_COMPLETE.json").read_text())
+    repairs = json.loads((root / "patches/_REPAIRS_COMPLETE.json").read_text())
+    from .token_patch import CODEC
+    if repairs.get("codec") != CODEC:
+        raise ValueError("Unsupported token-patch codec")
     if repairs.get("partial") or len(repairs["components"]) != 102:
         raise ValueError("Expected repairs for all 102 public HF components")
     catalog = json.loads((root / "catalog.json").read_text())
@@ -36,7 +39,9 @@ def make_manifest(root):
     if {(r["phase"], r["source_id"]) for r in repairs["components"]} != expected_repairs:
         raise ValueError("Repair component identities differ from catalog")
     for record in repairs["components"]:
-        marker = root / "repairs" / record["phase"] / record["source_id"] / "_COMPLETE.json"
+        if record.get("codec") != CODEC or record.get("all_rows_roundtrip_verified") is not True:
+            raise ValueError("A token-patch component lacks full roundtrip verification")
+        marker = root / "patches" / record["phase"] / record["source_id"] / "_COMPLETE.json"
         if json.loads(marker.read_text()) != record:
             raise ValueError(f"Repair component marker differs: {record['phase']}/{record['source_id']}")
     files = []

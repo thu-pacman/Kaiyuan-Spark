@@ -9,6 +9,30 @@ from puro_repro.recipe import preselect_probability
 
 
 class ContractTests(unittest.TestCase):
+    def test_lossless_token_patch_and_rejected_corruption(self):
+        from puro_repro.token_patch import encode_patch, decode_patch
+        import zstandard
+        for original, canonical in [([], []), ([1, 2, 3], []), ([0, 2**31 - 1], [17]),
+                                    ([1, 2, 3, 4], [1, 3, 4])]:
+            patch = encode_patch(original, canonical)
+            self.assertEqual(decode_patch(canonical, patch, len(original), token_hash(original)), original)
+            with self.assertRaises(ValueError):
+                decode_patch(canonical, patch, len(original) + 1)
+            with self.assertRaises(ValueError):
+                decode_patch(canonical, patch, len(original), b"x" * 32)
+        broken = bytearray(encode_patch([2, 3], [1]))
+        broken[-1] ^= 1
+        with self.assertRaises((ValueError, zstandard.ZstdError)):
+            decode_patch([1], broken, 2, token_hash([2, 3]))
+
+    def test_token_patch_uses_large_public_dictionary(self):
+        from puro_repro.token_patch import encode_patch, decode_patch
+        canonical = list(range(65536)) * 12
+        original = canonical[:1234] + [151643] + canonical[1234:]
+        patch = encode_patch(original, canonical)
+        self.assertLess(len(patch), len(original))
+        self.assertEqual(decode_patch(canonical, patch, len(original), token_hash(original)), original)
+
     def test_hash_contract_and_invalid_ids(self):
         import hashlib
         self.assertEqual(token_hash([1, 23]), hashlib.sha256(b"puro-token-json-v1:[1,23]").digest())
@@ -119,6 +143,17 @@ class SparkTests(unittest.TestCase):
         self.assertEqual(len({r.document_id for r in restored}), 2)
         with self.assertRaises(ValueError):
             restore_hf_documents(raw.limit(1), metadata, repairs)
+
+    def test_hf_dictionary_patch_restores_duplicate_occurrences(self):
+        from puro_repro.spark import add_hash, restore_hf_documents
+        from puro_repro.token_patch import encode_patch
+        raw = add_hash(self.spark.createDataFrame([("x", [1]), ("x", [1])], "source_id string, text_tokenized array<int>"))
+        metadata = self.metadata([("phase1", "x", token_hash([2, 3]), 2, 2, None, None, None, 2)])
+        patches = self.spark.createDataFrame([("x", token_hash([2, 3]), token_hash([1]), encode_patch([2, 3], [1]), 2)],
+                    "source_id string, token_sha256 binary, hf_token_sha256 binary, token_patch binary, original_length int")
+        restored = restore_hf_documents(raw, metadata, patches).collect()
+        self.assertEqual([r.text_tokenized for r in restored], [[2, 3], [2, 3]])
+        self.assertEqual(len({r.document_id for r in restored}), 2)
 
     def test_missing_score_column_fails(self):
         from puro_repro.spark import score_column

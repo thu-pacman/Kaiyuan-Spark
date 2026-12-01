@@ -62,7 +62,8 @@ def prepare_assets(args, config):
         if not revision or len(revision) != 40:
             raise ValueError("A fixed, published metadata commit is required")
         snapshot = snapshot_download("thu-pacman/Puro-2B", repo_type="dataset", revision=revision,
-                                     allow_patterns=["reconstruction/v1/**"], cache_dir=args.hf_cache)
+                                     allow_patterns=["reconstruction/v1/**"],
+                                     ignore_patterns=["reconstruction/v1/repairs/**"], cache_dir=args.hf_cache)
         metadata = str(Path(snapshot) / "reconstruction/v1")
     verify_bundle(metadata)
     if args.hf_data_root:
@@ -159,7 +160,7 @@ def build_component(spark, source, args, assets):
     tokenized = tokenized.persist(StorageLevel.DISK_ONLY)
     try:
         if source["input_kind"] == "hf":
-            repair_path = shared_file_uri(Path(assets["metadata"]) / "repairs" / phase / cid)
+            repair_path = shared_file_uri(Path(assets["metadata"]) / "patches" / phase / cid)
             read_json(spark, repair_path + "/_COMPLETE.json")
             repairs = spark.read.parquet(repair_path + "/data")
             restored = restore_hf_documents(tokenized, metadata, repairs)

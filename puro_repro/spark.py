@@ -122,6 +122,15 @@ def restore_hf_documents(raw, metadata, repairs):
     keys = ["source_id", "token_sha256"]
     if repairs.groupBy(*keys).count().filter("count != 1").limit(1).count():
         raise ValueError("Duplicate repair mapping")
+    if "token_patch" in repairs.columns:
+        from .token_patch import decode_patch
+        canonical = (raw.select("source_id", F.col("token_sha256").alias("hf_token_sha256"),
+                                F.col("text_tokenized").alias("canonical_tokens"))
+                     .dropDuplicates(["source_id", "hf_token_sha256"]))
+        recover = F.udf(decode_patch, "array<int>")
+        repairs = (repairs.join(canonical, ["source_id", "hf_token_sha256"], "left")
+                   .withColumn("text_tokenized", recover("canonical_tokens", "token_patch", "original_length", "token_sha256"))
+                   .select(*keys, "hf_token_sha256", "text_tokenized"))
     checked = add_hash(repairs.withColumnRenamed("token_sha256", "original_sha256"))
     if checked.filter(F.col("token_sha256") != F.col("original_sha256")).limit(1).count():
         raise ValueError("Invalid original token array in repair table")
