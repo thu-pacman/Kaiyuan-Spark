@@ -1,8 +1,5 @@
 # Reconstructing Puro phase1 and phase2
 
-Metadata publication is in progress. Until a fixed metadata commit is recorded
-in the phase configs, use an explicitly supplied, fully verified local bundle.
-
 The two configs in [`configs/Puro_2B/reconstruction`](../../configs/Puro_2B/reconstruction)
 reconstruct the **historical document multiset and saved curriculum buckets**
 from the public Puro components plus separately obtained NVIDIA Nemotron data.
