@@ -15,11 +15,14 @@
   "data_contract_tests": 16,
   "publication_lfs_guard_tests": 1,
   "lfs_attributes_path": "reconstruction/v1/.gitattributes",
-  "validated_code_revision": "89ef0fec7cc5b44f8c36fca582a26040af34637e",
+  "validated_code_revision": "6f70757b770344737ced78efab516daa0514a4a1",
   "full_raw_nemotron_rebuild_executed": false,
   "original_packed_byte_order_reproduced": false,
   "scope": "Historical document multiset and saved local curriculum progress; new deterministic document ordering. Historical raw upstream revisions were not recorded.",
   "fixed_revision_manifest_readback_verified": true,
   "fixed_revision_root_attributes_unchanged": true,
-  "scoped_lfs_rule_count": 2505
+  "scoped_lfs_rule_count": 2505,
+  "original_validation_commit_before_identity_correction": "89ef0fec7cc5b44f8c36fca582a26040af34637e",
+  "validated_git_tree": "011f030d20034b7fe831ee661eece72a91085573",
+  "commit_identity": "thu-yao-01-luo <87383739+thu-yao-01-luo@users.noreply.github.com>"
 }

@@ -5,10 +5,13 @@
 
 A scalable data preprocessing framework built on PySpark for [PCMind-2.1-Kaiyuan-2B](https://huggingface.co/thu-pacman/PCMind-2.1-Kaiyuan-2B), a leading fully open-source language model with 2B total parameters (1.4B non-embedding parameters).
 
-Puro phase1/phase2 reconstruction, including Nemotron scoring and selection,
-is documented in [the reconstruction guide](docs/reconstruction/README.md).
-The [two phase configs](configs/Puro_2B/reconstruction) pin public inputs,
-historical membership metadata, quality scores and curriculum progress.
+For Puro-2B, use branch **`puro2B-v1`** and start with the
+[step-by-step quickstart](docs/reconstruction/QUICKSTART_zh.md).
+It separates running the raw Nemotron recipe, restoring the full phase mixtures,
+and reading the existing text release. The [source composition](docs/reconstruction/SOURCES.md),
+[phase1/phase2 configs](configs/Puro_2B/reconstruction), and
+[English implementation guide](docs/reconstruction/README.md) provide the inputs,
+scores, selection seeds, checksums and curriculum details.
 
 ## Overview
 

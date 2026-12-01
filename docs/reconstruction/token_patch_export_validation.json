@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "code_revision": "9c57ef6e30bf4fdc3a7ac8cb1d9bd538450c9a62",
+  "code_revision": "c5515b5538b1b13a07ced75b14982045dd7ba64e",
   "historical_metadata_components": 125,
   "public_hf_patch_components": 102,
   "patch_rows": 66112540,
@@ -11,5 +11,8 @@
   "zstandard_version": "0.23.0",
   "all_rows_roundtrip_verified": true,
   "full_raw_nemotron_rebuild_executed": false,
-  "scope": "Counts concern sparse, unique repair fingerprints within each component; they are not all training-document occurrences. Every export row was decompressed and checked against the original array and fingerprint."
+  "scope": "Counts concern sparse, unique repair fingerprints within each component; they are not all training-document occurrences. Every export row was decompressed and checked against the original array and fingerprint.",
+  "original_validation_commit_before_identity_correction": "9c57ef6e30bf4fdc3a7ac8cb1d9bd538450c9a62",
+  "validated_git_tree": "51638c90c4f65e68791392ac1adabdd8caaa2e8f",
+  "commit_identity": "thu-yao-01-luo <87383739+thu-yao-01-luo@users.noreply.github.com>"
 }
