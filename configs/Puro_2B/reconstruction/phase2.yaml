@@ -6,7 +6,7 @@ metadata:
   status: published
   repo: thu-pacman/Puro-2B
   prefix: reconstruction/v1
-  revision: "a5f818cbcb10051819632c3e0acd220cb8e63554"
+  revision: "38bd1afe714513d905ba18068b6aedfb92b54047"
 selection_mode: historical-membership
 nemotron:
   nemotron-high-quality:

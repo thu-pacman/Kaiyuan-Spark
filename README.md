@@ -1,9 +1,4 @@
-# Kaiyuan Spark
-
-[![License](https://img.shields.io/badge/License-Apache-f5de53?&color=f5de53)](LICENSE)
-[![arXiv-2512.07612](https://img.shields.io/badge/arXiv-2512.07612-b31b1b.svg?style=flat)](https://arxiv.org/abs/2512.07612)
-
-A scalable data preprocessing framework built on PySpark for [PCMind-2.1-Kaiyuan-2B](https://huggingface.co/thu-pacman/PCMind-2.1-Kaiyuan-2B), a leading fully open-source language model with 2B total parameters (1.4B non-embedding parameters).
+# Puro-2B data reproduction (`puro2B-v1`)
 
 For Puro-2B, use branch **`puro2B-v1`** and start with the
 [step-by-step quickstart](docs/reconstruction/QUICKSTART_zh.md).
@@ -12,6 +7,21 @@ and reading the existing text release. The [source composition](docs/reconstruct
 [phase1/phase2 configs](configs/Puro_2B/reconstruction), and
 [English implementation guide](docs/reconstruction/README.md) provide the inputs,
 scores, selection seeds, checksums and curriculum details.
+
+| Goal | Entry point |
+| --- | --- |
+| Re-run raw Nemotron scoring and selection | [Quickstart A](docs/reconstruction/QUICKSTART_zh.md#nemotron-recipe); `script/audit_puro_recipe.py` |
+| Restore full phase1/phase2 with source, score and curriculum metadata | [Quickstart B](docs/reconstruction/QUICKSTART_zh.md#full-reconstruction); `script/reconstruct_puro.py` |
+| Read the released text | [Quickstart C](docs/reconstruction/QUICKSTART_zh.md#read-text) |
+
+Puro reproduction uses `requirements-puro-repro.txt`. The framework documentation below describes the upstream Kaiyuan-Spark project.
+
+## Upstream Kaiyuan-Spark framework
+
+[![License](https://img.shields.io/badge/License-Apache-f5de53?&color=f5de53)](LICENSE)
+[![arXiv-2512.07612](https://img.shields.io/badge/arXiv-2512.07612-b31b1b.svg?style=flat)](https://arxiv.org/abs/2512.07612)
+
+A scalable data preprocessing framework built on PySpark for [PCMind-2.1-Kaiyuan-2B](https://huggingface.co/thu-pacman/PCMind-2.1-Kaiyuan-2B), a leading fully open-source language model with 2B total parameters (1.4B non-embedding parameters).
 
 ## Overview
 
