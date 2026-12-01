@@ -24,6 +24,7 @@ def parser():
     p.add_argument("--output-partitions", type=int, default=4096)
     p.add_argument("--score-validation-rows", type=int, default=2048)
     p.add_argument("--resume", action="store_true", help="Only completed components can be reused")
+    p.add_argument("--preflight-only", action="store_true", help="Check raw bytes/schema and phase1 without downloading public assets")
     return p
 
 
@@ -34,14 +35,24 @@ def main():
     from puro_repro.common import checked_config
     from puro_repro.build import prepare_assets, run
     config = checked_config(args.config)
-    if config["metadata"]["status"] == "local-validation" and not args.metadata_root:
-        raise ValueError("Local validation requires an explicit metadata bundle")
     catalog = json.loads((Path(args.config).parent / config["catalog"]).read_text())
-    assets = prepare_assets(args, config)
     from pyspark.sql import SparkSession
     spark = SparkSession.builder.appName("puro-reconstruct-" + config["phase"]).getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     try:
+        from puro_repro.integrity import preflight
+        raw_inputs = preflight(spark, config, catalog, args)
+        if args.preflight_only:
+            print(json.dumps(dict(preflight="passed", raw_inputs=raw_inputs)), flush=True)
+            return
+        assets = prepare_assets(args, config)
+        assets["raw_inputs"] = raw_inputs
+        # Fail early when driver and workers do not see the same shared assets.
+        from puro_repro.common import verify_tokenizer
+        def check_worker(_):
+            verify_tokenizer(assets["tokenizer"])
+            yield True
+        spark.sparkContext.parallelize(range(max(1, spark.sparkContext.defaultParallelism))).mapPartitions(check_worker).count()
         print(json.dumps(run(spark, config, catalog, args, assets)), flush=True)
     finally:
         spark.stop()

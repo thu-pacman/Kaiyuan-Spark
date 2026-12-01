@@ -1,20 +1,18 @@
-# Puro-2B data reproduction (`Puro-2B-v1`)
+# Puro-2B document reconstruction
 
-For Puro-2B, use branch **`Puro-2B-v1`** and start with the
-[step-by-step quickstart](docs/reconstruction/QUICKSTART_zh.md).
-It separates running the raw Nemotron recipe, restoring the full phase mixtures,
-and reading the existing text release. The [source composition](docs/reconstruction/SOURCES.md),
-[phase1/phase2 configs](configs/Puro_2B/reconstruction), and
-[English implementation guide](docs/reconstruction/README.md) provide the inputs,
-scores, selection seeds, checksums and curriculum details.
+Start with the [Chinese quickstart](docs/reconstruction/QUICKSTART_zh.md) and
+[source composition](docs/reconstruction/SOURCES.md).
+Branch: `Puro-2B-v1`; fixed release tag: `Puro-2B-v1.1`.
 
-| Goal | Entry point |
-| --- | --- |
-| Re-run raw Nemotron scoring and selection | [Quickstart A](docs/reconstruction/QUICKSTART_zh.md#nemotron-recipe); `script/audit_puro_recipe.py` |
-| Restore full phase1/phase2 with source, score and curriculum metadata | [Quickstart B](docs/reconstruction/QUICKSTART_zh.md#full-reconstruction); `script/reconstruct_puro.py` |
-| Read the released text | [Quickstart C](docs/reconstruction/QUICKSTART_zh.md#read-text) |
+The release restores document tokens, source IDs, available historical scores and
+curriculum buckets, then creates a new deterministic document order. It does not
+restore the original training packing or per-step order. Full raw reconstruction
+has not been run; the quickstart lists required access and snapshot coverage conditions.
 
-Puro reproduction uses `requirements-puro-repro.txt`. The framework documentation below describes the upstream Kaiyuan-Spark project.
+The quickstart covers a small real-data smoke test, pinned raw downloads, phase1 →
+phase2 construction, output verification and optional independent recipe execution.
+The fixed asset identities are in [the release lock](configs/Puro_2B/reconstruction/release.json).
+HF's `RELEASE.json` binds the final code commit to the metadata release and validation results.
 
 ## Upstream Kaiyuan-Spark framework
 

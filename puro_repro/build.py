@@ -4,7 +4,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .common import MODEL_REVISION, MODEL_SHA256, BASE_REVISION, TOKENIZER_SHA256, verify_file, verify_tokenizer, shared_file_uri
+from .common import MODEL_SHA256, TOKENIZER_SHA256, shared_file_uri, implementation_identity
+from .download import prepare_assets
+from .integrity import data_records, file_record, verify_materialized
 from .spark import (add_hash, restore_documents, restore_hf_documents, attach_scores, stable_rand, require_new,
                     hadoop_fs, read_json, put_json, metadata_metrics, token_metrics)
 
@@ -43,44 +45,6 @@ def tokenize(frame, tokenizer_path, source, *, raw=False):
         if pending:
             yield from encode(pending)
     return add_hash(frame.sparkSession.createDataFrame(frame.select("text").rdd.mapPartitions(batches), schema))
-
-
-def prepare_assets(args, config):
-    from huggingface_hub import snapshot_download, hf_hub_download
-    from .release import verify_bundle
-    if args.tokenizer:
-        tokenizer = args.tokenizer
-    else:
-        snapshot = snapshot_download("thu-pacman/Puro-2B", repo_type="dataset", revision=BASE_REVISION,
-                                     allow_patterns=["qwen2_tokenizer/*"], cache_dir=args.hf_cache)
-        tokenizer = str(Path(snapshot) / "qwen2_tokenizer")
-    verify_tokenizer(tokenizer)
-    if args.metadata_root:
-        metadata = args.metadata_root
-    else:
-        revision = config["metadata"]["revision"]
-        if not revision or len(revision) != 40:
-            raise ValueError("A fixed, published metadata commit is required")
-        snapshot = snapshot_download("thu-pacman/Puro-2B", repo_type="dataset", revision=revision,
-                                     allow_patterns=["reconstruction/v1/**"],
-                                     ignore_patterns=["reconstruction/v1/repairs/**"], cache_dir=args.hf_cache)
-        metadata = str(Path(snapshot) / "reconstruction/v1")
-    verify_bundle(metadata)
-    if args.hf_data_root:
-        hf_root = args.hf_data_root
-    else:
-        hf_root = snapshot_download("thu-pacman/Puro-2B", repo_type="dataset", revision=BASE_REVISION,
-                                   allow_patterns=[config["phase"] + "/**/*.parquet"], cache_dir=args.hf_cache)
-    model = args.model
-    if not model:
-        model = hf_hub_download("hkust-nlp/preselect-fasttext-classifier", "PreSelect-classifier.bin",
-                                revision=MODEL_REVISION, cache_dir=args.hf_cache)
-    verify_file(model, MODEL_SHA256)
-    inventory = json.loads((Path(args.config).resolve().parent / config["hf_inventory"]).read_text())
-    for entry in inventory["files"]:
-        if entry["path"].startswith(config["phase"] + "/"):
-            verify_file(Path(hf_root) / entry["path"], entry["sha256"])
-    return dict(tokenizer=tokenizer, metadata=metadata, hf_root=hf_root, model=model)
 
 
 def validate_scoring(frame, model_path, maximum=2048):
@@ -138,7 +102,10 @@ def build_component(spark, source, args, assets):
     output = f"{args.output_root}/components/{cid}"
     fs, done_path = hadoop_fs(spark, output + "/_COMPLETE.json")
     if args.resume and fs.exists(done_path):
-        return read_json(spark, output + "/_COMPLETE.json")
+        done = verify_materialized(spark, output, expected=source["expected"])
+        if done["phase"] != phase or done["source_id"] != cid:
+            raise ValueError("Completed component belongs to another source")
+        return done
     require_new(spark, output)
     metadata, expected = load_metadata(spark, assets, phase, source)
     if source["input_kind"] == "nemotron":
@@ -174,7 +141,7 @@ def build_component(spark, source, args, assets):
         metrics = token_metrics(spark.read.parquet(output + "/data"))
         if metrics != {k: expected[k] for k in ("rows", "tokens")}:
             raise ValueError(f"Historical component totals differ: {phase}/{cid}")
-        result = dict(phase=phase, source_id=cid, **metrics, score_validation=scoring)
+        result = dict(phase=phase, source_id=cid, **metrics, score_validation=scoring, files=data_records(spark, output))
         put_json(spark, output + "/_COMPLETE.json", result)
         return result
     finally:
@@ -213,14 +180,16 @@ def write_ordered(spark, frame, path, columns, partitions, *, resume=False):
     from pyspark.sql import functions as F
     fs, done = hadoop_fs(spark, path + "/_COMPLETE.json")
     if resume and fs.exists(done):
-        return read_json(spark, path + "/_COMPLETE.json")
+        return verify_materialized(spark, path, ordered=True)
     require_new(spark, path)
     ordered = frame.repartitionByRange(partitions, *columns).sortWithinPartitions(*columns)
     ordered.write.mode("errorifexists").option("compression", "zstd").parquet(path + "/data")
     fs, jpath = hadoop_fs(spark, path + "/data")
     files = sorted(str(s.getPath().getName()) for s in fs.listStatus(jpath) if str(s.getPath().getName()).endswith(".parquet"))
     put_json(spark, path + "/_READ_ORDER.json", {"version": 1, "sort_columns": columns, "files": ["data/" + f for f in files]})
-    put_json(spark, path + "/_COMPLETE.json", token_metrics(spark.read.parquet(path + "/data")))
+    result = dict(**token_metrics(spark.read.parquet(path + "/data")), files=data_records(spark, path),
+                  read_order_sha256=file_record(spark, path + "/_READ_ORDER.json", "_READ_ORDER.json")["sha256"])
+    put_json(spark, path + "/_COMPLETE.json", result)
 
 
 def run(spark, config, catalog, args, assets):
@@ -230,6 +199,7 @@ def run(spark, config, catalog, args, assets):
     identity = {"config": config, "catalog": catalog, "raw_nemotron_root": args.raw_nemotron_root,
                 "phase1_root": args.phase1_root, "output_partitions": args.output_partitions,
                 "score_validation_rows": args.score_validation_rows,
+                "implementation_sha256": implementation_identity(), "raw_inputs": assets["raw_inputs"],
                 "tokenizer_sha256": TOKENIZER_SHA256, "model_sha256": MODEL_SHA256,
                 "metadata_manifest_sha256": __import__("puro_repro.common", fromlist=["file_sha256"]).file_sha256(Path(assets["metadata"]) / "_METADATA_MANIFEST.json")}
     if args.resume:
@@ -237,6 +207,8 @@ def run(spark, config, catalog, args, assets):
             raise ValueError("Resume plan differs from the recorded build plan")
         fs, done = hadoop_fs(spark, root + "/_COMPLETE.json")
         if fs.exists(done):
+            from .verify import verify_stage
+            verify_stage(spark, root, config, catalog)
             return read_json(spark, root + "/_COMPLETE.json")
     else:
         require_new(spark, root)

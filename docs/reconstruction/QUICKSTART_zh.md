@@ -1,234 +1,178 @@
-# Puro-2B 数据复现：先选你要做的事
+# Puro-2B 文档级数据复现
 
-代码分支是 **[`Puro-2B-v1`](https://github.com/thu-pacman/Kaiyuan-Spark/tree/Puro-2B-v1)**。
-[phase1 配置](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1/configs/Puro_2B/reconstruction/phase1.yaml) 和
-[phase2 配置](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1/configs/Puro_2B/reconstruction/phase2.yaml)
-是运行入口。[完整 source 组成表](https://huggingface.co/datasets/thu-pacman/Puro-2B/blob/main/SOURCES.md) 列出了每个来源的文档数、token 数、分数可用性和输入位置。
+本指南恢复历史文档及原 token、source、可用原始 score 和课程桶，并生成新的确定性文档顺序。输出是文档级 Parquet；不承诺原训练的全局 shuffle、packed 字节布局或逐 step 顺序。全量 raw 两阶段重建尚未执行，发布验收范围见 `RELEASE.json`。
 
-| 你的目标 | 看哪一节 | 是否需要 114 GB 辅助元数据 |
-| --- | --- | --- |
-| 从原始 Nemotron 重跑打分、去重、筛选或随机抽样 | A | 不需要；只在额外比对历史名单时下载对应 source 的名单 |
-| 恢复完整 phase1/phase2 的历史入选文档、source、分数和课程顺序 | B | 需要；程序自动下载、校验和使用 |
-| 直接读取 HF 已发布的文本 | C | 不需要 |
+| 目标 | 入口 |
+| --- | --- |
+| 直接读取已公开文本组件 | [读取文本](#read-text)，不需要 Spark 或辅助 metadata |
+| 先验证恢复是否可运行 | [小样本验证](#smoke)，不需要 NVIDIA 权限或全量 metadata |
+| 恢复完整 phase1 / phase2 | [下载和构建](#full-reconstruction) |
+| 独立重跑 Nemotron 打分筛选 | [配方](#nemotron-recipe)，不需要全量 metadata |
 
-`phase1/`、`phase2/` 是已经发布的文本数据。`reconstruction/v1/` 是用于恢复历史选择与顺序的辅助元数据，**不是另一份可以直接训练的文本数据**。无需手工合并里面的 Parquet。
+[SOURCES.md](SOURCES.md) 列出全部来源、文档数、token 数和分数可用性。HF 的 `phase1/`、`phase2/` 只含其中公开文本组件；完整配方还需另行获取四类 NVIDIA raw 数据。
 
-## 共同准备：代码和环境
+## 环境与固定版本
 
-使用 Python 3.9、Java 11、Spark 3.4.1。YARN 的 driver 和 worker 需要相同的 Python 依赖。
+使用 Python 3.9、Java 11、Spark 3.4.1；安装 fasttext 需要 C++ 编译器和 Python 开发头文件。以下 `/shared` 是所有 driver/worker 以相同路径可见的共享目录，需替换为自己的路径。
 
 ```bash
-git clone --branch Puro-2B-v1 --single-branch https://github.com/thu-pacman/Kaiyuan-Spark.git
+git clone --branch Puro-2B-v1.1 --single-branch https://github.com/thu-pacman/Kaiyuan-Spark.git
 cd Kaiyuan-Spark
-# 请换成所有 worker 都能以相同路径读取的共享目录，例如 NFS。
-mkdir -p /shared/puro-repro
-python3.9 -m venv /shared/puro-repro/env
-. /shared/puro-repro/env/bin/activate
+python3.9 -m venv /shared/puro-env
+. /shared/puro-env/bin/activate
 pip install -r requirements-puro-repro.txt
-export PYSPARK_PYTHON=/shared/puro-repro/env/bin/python
-python -m zipfile -c /shared/puro-repro/puro_repro.zip puro_repro datafiner
+export PYSPARK_PYTHON=/shared/puro-env/bin/python
+python -m zipfile -c /shared/puro-repro.zip puro_repro datafiner
 ```
 
-下文的 `/shared/` 和 `hdfs:///datasets/` 都是需要替换的路径示例，不依赖作者的服务器。单机检查可把 `--master yarn --deploy-mode client` 换成 `--master 'local[4]'`；原始数据和输出也可以使用本地文件 URI。
+分支为 `Puro-2B-v1`；上面的 tag 固定本次代码。配置旁的 `release.json` 固定基础 HF、metadata revision/manifest SHA-256、catalog、文件 inventory 和 raw revisions。HF 根目录 `RELEASE.json` 给出最终代码 commit 和相同发布组合。
 
-<a id="nemotron-recipe"></a>
+<a id="smoke"></a>
 
-## A. 只重跑 Nemotron 的原始配方
-
-### A1. 准备原始文本
-
-这四类原始文本需要从 NVIDIA 上游获取，并遵守上游访问条件。当前配置记录了观察到的 revision；历史训练输入的 revision 未留存，已明确标为 `unknown`。
-
-| `--source` 参数 | 上游数据 | `--input` 示例 |
-| --- | --- | --- |
-| `nemotron-high-quality` | [Nemotron-CC-v2 / High-Quality](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2) | `hdfs:///datasets/raw-nemotron/Nemotron-CC-v2/High-Quality` |
-| `nemotron-high-quality-synthetic` | [Nemotron-CC-v2 / High-Quality-Synthetic](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2) | `hdfs:///datasets/raw-nemotron/Nemotron-CC-v2/High-Quality-Synthetic` |
-| `nemotron-synthetic-code` | [Nemotron-Pretraining-Code-v1 / Synthetic-Code](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1) | `hdfs:///datasets/raw-nemotron/Nemotron-Pretraining-Code-v1/Synthetic-Code` |
-| `nemotron-cc-math-v1-4plus` | [Nemotron-CC-Math-v1 / 4plus](https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1) | `hdfs:///datasets/raw-nemotron/Nemotron-CC-Math-v1/4plus` |
-
-每个输入目录可递归包含多个 Parquet，文本列为 `text`。Math 还需要上游的 `metadata.nemocurator_scores`。只试一个 source 时，只准备它的原始数据即可。
-
-### A2. 下载固定的 tokenizer 和 PreSelect 模型
-
-下面只下载 tokenizer 和模型，不会下载 phase1/phase2 文本或整套辅助元数据。HQ 和 HQ-Synthetic 使用这个 PreSelect；Synthetic-Code 不打质量分，Math 使用提供方已有分数。
+## 1. 先跑真实小样本
 
 ```bash
-python - <<'PY'
-from huggingface_hub import snapshot_download, hf_hub_download
-
-snapshot_download(
-    "thu-pacman/Puro-2B", repo_type="dataset",
-    revision="9bc9fe5cba2375cd083cb15b8f576620b943a7f6",
-    allow_patterns=["qwen2_tokenizer/*"],
-    local_dir="/shared/puro-repro/base",
-)
-hf_hub_download(
-    "hkust-nlp/preselect-fasttext-classifier", "PreSelect-classifier.bin",
-    revision="467086fdc507d674dbb041971f1e9cae3c6e2140",
-    local_dir="/shared/puro-repro/preselect",
-)
-PY
+spark-submit --master 'local[4]' \
+  script/validate_puro_sample.py \
+  --hf-cache /shared/puro-cache \
+  --output-root file:///shared/puro-smoke-v1.1
 ```
 
-PreSelect 的 SHA-256 为 `5018a14b97edfbcd83e472160bcfca76f89f117b576bb7fa29d1db912f9702ff`，脚本会校验。Puro 使用质量分位区间筛选，**不是模型示例里的固定 0.5 cutoff**。
+程序自动下载两个 phase 的 Alpaca 文本、约 3.9 MB 对应 metadata、tokenizer 和发布清单；不下载其余约 114 GB metadata 或 PreSelect。输出目录必须不存在。
 
-### A3. 运行打分和筛选
-
-以 phase2 的 HQ 为例：
-
-```bash
-spark-submit --master yarn --deploy-mode client \
-  --py-files /shared/puro-repro/puro_repro.zip \
-  script/audit_puro_recipe.py \
-  --config configs/Puro_2B/reconstruction/phase2.yaml \
-  --source nemotron-high-quality \
-  --input hdfs:///datasets/raw-nemotron/Nemotron-CC-v2/High-Quality \
-  --tokenizer /shared/puro-repro/base/qwen2_tokenizer \
-  --model /shared/puro-repro/preselect/PreSelect-classifier.bin \
-  --output-root hdfs:///datasets/puro-recipe-v1/phase2/nemotron-high-quality
-```
-
-换成 `phase1.yaml` 就运行 phase1 配方；换 `--source` 和 `--input` 就运行表中的其他 source。每次指定新的输出路径，脚本拒绝覆盖已有输出。
-
-| Source | 评分和去重 | Phase1 | Phase2 |
-| --- | --- | --- | --- |
-| HQ | PreSelect；MinHash | 质量从高到低第 5%–25% | top 75% |
-| HQ-Synthetic | PreSelect；MinHash | 质量从高到低第 5%–15% | top 5% |
-| Synthetic-Code | 无额外评分、无额外去重 | 随机 10%，seed `42` | 随机 15%，seed `20260601` |
-| Math 4plus | 上游 `metadata.nemocurator_scores` | 质量从高到低第 5%–25% | top 5% |
-
-输出中的 `data/` 是本次配方筛选后的文档级 Parquet，保留 token、指纹和质量分数（无分数的 source 为 null）；`_AUDIT.json` 记录阈值、文档数和 token 数。
-
-首次可用少量输入文件检查环境。分位数是针对本次输入集合计算的，完整执行应使用该 source 的完整输入。Spark 抽样、近似分位数和旧 MinHash 代表文档的选择受输入分片影响，因此相同 seed 不能单独证明入选文档与历史版本完全一致。
-
-<a id="compare-one-source"></a>
-
-### A4. 可选：只下载一个 source 的历史名单进行比对
-
-例如，只检查 phase2 HQ 的历史入选集合，不必下载其他 source 的 metadata：
-
-```bash
-python - <<'PY'
-from pathlib import Path
-import yaml
-from huggingface_hub import snapshot_download
-
-config = yaml.safe_load(Path("configs/Puro_2B/reconstruction/phase2.yaml").read_text())
-snapshot_download(
-    "thu-pacman/Puro-2B", repo_type="dataset",
-    revision=config["metadata"]["revision"],
-    allow_patterns=["reconstruction/v1/progress/phase2/nemotron-high-quality/**"],
-    local_dir="/shared/puro-repro/one-source",
-)
-PY
-```
-
-在 A3 命令中增加以下参数，并使用新的输出目录：
-
-```text
---historical-metadata file:///shared/puro-repro/one-source/reconstruction/v1/progress/phase2/nemotron-high-quality/data
-```
-
-`_AUDIT.json` 会报告 `missing`、`extra` 和 `historical_membership_verified`。不提供名单时，该标志为 false，表示尚未比对历史集合；它本身不是程序报错。Phase1 对应的名单目录是 `membership/phase1/SOURCE/data`。
+验收成功时，每阶段为 **48,818 文档 / 6,950,232 tokens**；replay 为 **2,407 文档 / 330,418 tokens**；UD/CMA 各为 **51,225 文档 / 7,280,650 tokens**。`_VALIDATION.json` 记录逐文件顺序检查、文件校验和及配对多重集结果。这只验证一个未评分的公开来源，不证明全量 raw 覆盖或真实评分来源均已通过。
 
 <a id="full-reconstruction"></a>
 
-## B. 恢复完整 phase1 / phase2，并保留 source、score、课程桶
+## 2. 下载 NVIDIA raw
 
-这个入口使用冻结的历史文档指纹名单、原始分数和课程进度来恢复完整混合池。它不会重新发现随机抽样名单或全量重新打分；HQ/HQ-Synthetic 默认在保留的原始文本上各抽取最多 2,048 条重新计算 PreSelect 作为核验。需要独立重跑完整打分和筛选时，使用 A。
+先按上游要求申请或接受访问条款，再登录具有权限的 HF 账号。访问 token 不写入配置或命令参数：
 
-先按 A1 的目录树准备全部四类原始 Nemotron。脚本还会自动下载所需的公共 HF 文本、约 **114 GB** 的元数据、固定 tokenizer 和模型。公共 HF 文本文件约为 phase1 **276 GB**、phase2 **451 GB**，不包含需要单独获取的四类 NVIDIA 原始文本。共享缓存可供两个阶段和各 worker 复用。
+```bash
+huggingface-cli login
+python script/download_puro.py \
+  --config configs/Puro_2B/reconstruction/phase1.yaml \
+  --raw-root /shared/raw-nemotron --dry-run
+```
 
-### B1. 先构建 phase1
+`--dry-run` 检查四类数据权限和文件清单，报告字节数，不下载 Parquet。确认容量后执行：
+
+```bash
+python script/download_puro.py \
+  --config configs/Puro_2B/reconstruction/phase1.yaml \
+  --raw-root /shared/raw-nemotron
+```
+
+| 来源目录 | 固定 NVIDIA revision |
+| --- | --- |
+| [`Nemotron-CC-v2/High-Quality/`](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2/tree/2669787c66d18601c0e91167fd520be6c1245865/High-Quality) | `2669787c66d18601c0e91167fd520be6c1245865` |
+| [`Nemotron-CC-v2/High-Quality-Synthetic/`](https://huggingface.co/datasets/nvidia/Nemotron-CC-v2/tree/2669787c66d18601c0e91167fd520be6c1245865/High-Quality-Synthetic) | 同上 |
+| [`Nemotron-Pretraining-Code-v1/Synthetic-Code/`](https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1/tree/01393d3bd890ddc5c15da8a2c9afb57391277659/Synthetic-Code) | `01393d3bd890ddc5c15da8a2c9afb57391277659` |
+| [`Nemotron-CC-Math-v1/4plus/`](https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1/tree/397a2502f2028c659ba411a6c4935b464a7f03aa/4plus) | `397a2502f2028c659ba411a6c4935b464a7f03aa` |
+
+两个 phase 复用同一 raw 下载。脚本保持上述目录，并生成 `_RAW_MANIFEST.json`，记录 revision、路径、大小和 SHA-256；重跑会复用下载缓存并校验内容。迁移到 HDFS 时应整体复制目录及该 manifest。
+
+**仍需满足的条件：** CC-v2/Code 为 manual gated，Math 为 gated；发布时使用的 token 访问 CC-v2 返回 403，需要相应授权。这些 revision 固定了本次输入，但历史 raw revision 未留存，尚未证明它们覆盖全部历史入选指纹及重复次数；构建时会严格检查，缺失则失败。名称相同或 seed 相同都不能代替该检查。
+
+## 3. 构建两阶段
 
 ```bash
 spark-submit --master yarn --deploy-mode client \
-  --py-files /shared/puro-repro/puro_repro.zip \
+  --py-files /shared/puro-repro.zip \
   script/reconstruct_puro.py \
   --config configs/Puro_2B/reconstruction/phase1.yaml \
-  --raw-nemotron-root hdfs:///datasets/raw-nemotron \
-  --hf-cache /shared/puro-repro/hf-cache \
-  --output-root hdfs:///datasets/puro-reproduced-v1/phase1
+  --raw-nemotron-root file:///shared/raw-nemotron \
+  --hf-cache /shared/puro-cache \
+  --output-root hdfs:///datasets/puro-v1.1/phase1
+
+spark-submit --master yarn --deploy-mode client \
+  --py-files /shared/puro-repro.zip \
+  script/reconstruct_puro.py \
+  --config configs/Puro_2B/reconstruction/phase2.yaml \
+  --raw-nemotron-root file:///shared/raw-nemotron \
+  --hf-cache /shared/puro-cache \
+  --phase1-root hdfs:///datasets/puro-v1.1/phase1 \
+  --output-root hdfs:///datasets/puro-v1.1/phase2
 ```
 
-### B2. 使用完成的 phase1 构建 phase2
+单机可将 `--master yarn --deploy-mode client` 换成 `--master 'local[4]'`，输出改为 `file:///...`。driver 和 worker 必须共享 cache、Python 环境和 raw 路径；HDFS/OBS 原始数据与输出需自行配置 Hadoop 存储访问。
+
+构建首先检查 raw schema、实际文件哈希及 phase1 身份，再自动获取本阶段需要的公共文本与 metadata。公共文本约为 phase1 **276 GB**、phase2 **451 GB**；全部 metadata 约 **114 GB**，缓存可跨阶段复用。这些是输入体积，另需输出、raw tokenization 缓存和排序 shuffle 空间；全量运行成本尚未实测。原文件校验和续跑校验都需要顺序读取相应文件。
+
+可在构建命令增加 `--preflight-only`，仅检查输入，不下载公共文本/metadata。离线可指定 `--metadata-root`、`--hf-data-root`、`--tokenizer`、`--model`，仍使用固定发布身份和校验和。手工准备且无 `_RAW_MANIFEST.json` 的 raw 会记录实际文件哈希，但不会标记为已验证的上游 snapshot。
+
+每次用新输出目录。失败后 `--resume` 仅复用构建计划一致、文件哈希及计数重新核验通过的完成组件；不完整组件需要新 root，已完成结果可保留。升级代码或更换输入后使用新 root。
+
+## 4. 验收与读取结果
 
 ```bash
 spark-submit --master yarn --deploy-mode client \
-  --py-files /shared/puro-repro/puro_repro.zip \
-  script/reconstruct_puro.py \
+  --py-files /shared/puro-repro.zip \
+  script/verify_puro.py \
   --config configs/Puro_2B/reconstruction/phase2.yaml \
-  --raw-nemotron-root hdfs:///datasets/raw-nemotron \
-  --hf-cache /shared/puro-repro/hf-cache \
-  --phase1-root hdfs:///datasets/puro-reproduced-v1/phase1 \
-  --output-root hdfs:///datasets/puro-reproduced-v1/phase2
+  --output-root hdfs:///datasets/puro-v1.1/phase2
 ```
 
-无需手工下载、拼接 `membership/`、`progress/`、`scores/` 或 `patches/`，脚本会按配置中的固定 revision 读取并校验它们。只有已完成且构建计划一致的组件可以用 `--resume` 复用；不完整输出需要换新目录。
+将配置和输出换成 phase1 可验收第一阶段。验收检查文件、计数、原 token 指纹、重复次数、可用分数、顺序及配对多重集；phase2 另检查 phase1 与 replay/课程映射。输出校验会额外读取所有相关文件。
 
-### B3. 使用输出
-
-```text
-puro-reproduced-v1/
-  phase1/
-    components/SOURCE/data/     每个来源的文档及标注
-    uniform/                   Phase1 均匀顺序
-    _COMPLETE.json              全阶段成功标记
-  phase2/
-    components/SOURCE/data/     每个来源的文档及标注
-    uniform/                   同一批文档的均匀顺序
-    curriculum/                同一批文档的课程顺序，含 phase1 replay
-    _COMPLETE.json              全阶段成功标记
-```
-
-| 输出字段/文件 | 用途 |
+| 输出 | 含义 |
 | --- | --- |
-| `source_id`、`dataset_id` | 来源追溯 |
-| `document_id` | 文档及重复出现次数的稳定标识 |
-| `text_tokenized` | 恢复的原始 token 数组 |
-| `score`、`score_direction` | source 自己的原始质量分数及方向；未评分来源为 null |
-| `local_progress`、`local_bucket` | source 内的历史课程位置 |
-| `schedule_bucket`、`order_key` | phase2 含 replay 的课程位置和桶内次序 |
-| `_READ_ORDER.json` | 有序输出的 Parquet 文件读取顺序 |
+| `components/SOURCE/data/` | 恢复的来源文档及标注 |
+| `uniform/` | 全局确定性随机顺序 |
+| `curriculum/` | phase2 的课程顺序，含 replay |
+| `source_id` / `document_id` | 来源及文档出现次数的稳定身份 |
+| `text_tokenized` | 恢复的原 token 数组 |
+| `score` / `score_direction` | 来源自己的质量分数及方向；未评分来源为 null |
+| `local_progress` / `local_bucket` | 来源内历史课程位置 / 376 个局部桶 |
+| `schedule_bucket` / `order_key` | 含 replay 的全局课程桶 / 桶内顺序 |
+| `_READ_ORDER.json` | 必须遵守的文件读取顺序；文件内按行顺序读取 |
 
-UD/CMA 应读取对应 `uniform/` 或 `curriculum/` 下的 `_READ_ORDER.json`，按列出的文件顺序和文件内行顺序消费。输出是文档级 Parquet；打包成训练样本是后续步骤。打包时关闭文件和文档 shuffle，才能保留课程顺序。这里恢复历史文档集合和课程进度，使用新的确定性文档顺序；未恢复原 packed 字节布局。
+不重新评分来发现历史入选名单；HQ/HQ-Synthetic 默认各检查最多 2,048 个保留文本的 PreSelect 分数。相同 token 的多个副本保留 multiplicity；其历史 score/progress 无原 row ID 的部分采用确定性配对。
+
+文档级总量为 phase1 **438,835,130,204 tokens**，phase2 本体 **938,059,901,951**，加 replay 后 **959,992,929,597**。论文训练口径约 961B；与这里的文档级计数不同，差额尚未完整核对，不归因于某个未经验证的 packing 操作。
 
 <a id="read-text"></a>
 
-## C. 只读取已发布文本
-
-这条路径不需要 clone 代码，也不需要辅助 metadata：
-
-```bash
-pip install datasets
-```
+## 直接读取公开文本
 
 ```python
 from datasets import load_dataset
-
-data = load_dataset(
+rows = load_dataset(
     "thu-pacman/Puro-2B", "phase2", split="train", streaming=True,
     revision="9bc9fe5cba2375cd083cb15b8f576620b943a7f6",
 )
-row = next(iter(data))
-print(row["source_component_id"], row["token_count"])
-print(row["text"][:500])
+print(next(iter(rows)))
 ```
 
-把 `phase2` 换成 `phase1` 即可读取另一阶段。这里的文本文件不是最终课程排列，也没有完整原始 score；需要这些标注与顺序时使用 B。
+改成 `phase1` 可读取另一阶段。这里只读取公开文本组件，不是完整阶段，也没有完整历史 score 或训练顺序。
 
-## HF 各目录到底是什么
+<a id="nemotron-recipe"></a>
 
-| 路径 | 含义 | 需要自己合并吗 |
-| --- | --- | --- |
-| `phase1/`、`phase2/` | 公开的 component 文本 Parquet | C 可直接按 HF config 读取；B 自动处理 |
-| `qwen2_tokenizer/` | 原始 tokenizer | A 下载；B 自动下载 |
-| `reconstruction/v1/membership/` | Phase1 入选文档指纹、重复次数和可用原分数 | 不需要，B 自动处理 |
-| `reconstruction/v1/progress/` | Phase2 入选文档指纹、source 内课程位置 | 不需要，B 自动处理 |
-| `reconstruction/v1/scores/` | Phase2 的 15 个已评分 source 的原始分数 | 不需要，B 自动处理 |
-| `reconstruction/v1/patches/` | 公共文本重新编码时，恢复原 token 所需的差异补丁 | 不需要，B 自动处理；不包含四类另行获取的 Nemotron 原文 |
-| `catalog.json`、`hf_inventory.json` | 程序读取的来源映射、计数、文件校验信息 | 查组成请读人类可读的 `SOURCES.md` |
-| `reconstruction/v1/audit/` | 历史阈值、真实样本验证、完整元数据检查、补丁核验报告 | 可选阅读；不需要手工使用 |
-| `_COMPLETE.json`、`_METADATA_MANIFEST.json` | 组件成功标记、整套文件的大小及 SHA-256 | 程序校验；不是训练样本 |
+## 可选：独立重跑 Nemotron 配方
 
-完整英文实现说明和验证记录见 [GitHub reconstruction guide](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1/docs/reconstruction/README.md)。已完成真实样本和完整辅助元数据审计；未执行全量原始 Nemotron 重建。观察到的上游 revision 与未知的历史 raw revision 在配置中分开记录。
+```bash
+spark-submit --master yarn --deploy-mode client \
+  --py-files /shared/puro-repro.zip \
+  script/audit_puro_recipe.py \
+  --config configs/Puro_2B/reconstruction/phase2.yaml \
+  --source nemotron-high-quality \
+  --input file:///shared/raw-nemotron/Nemotron-CC-v2/High-Quality \
+  --hf-cache /shared/puro-cache \
+  --output-root hdfs:///datasets/puro-recipe-v1.1/phase2/hq
+```
+
+脚本自动获取固定 tokenizer/PreSelect；只重跑配方不下载全量 metadata。HQ/HQ-Synthetic 用 PreSelect + MinHash，Math 用 `metadata.nemocurator_scores`；质量区间按原配置执行，不是固定 0.5 cutoff。Synthetic-Code 为随机抽样：phase1 10% / seed 42，phase2 15% / seed 20260601。
+
+新执行的 Spark 抽样、近似分位数和 MinHash 代表选择受输入布局影响，不能保证历史名单相同。提供 `--historical-metadata` 指向对应 membership/progress 的 `data/` 后会比较指纹多重集，差异默认退出非零，并保留 `_AUDIT.json`。只有明确分析差异时才使用 `--allow-membership-difference`。
+
+## 测试
+
+先执行上面的 smoke。用其输出报告里的 `tokenizer_path`，无需自己查找 cache 目录：
+
+```bash
+export PURO_TEST_TOKENIZER="$(python -c 'import json; print(json.load(open("/shared/puro-smoke-v1.1/_VALIDATION.json"))["tokenizer_path"])')"
+PURO_SPARK_TESTS=1 \
+  python -m unittest tests.test_puro_reconstruction tests.test_puro_release -v
+```
+
+`PURO_TEST_TOKENIZER` 必须指向经校验的实际 tokenizer；未设置会跳过相关测试。若使用外部 Spark 安装而非 pip 安装 pyspark，还需将其 `python` 目录及 `python/lib/py4j-*-src.zip` 加入 `PYTHONPATH`。发布的 `RELEASE.json` 记录本次实际 passed/skipped 和真实 smoke 结果；它不是全量 raw 重建证明。

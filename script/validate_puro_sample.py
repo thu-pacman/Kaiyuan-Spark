@@ -14,39 +14,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalog", default=str(Path(__file__).resolve().parents[1] / "configs/Puro_2B/reconstruction/catalog.json"))
+    parser.add_argument("--config", default=str(Path(__file__).resolve().parents[1] / "configs/Puro_2B/reconstruction/phase2.yaml"))
     parser.add_argument("--source", default="alpaca-zh")
-    parser.add_argument("--metadata-root", required=True)
-    parser.add_argument("--tokenizer", required=True)
+    parser.add_argument("--metadata-root")
+    parser.add_argument("--tokenizer")
+    parser.add_argument("--hf-data-root")
     parser.add_argument("--output-root", required=True)
     parser.add_argument("--hf-cache")
-    parser.add_argument("--allow-partial-metadata", action="store_true", help="Publisher's pre-release smoke test only")
     args = parser.parse_args()
-    from huggingface_hub import hf_hub_download
-    from puro_repro.common import BASE_REVISION, verify_tokenizer, verify_file
-    from puro_repro.release import verify_bundle
+    from puro_repro.common import checked_config
+    from puro_repro.download import prepare_assets
     from puro_repro.build import build_component, schedule, write_ordered
     from puro_repro.spark import stable_rand, token_metrics, put_json, require_new
+    from puro_repro.verify import verify_order, verify_pair
+    from puro_repro.integrity import verify_materialized
     from pyspark.sql import SparkSession, functions as F
-    if not args.allow_partial_metadata:
-        verify_bundle(args.metadata_root)
-    verify_tokenizer(args.tokenizer)
-    catalog = json.loads(Path(args.catalog).read_text())
+    config = checked_config(args.config)
+    catalog = json.loads((Path(args.config).parent / config["catalog"]).read_text())
     sources = [s for s in catalog["sources"] if s["source_id"] == args.source]
     if {s["phase"] for s in sources} != {"phase1", "phase2"} or any(s["input_kind"] != "hf" for s in sources):
         raise ValueError("Choose one public HF source present in both phases")
-    inventory = json.loads((Path(args.catalog).parent / "hf_inventory.json").read_text())
-    expected_hashes = {s["path"]: s["sha256"] for s in inventory["files"]}
-    for s in sources:
-        for path in s["hf_paths"]:
-            downloaded = hf_hub_download("thu-pacman/Puro-2B", path, repo_type="dataset", revision=BASE_REVISION, cache_dir=args.hf_cache)
-            verify_file(downloaded, expected_hashes[path])
-            hf_root = str(Path(downloaded).parents[len(Path(path).parts) - 1])
+    selected = {(s["phase"], s["source_id"]) for s in sources}
+    assets = prepare_assets(args, config, selected=selected, model=False)
     spark = SparkSession.builder.appName("puro-source-smoke-test").getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     try:
         require_new(spark, args.output_root)
-        assets = dict(metadata=args.metadata_root, tokenizer=args.tokenizer, hf_root=hf_root, model=None)
         reports = []
         for source in sources:
             options = SimpleNamespace(output_root=args.output_root + "/" + source["phase"], resume=False, raw_nemotron_root=None, score_validation_rows=1)
@@ -63,10 +56,18 @@ def main():
         uniform = frozen.withColumn("order_key", stable_rand(catalog["uniform_seed"], F.col("document_id")))
         write_ordered(spark, uniform, args.output_root + "/uniform", ["order_key", "document_id"], 4)
         ud = spark.read.parquet(args.output_root + "/uniform/data")
-        if frozen.select("document_id").exceptAll(ud.select("document_id")).count() or ud.select("document_id").exceptAll(frozen.select("document_id")).count():
-            raise ValueError("Uniform/curriculum multisets differ")
-        result = dict(scope="one-source smoke test; full-pool totals not tested", source=args.source,
+        verify_pair(frozen, ud)
+        ordering_checks = {}
+        for name in ["uniform", "curriculum"]:
+            verify_materialized(spark, args.output_root + "/" + name, ordered=True)
+            ordering_checks[name] = verify_order(spark, args.output_root + "/" + name)
+        result = dict(scope="one-source smoke test; full-pool and scored sources not certified", source=args.source,
+                      metadata_revision=config["metadata"]["revision"], ordering_checks=ordering_checks,
+                      tokenizer_path=assets["tokenizer"],
                       components=reports, replay=replay_metrics, output=token_metrics(ud), paired_document_multiset_equal=True)
+        if args.source == "alpaca-zh":
+            if any({k:r[k] for k in ("rows", "tokens")} != dict(rows=48818,tokens=6950232) for r in reports) or replay_metrics != dict(rows=2407,tokens=330418) or result["output"] != dict(rows=51225,tokens=7280650):
+                raise ValueError("Released Alpaca smoke totals differ")
         put_json(spark, args.output_root + "/_VALIDATION.json", result)
         print(json.dumps(result), flush=True)
     finally:

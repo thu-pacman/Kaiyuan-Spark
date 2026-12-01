@@ -151,4 +151,4 @@ The phase2 training mixture adds 32,858,672 phase1 replay documents (21.933B tok
 - The full recipe has 18 phase1 and 92 phase2 logical sources. Public text covers 14 phase1 and 88 phase2 sources; four per phase require the separately obtained raw Nemotron inputs.
 - A phase2 source with no score uses its recorded random curriculum progress, rather than numerical comparison with another source.
 
-See the [usage guide](https://huggingface.co/datasets/thu-pacman/Puro-2B/blob/main/REPRODUCE.md) for runnable commands, and [phase1/phase2 configs](https://github.com/thu-pacman/Kaiyuan-Spark/tree/Puro-2B-v1/configs/Puro_2B/reconstruction) for pinned assets and exact settings.
+See the [usage guide](https://github.com/thu-pacman/Kaiyuan-Spark/blob/Puro-2B-v1.1/docs/reconstruction/QUICKSTART_zh.md) for runnable commands, and [phase1/phase2 configs](https://github.com/thu-pacman/Kaiyuan-Spark/tree/Puro-2B-v1.1/configs/Puro_2B/reconstruction) for pinned assets and exact settings.

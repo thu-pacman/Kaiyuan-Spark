@@ -2,11 +2,13 @@ version: 1
 phase: phase1
 catalog: catalog.json
 hf_inventory: hf_inventory.json
+release: release.json
 metadata:
   status: published
   repo: thu-pacman/Puro-2B
   prefix: reconstruction/v1
-  revision: "e737aac3368bc6c3a7f54e84d3f052e781b42f9b"
+  revision: "faf8314f521fa336e93b5d89b034ac0bb7a0e755"
+  manifest_sha256: 2f21d44c35ccb85415a04748e1249ef2910509096ec8b611bb4dde05693dd4db
 selection_mode: historical-membership
 nemotron:
   nemotron-high-quality:

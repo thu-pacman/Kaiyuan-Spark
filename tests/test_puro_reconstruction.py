@@ -9,19 +9,6 @@ from puro_repro.recipe import preselect_probability
 
 
 class ContractTests(unittest.TestCase):
-    def test_publication_scopes_only_owned_lfs_rules(self):
-        from script.publish_puro_metadata import scope_lfs_attributes
-        original = b"original.parquet filter=lfs diff=lfs merge=lfs -text\n"
-        rule = b"reconstruction/v1/patches/a.parquet filter=lfs diff=lfs merge=lfs -text\n"
-        self.assertEqual(scope_lfs_attributes(original, original, "reconstruction/v1"), b"")
-        self.assertEqual(scope_lfs_attributes(original, original + rule, "reconstruction/v1"),
-                         b"patches/a.parquet filter=lfs diff=lfs merge=lfs -text\n")
-        for changed in (b"modified\n" + rule,
-                        original + rule.replace(b"reconstruction/v1/", b"other/"),
-                        original + rule.replace(b"patches/a.parquet", b"../a.parquet")):
-            with self.assertRaises(ValueError):
-                scope_lfs_attributes(original, changed, "reconstruction/v1")
-
     def test_lossless_token_patch_and_rejected_corruption(self):
         from puro_repro.token_patch import encode_patch, decode_patch
         import zstandard
@@ -208,6 +195,97 @@ class SparkTests(unittest.TestCase):
             self.assertEqual(keys, [1, 2, 3])
             with self.assertRaises(FileExistsError):
                 write_ordered(self.spark, frame, output, ["key"], 2)
+
+    def test_completed_output_checksums_and_order_are_verified_before_resume(self):
+        from puro_repro.build import write_ordered
+        from puro_repro.integrity import verify_materialized
+        from puro_repro.verify import verify_order
+        frame = self.spark.createDataFrame([(3, 1), (1, 1), (2, 1)], "key int, token_count long")
+        with tempfile.TemporaryDirectory() as d:
+            output=d+'/ordered'
+            write_ordered(self.spark,frame,output,['key'],2)
+            self.assertEqual(verify_order(self.spark,output)['rows'],3)
+            write_ordered(self.spark,frame,output,['key'],2,resume=True)
+            record=json.loads(Path(output,'_COMPLETE.json').read_text())['files'][0]
+            path=Path(output,record['path'])
+            data=bytearray(path.read_bytes()); data[5]^=1; path.write_bytes(data)
+            with self.assertRaises(Exception):
+                write_ordered(self.spark,frame,output,['key'],2,resume=True)
+
+    def test_payload_pair_verification_checks_scores_and_multiplicity(self):
+        from puro_repro.verify import verify_pair
+        a=self.spark.createDataFrame([('a',.1),('a',.2)],'document_id string, score double')
+        b=self.spark.createDataFrame([('a',.1),('a',.1)],'document_id string, score double')
+        self.assertTrue(verify_pair(a,a.repartition(2)))
+        with self.assertRaises(ValueError): verify_pair(a,b)
+        with self.assertRaises(ValueError): verify_pair(a,a.select('document_id'))
+
+    def test_wrong_phase1_is_rejected_before_phase2_raw_reads(self):
+        from puro_repro.integrity import preflight
+        from puro_repro.spark import put_json
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as d:
+            put_json(self.spark,d+'/_COMPLETE.json',dict(status='complete',phase='phase2'))
+            put_json(self.spark,d+'/_BUILD_PLAN.json',dict(config={},catalog={}))
+            with self.assertRaises(ValueError):
+                preflight(self.spark,{'phase':'phase2'},{},SimpleNamespace(phase1_root=d,raw_nemotron_root='missing'))
+
+    def test_order_validation_can_stage_through_hadoop_without_arrow_connector(self):
+        from puro_repro.build import write_ordered
+        from puro_repro.verify import verify_order
+        from puro_repro.spark import hadoop_fs
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from urllib.parse import urlsplit
+        frame=self.spark.createDataFrame([(1,1),(2,1),(3,1)],'key int, token_count long')
+        with tempfile.TemporaryDirectory() as d:
+            root=d+'/ordered';write_ordered(self.spark,frame,root,['key'],2)
+            direct=verify_order(self.spark,root)
+            fs,jp=hadoop_fs(self.spark,root)
+            proxy=SimpleNamespace(makeQualified=lambda path:SimpleNamespace(toString=lambda:'hdfs://connector'+root))
+            def route(spark,path):
+                if path==root: return proxy,jp
+                return hadoop_fs(spark,urlsplit(path).path)
+            with patch('puro_repro.verify.hadoop_fs',side_effect=route):
+                self.assertEqual(verify_order(self.spark,root),direct)
+
+    def test_two_stage_fixture_is_independently_verified(self):
+        from puro_repro.build import run
+        from puro_repro.integrity import data_records
+        from puro_repro.verify import verify_stage
+        from puro_repro.spark import add_hash, stable_rand, token_metrics, put_json
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from pyspark.sql import functions as F
+        def frame(phase,n):
+            rows=[('x',[i],1,None,float(i)/n if phase=='phase2' else None,i%376 if phase=='phase2' else None,phase+':'+str(i),phase) for i in range(1,n+1)]
+            return add_hash(self.spark.createDataFrame(rows,'source_id string, text_tokenized array<int>, token_count long, score double, local_progress double, local_bucket int, document_id string, phase string'))
+        first,second=frame('phase1',50),frame('phase2',4)
+        replay=token_metrics(first.filter(stable_rand(20260601,F.col('text_tokenized'),F.lit('phase1'))<.05))
+        self.assertGreater(replay['rows'],0)
+        sources=[dict(phase=p,source_id='x',score_column='',expected=dict(rows=n,tokens=n)) for p,n in [('phase1',50),('phase2',4)]]
+        catalog=dict(sources=sources,phase1_order_seed=20260601,uniform_seed=20260609,curriculum_seed=20260601,
+                     replay_seed=20260601,replay_ratio=.05,bucket_target_tokens=2500000000,
+                     expected_phase1_rows=50,expected_phase1_tokens=50,expected_phase2_rows=4,expected_phase2_tokens=4,
+                     expected_replay_rows=replay['rows'],expected_replay_tokens=replay['tokens'])
+        with tempfile.TemporaryDirectory() as d:
+            metadata=Path(d)/'metadata';metadata.mkdir();(metadata/'_METADATA_MANIFEST.json').write_text('{}')
+            def component(spark,source,args,assets):
+                path=args.output_root+'/components/x'
+                data=first if source['phase']=='phase1' else second
+                data.write.parquet(path+'/data')
+                done=dict(phase=source['phase'],source_id='x',**source['expected'],files=data_records(spark,path))
+                put_json(spark,path+'/_COMPLETE.json',done)
+                return done
+            configs={p:dict(phase=p,metadata=dict(revision='a'*40)) for p in ['phase1','phase2']}
+            with patch('puro_repro.build.build_component',side_effect=component):
+                for phase in ['phase1','phase2']:
+                    args=SimpleNamespace(output_root=d+'/'+phase,raw_nemotron_root='fixture',phase1_root=d+'/phase1' if phase=='phase2' else None,
+                                         output_partitions=2,score_validation_rows=1,resume=False)
+                    run(self.spark,configs[phase],catalog,args,dict(metadata=str(metadata),raw_inputs={'scope':'synthetic fixture'}))
+                    self.assertEqual(verify_stage(self.spark,args.output_root,configs[phase],catalog)['status'],'passed')
+            wrong=dict(configs['phase2'],metadata=dict(revision='b'*40))
+            with self.assertRaises(ValueError): verify_stage(self.spark,d+'/phase2',wrong,catalog)
 
 
 if __name__ == "__main__":

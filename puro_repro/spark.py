@@ -97,8 +97,13 @@ def restore_documents(raw, metadata, *, allow_excess=False):
         bad = bad | F.col("required").isNull() | (F.col("available") != F.col("required"))
     else:
         bad = F.col("required").isNotNull() & bad
-    if joined.filter(bad).limit(1).count():
-        raise ValueError("Document fingerprint/multiplicity mismatch; reconstruction stopped")
+    mismatches = joined.filter(bad)
+    if mismatches.limit(1).count():
+        report = mismatches.agg(F.count("*").alias("mismatched_fingerprints"),
+            F.sum(F.greatest(F.coalesce("required", F.lit(0)) - F.coalesce("available", F.lit(0)), F.lit(0))).alias("missing_occurrences")).first().asDict()
+        report["examples"] = [dict(source_id=r.source_id, token_sha256=bytes(r.token_sha256).hex(),
+                                  required=r.required, available=r.available) for r in mismatches.limit(5).collect()]
+        raise ValueError("Document fingerprint/multiplicity mismatch: " + __import__("json").dumps(report))
     return _restore_payload(raw, metadata)
 
 
