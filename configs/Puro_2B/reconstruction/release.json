@@ -1,6 +1,6 @@
 {
+  "name": "Puro-2B-v1",
   "version": 1,
-  "tag": "Puro-2B-v1.1",
   "base_dataset_revision": "9bc9fe5cba2375cd083cb15b8f576620b943a7f6",
   "metadata": {
     "status": "published",

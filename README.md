@@ -2,7 +2,7 @@
 
 Start with the [Chinese quickstart](docs/reconstruction/QUICKSTART_zh.md) and
 [source composition](docs/reconstruction/SOURCES.md).
-Branch: `Puro-2B-v1`; fixed release tag: `Puro-2B-v1.1`.
+Release and branch: `Puro-2B-v1`. Pin the full code commit recorded in HF `RELEASE.json`.
 
 The release restores document tokens, source IDs, available historical scores and
 curriculum buckets, then creates a new deterministic document order. It does not

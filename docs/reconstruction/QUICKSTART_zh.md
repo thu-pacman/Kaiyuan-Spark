@@ -16,7 +16,7 @@
 使用 Python 3.9、Java 11、Spark 3.4.1；安装 fasttext 需要 C++ 编译器和 Python 开发头文件。以下 `/shared` 是所有 driver/worker 以相同路径可见的共享目录，需替换为自己的路径。
 
 ```bash
-git clone --branch Puro-2B-v1.1 --single-branch https://github.com/thu-pacman/Kaiyuan-Spark.git
+git clone --branch Puro-2B-v1 --single-branch https://github.com/thu-pacman/Kaiyuan-Spark.git
 cd Kaiyuan-Spark
 python3.9 -m venv /shared/puro-env
 . /shared/puro-env/bin/activate
@@ -25,7 +25,7 @@ export PYSPARK_PYTHON=/shared/puro-env/bin/python
 python -m zipfile -c /shared/puro-repro.zip puro_repro datafiner
 ```
 
-分支为 `Puro-2B-v1`；上面的 tag 固定本次代码。配置旁的 `release.json` 固定基础 HF、metadata revision/manifest SHA-256、catalog、文件 inventory 和 raw revisions。HF 根目录 `RELEASE.json` 给出最终代码 commit 和相同发布组合。
+发布名和分支均为 `Puro-2B-v1`。配置旁的 `release.json` 固定基础 HF、metadata revision/manifest SHA-256、catalog、文件 inventory 和 raw revisions。HF 根目录 `RELEASE.json` 给出代码完整 commit；需要冻结代码时，执行 `git checkout --detach <code.commit>`，使用该字段的实际值。
 
 <a id="smoke"></a>
 
@@ -35,7 +35,7 @@ python -m zipfile -c /shared/puro-repro.zip puro_repro datafiner
 spark-submit --master 'local[4]' \
   script/validate_puro_sample.py \
   --hf-cache /shared/puro-cache \
-  --output-root file:///shared/puro-smoke-v1.1
+  --output-root file:///shared/puro-smoke-v1
 ```
 
 程序自动下载两个 phase 的 Alpaca 文本、约 3.9 MB 对应 metadata、tokenizer 和发布清单；不下载其余约 114 GB metadata 或 PreSelect。输出目录必须不存在。
@@ -83,7 +83,7 @@ spark-submit --master yarn --deploy-mode client \
   --config configs/Puro_2B/reconstruction/phase1.yaml \
   --raw-nemotron-root file:///shared/raw-nemotron \
   --hf-cache /shared/puro-cache \
-  --output-root hdfs:///datasets/puro-v1.1/phase1
+  --output-root hdfs:///datasets/puro-v1/phase1
 
 spark-submit --master yarn --deploy-mode client \
   --py-files /shared/puro-repro.zip \
@@ -91,8 +91,8 @@ spark-submit --master yarn --deploy-mode client \
   --config configs/Puro_2B/reconstruction/phase2.yaml \
   --raw-nemotron-root file:///shared/raw-nemotron \
   --hf-cache /shared/puro-cache \
-  --phase1-root hdfs:///datasets/puro-v1.1/phase1 \
-  --output-root hdfs:///datasets/puro-v1.1/phase2
+  --phase1-root hdfs:///datasets/puro-v1/phase1 \
+  --output-root hdfs:///datasets/puro-v1/phase2
 ```
 
 单机可将 `--master yarn --deploy-mode client` 换成 `--master 'local[4]'`，输出改为 `file:///...`。driver 和 worker 必须共享 cache、Python 环境和 raw 路径；HDFS/OBS 原始数据与输出需自行配置 Hadoop 存储访问。
@@ -110,7 +110,7 @@ spark-submit --master yarn --deploy-mode client \
   --py-files /shared/puro-repro.zip \
   script/verify_puro.py \
   --config configs/Puro_2B/reconstruction/phase2.yaml \
-  --output-root hdfs:///datasets/puro-v1.1/phase2
+  --output-root hdfs:///datasets/puro-v1/phase2
 ```
 
 将配置和输出换成 phase1 可验收第一阶段。验收检查文件、计数、原 token 指纹、重复次数、可用分数、顺序及配对多重集；phase2 另检查 phase1 与 replay/课程映射。输出校验会额外读取所有相关文件。
@@ -158,7 +158,7 @@ spark-submit --master yarn --deploy-mode client \
   --source nemotron-high-quality \
   --input file:///shared/raw-nemotron/Nemotron-CC-v2/High-Quality \
   --hf-cache /shared/puro-cache \
-  --output-root hdfs:///datasets/puro-recipe-v1.1/phase2/hq
+  --output-root hdfs:///datasets/puro-recipe-v1/phase2/hq
 ```
 
 脚本自动获取固定 tokenizer/PreSelect；只重跑配方不下载全量 metadata。HQ/HQ-Synthetic 用 PreSelect + MinHash，Math 用 `metadata.nemocurator_scores`；质量区间按原配置执行，不是固定 0.5 cutoff。Synthetic-Code 为随机抽样：phase1 10% / seed 42，phase2 15% / seed 20260601。
@@ -170,7 +170,7 @@ spark-submit --master yarn --deploy-mode client \
 先执行上面的 smoke。用其输出报告里的 `tokenizer_path`，无需自己查找 cache 目录：
 
 ```bash
-export PURO_TEST_TOKENIZER="$(python -c 'import json; print(json.load(open("/shared/puro-smoke-v1.1/_VALIDATION.json"))["tokenizer_path"])')"
+export PURO_TEST_TOKENIZER="$(python -c 'import json; print(json.load(open("/shared/puro-smoke-v1/_VALIDATION.json"))["tokenizer_path"])')"
 PURO_SPARK_TESTS=1 \
   python -m unittest tests.test_puro_reconstruction tests.test_puro_release -v
 ```
